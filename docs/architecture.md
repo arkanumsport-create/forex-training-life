@@ -30,18 +30,28 @@ D:\Projects\forex-training-life\
 │       └── apple-touch-icon.png     # Иконка для iOS Safari (180x180)
 └── src/
     ├── config/
-    │   └── siteConfig.ts            # Единый конфиг: тексты, ссылки, тарифы, видео, showAuthorPhoto: false
+    │   ├── navigation.ts            # Единая структура разделов и иконок для Header, Sidebar и Footer
+    │   ├── siteConfig.ts            # Единый конфиг: тексты, ссылки, тарифы, видео, showAuthorPhoto: false
+    │   └── translations.ts          # Локализация на 4 языка (RU, EN, TR, ES) и базовый список 10 инструментов
     ├── context/
+    │   ├── AppSettingsContext.tsx   # Управление языком (RU/EN/TR/ES) и темой (Dark/Light)
     │   └── PWAInstallContext.tsx    # Логика установки PWA (Android/Desktop prompt + iOS Safari модалка)
     ├── components/
-    │   ├── IntroPreloader.tsx       # Полноэкранная заставка: график XAU/USD, стрелки, Бык vs Медведь
-    │   ├── Navbar.tsx               # Sticky Header с логотипом, меню, соцсетями и кнопкой PWA
-    │   ├── HeroAnimated.tsx         # Первый экран с побуквенной анимацией, CTA и Ticker Tape котировок
-    │   ├── AboutTrader.tsx          # Секция «17 лет в рынке», счетчики и скрытый слот фото автора
-    │   ├── WeeklyReviews.tsx        # Видео-хаб с YouTube (@forextraininglife): главный плеер + 3 выпуска
-    │   ├── ServicesSection.tsx      # Обучение трейдингу + Сигналы Telegram (с мокапом сигнала XAU/USD)
-    │   ├── PricingCards.tsx         # 3 тарифные карточки (Free, VIP Сигналы, Обучение + Наставничество)
-    │   └── Footer.tsx               # Подвал с логотипом, кнопкой установки PWA и дисклеймером о рисках
+    │   ├── ScrollProgressBar.tsx    # Полоса прогресса прокрутки и кнопка возврата наверх
+    │   ├── IntroPreloader.tsx       # Полноэкранная видео-заставка Быка и Медведя (16:9 ПК / 9:16 мобильный)
+    │   ├── Navbar.tsx               # Sticky Header с Safe Area и slide-over Sidebar фиксированной геометрии
+    │   ├── FloatingSectionNav.tsx   # Боковой фиксированный Sidebar для широких экранов (2xl)
+    │   ├── HeroAnimated.tsx         # Первый экран с побуквенной анимацией и 3 CTA кнопками
+    │   ├── MarketQuotesPanel.tsx    # Терминал котировок с реальными данными, Sparkline и статусом свежести
+    │   ├── MarketStructureVisual.tsx# Интерактивная схема структуры рынка, ликвидности и опционов
+    │   ├── AboutTrader.tsx          # Секция «17+ лет опыта», анимированные счётчики и слот фото автора
+    │   ├── EducationSection.tsx     # Маршрут обучения из 5 модулей, треки и практический формат
+    │   ├── SignalsSection.tsx       # Терминал превью формата сигнала (BUY/SELL) и блок Копи-трейдинг
+    │   ├── ServicesSection.tsx      # Композиция разделов Обучение, Сигналы и Копи-трейдинг
+    │   ├── WeeklyReviews.tsx        # Видео-галерея YouTube (@forextraininglife): главный выпуск + 3 миниатюры
+    │   ├── ReviewsSection.tsx       # Раздел отзывов (текст, скриншоты, видео, истории учеников)
+    │   ├── PricingCards.tsx         # 3 тарифные карточки (скрыты при showPricing: false)
+    │   └── Footer.tsx               # Подвал с Safe Area, кнопкой PWA и дисклеймером о рисках
     └── app/
         ├── layout.tsx               # Корневой layout с метаданными, шрифтами и регистрацией PWA
         ├── page.tsx                 # Главная страница, объединяющая все блоки

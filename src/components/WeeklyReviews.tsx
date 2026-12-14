@@ -223,32 +223,38 @@ export default function WeeklyReviews() {
     return () => clearInterval(interval);
   }, [fetchLatestVideos]);
 
+  const featuredVideo = videos[0];
+  const secondaryVideos = videos.slice(1, 4);
+
   return (
     <section
       id="market-review"
-      className="relative overflow-hidden bg-transparent py-16 sm:py-24 border-b border-slate-200/70 dark:border-white/10 transition-colors"
+      className="relative overflow-hidden bg-transparent py-16 sm:py-24 border-b border-slate-200/70 dark:border-white/10"
     >
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <RevealOnScroll>
+        <RevealOnScroll variant="blur">
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-rose-500/40 dark:border-[#FF3D57]/30 bg-white/85 dark:bg-[#111622]/85 px-3.5 py-1 text-xs font-bold tracking-wider text-rose-600 dark:text-[#FF3D57] backdrop-blur-md shadow-sm">
+              <div className="inline-flex items-center gap-2 rounded-full border border-rose-500/35 bg-white/88 dark:bg-[#0F141F]/88 px-3.5 py-1 text-xs font-bold tracking-wider text-rose-600 dark:text-[#FF3D57] backdrop-blur-md shadow-sm">
                 <Youtube className="h-4 w-4 shrink-0" />
                 <span>{t.reviews.badge}</span>
                 <button
+                  type="button"
                   onClick={fetchLatestVideos}
                   title="Refresh"
                   className="ml-1 rounded-full p-0.5 hover:bg-rose-500/10 cursor-pointer"
                 >
                   <RefreshCw
-                    className={`h-3 w-3 text-amber-500 ${isSyncing ? "animate-spin" : ""}`}
+                    className={`h-3 w-3 text-amber-600 dark:text-[#D4AF37] ${
+                      isSyncing ? "animate-spin" : ""
+                    }`}
                   />
                 </button>
               </div>
-              <h2 className="mt-3 font-display text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+              <h2 className="mt-3 font-heading text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
                 {t.reviews.title}
               </h2>
-              <p className="mt-2 max-w-2xl text-sm sm:text-base text-slate-700 dark:text-slate-300">
+              <p className="mt-2 max-w-2xl text-sm sm:text-base text-slate-600 dark:text-slate-300">
                 {t.reviews.subtitle}
               </p>
             </div>
@@ -257,7 +263,7 @@ export default function WeeklyReviews() {
               href={siteConfig.socials.youtube.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-rose-500/40 bg-rose-600 dark:bg-[#FF3D57]/25 px-5 py-3 text-xs sm:text-sm font-extrabold text-white hover:bg-rose-700 dark:hover:bg-[#FF3D57] transition shrink-0 shadow-md backdrop-blur-md"
+              className="inline-flex h-11 items-center gap-2 rounded-xl border border-rose-500/40 bg-rose-600 dark:bg-[#FF3D57]/20 px-5 text-xs sm:text-sm font-bold text-white hover:bg-rose-700 dark:hover:bg-[#FF3D57] transition shrink-0 shadow-md backdrop-blur-md"
             >
               <Youtube className="h-4 w-4 shrink-0" />
               <span>YouTube {siteConfig.socials.youtube.handle}</span>
@@ -266,81 +272,142 @@ export default function WeeklyReviews() {
           </div>
         </RevealOnScroll>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {videos.map((video, index) => (
-            <RevealOnScroll key={video.id} delay={index * 0.07} className="h-full">
+        {/* Современная видеогалерея: крупный последний выпуск + 3 миниатюры */}
+        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12 items-stretch">
+          {featuredVideo && (
+            <RevealOnScroll variant="scale" className="lg:col-span-7 flex">
               <a
-                href={video.url}
+                href={featuredVideo.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/90 dark:border-white/12 bg-white/88 dark:bg-[#111622]/85 backdrop-blur-md shadow-md dark:shadow-xl transition-all duration-300 hover:-translate-y-1.5 hover:border-amber-500/60 dark:hover:border-[#F5B041]/50 hover:shadow-xl"
+                className="group flex w-full flex-col overflow-hidden rounded-3xl border border-slate-200/90 dark:border-white/12 bg-white/92 dark:bg-[#0F141F]/90 backdrop-blur-xl shadow-2xl transition-all duration-300 hover:-translate-y-1 hover:border-[#D4AF37]/60"
               >
                 <div className="relative aspect-video w-full overflow-hidden bg-slate-950">
                   <img
-                    src={video.thumbnail}
-                    alt={video.title}
+                    src={featuredVideo.thumbnail}
+                    alt={featuredVideo.title}
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
 
-                  <div className="absolute left-3 top-3 flex items-center gap-1.5">
-                    <span
-                      className={`rounded-md px-2 py-0.5 text-[10px] font-extrabold tracking-wider shadow ${
-                        index === 0
-                          ? "bg-[#00E676] text-[#0B0E14]"
-                          : "bg-black/80 text-[#F5B041] border border-[#F5B041]/40"
-                      }`}
-                    >
-                      {index === 0 ? t.reviews.newBadge : video.badge || t.reviews.defaultBadge}
+                  <div className="absolute left-4 top-4 flex items-center gap-2">
+                    <span className="rounded-lg bg-[#00E676] px-2.5 py-1 font-mono text-[11px] font-bold text-[#07090E] shadow">
+                      {t.reviews.latestFeaturedLabel}
+                    </span>
+                    <span className="rounded-lg border border-[#D4AF37]/40 bg-black/75 px-2.5 py-1 font-mono text-[10px] font-bold text-[#F5B041] backdrop-blur-md">
+                      {featuredVideo.badge || t.reviews.defaultBadge}
                     </span>
                   </div>
 
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="flex h-12 w-16 items-center justify-center rounded-xl bg-[#FF0000]/90 text-white shadow-[0_0_25px_rgba(255,0,0,0.5)] transition-transform duration-300 group-hover:scale-110">
-                      <Play className="h-6 w-6 fill-white ml-0.5" />
+                    <div className="flex h-16 w-20 items-center justify-center rounded-2xl bg-[#FF0000]/90 text-white shadow-[0_0_32px_rgba(255,0,0,0.5)] transition-transform duration-300 group-hover:scale-110">
+                      <Play className="h-7 w-7 fill-white ml-0.5" />
                     </div>
-                  </div>
-
-                  <div className="absolute bottom-2.5 right-2.5 flex items-center gap-1 rounded bg-black/85 px-2 py-0.5 text-[10px] font-semibold text-white">
-                    <span>{t.reviews.watchOnYoutube}</span>
-                    <ExternalLink className="h-2.5 w-2.5 text-[#F5B041]" />
                   </div>
                 </div>
 
-                <div className="flex flex-1 flex-col justify-between p-4">
-                  <div className="flex items-start gap-3">
+                <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
+                  <div className="flex items-start gap-3.5">
                     <img
                       src={assetPath("/logo.png")}
                       alt={siteConfig.name}
-                      className="h-9 w-9 shrink-0 rounded-full border border-[#F5B041]/50 object-cover mt-0.5"
+                      className="h-10 w-10 shrink-0 rounded-full border border-[#D4AF37]/60 object-cover mt-0.5"
                     />
                     <div className="min-w-0">
-                      <h3 className="line-clamp-2 text-sm font-bold leading-snug text-slate-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-[#F5B041] transition-colors">
-                        {video.title}
+                      <h3 className="font-heading text-base sm:text-xl font-bold leading-snug text-slate-900 dark:text-white group-hover:text-amber-700 dark:group-hover:text-[#F5B041] transition-colors">
+                        {featuredVideo.title}
                       </h3>
                       <p className="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">
-                        {siteConfig.name}
+                        {siteConfig.name} • {siteConfig.socials.youtube.handle}
                       </p>
                     </div>
                   </div>
 
-                  <div className="mt-4 flex items-center justify-between border-t border-slate-200 dark:border-white/5 pt-3 text-[11px] text-slate-500 dark:text-slate-400">
-                    <span className="flex items-center gap-1">
-                      <Calendar className="h-3.5 w-3.5 text-amber-600 dark:text-[#F5B041]" />
-                      {formatPublishDate(video.publishedAt, lang)}
-                    </span>
-                    {video.views && (
-                      <span className="flex items-center gap-1">
-                        <Eye className="h-3.5 w-3.5 text-emerald-600 dark:text-[#00E676]" />
-                        {video.views} {t.reviews.viewsSuffix}
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/80 dark:border-white/10 pt-4 text-xs text-slate-500 dark:text-slate-400">
+                    <div className="flex items-center gap-4">
+                      <span className="flex items-center gap-1.5">
+                        <Calendar className="h-3.5 w-3.5 text-amber-600 dark:text-[#D4AF37]" />
+                        {formatPublishDate(featuredVideo.publishedAt, lang)}
                       </span>
-                    )}
+                      {featuredVideo.views && (
+                        <span className="flex items-center gap-1.5">
+                          <Eye className="h-3.5 w-3.5 text-emerald-600 dark:text-[#00E676]" />
+                          {featuredVideo.views} {t.reviews.viewsSuffix}
+                        </span>
+                      )}
+                    </div>
+                    <span className="inline-flex items-center gap-1 font-bold text-amber-700 dark:text-[#F5B041]">
+                      <span>{t.reviews.watchOnYoutube}</span>
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </span>
                   </div>
                 </div>
               </a>
             </RevealOnScroll>
-          ))}
+          )}
+
+          {/* Миниатюры остальных видео */}
+          <div className="lg:col-span-5 flex flex-col justify-between gap-4">
+            <div className="flex items-center justify-between px-1">
+              <span className="font-mono text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                {t.reviews.moreVideosLabel}
+              </span>
+              <span className="font-mono text-[11px] text-amber-700 dark:text-[#D4AF37]">
+                {siteConfig.socials.youtube.handle}
+              </span>
+            </div>
+
+            {secondaryVideos.map((video, index) => (
+              <RevealOnScroll key={video.id} delay={(index + 1) * 0.07} className="flex-1">
+                <a
+                  href={video.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex h-full flex-col sm:flex-row overflow-hidden rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white/92 dark:bg-[#0F141F]/90 backdrop-blur-xl shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:border-[#D4AF37]/50"
+                >
+                  <div className="relative aspect-video sm:aspect-auto sm:w-44 shrink-0 overflow-hidden bg-slate-950">
+                    <img
+                      src={video.thumbnail}
+                      alt={video.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-black/25 group-hover:bg-black/15 transition-colors" />
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="flex h-10 w-12 items-center justify-center rounded-xl bg-[#FF0000]/90 text-white shadow-lg transition-transform duration-300 group-hover:scale-110">
+                        <Play className="h-4 w-4 fill-white ml-0.5" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-1 flex-col justify-between p-4 min-w-0">
+                    <div>
+                      <span className="inline-block rounded bg-slate-100 dark:bg-white/8 px-2 py-0.5 font-mono text-[10px] font-bold text-amber-700 dark:text-[#D4AF37]">
+                        {video.badge || t.reviews.defaultBadge}
+                      </span>
+                      <h3 className="mt-2 line-clamp-2 text-sm font-bold leading-snug text-slate-900 dark:text-white group-hover:text-amber-700 dark:group-hover:text-[#F5B041] transition-colors">
+                        {video.title}
+                      </h3>
+                    </div>
+
+                    <div className="mt-3 flex items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+                      <span className="flex items-center gap-1">
+                        <Calendar className="h-3 w-3 text-amber-600 dark:text-[#D4AF37]" />
+                        {formatPublishDate(video.publishedAt, lang)}
+                      </span>
+                      {video.views && (
+                        <span className="flex items-center gap-1">
+                          <Eye className="h-3 w-3 text-emerald-600 dark:text-[#00E676]" />
+                          {video.views}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </a>
+              </RevealOnScroll>
+            ))}
+          </div>
         </div>
       </div>
     </section>
