@@ -41,7 +41,15 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ru" className="dark" suppressHydrationWarning>
-      <body className="min-h-screen bg-slate-50 dark:bg-[#0B0E14] text-slate-900 dark:text-white antialiased selection:bg-[#F5B041] selection:text-[#0B0E14]">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&family=Montserrat:wght@600;700;800;900&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="min-h-screen bg-slate-50 dark:bg-[#0B0E14] font-sans text-slate-900 dark:text-white antialiased selection:bg-[#F5B041] selection:text-[#0B0E14]">
         <AppSettingsProvider>
           <PWAInstallProvider>{children}</PWAInstallProvider>
         </AppSettingsProvider>

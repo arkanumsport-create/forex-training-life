@@ -2,8 +2,10 @@
 
 import React, { createContext, useContext, useEffect, useState } from "react";
 
-export type Language = "ru" | "en";
+export type Language = "ru" | "en" | "tr" | "es";
 export type ThemeMode = "dark" | "light";
+
+const LANGUAGE_ORDER: Language[] = ["ru", "en", "tr", "es"];
 
 interface AppSettingsContextValue {
   lang: Language;
@@ -25,27 +27,13 @@ const AppSettingsContext = createContext<AppSettingsContextValue>({
 
 export const useAppSettings = () => useContext(AppSettingsContext);
 
+function isSupportedLang(val: string | null): val is Language {
+  return val === "ru" || val === "en" || val === "tr" || val === "es";
+}
+
 export function AppSettingsProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<Language>("ru");
   const [theme, setThemeState] = useState<ThemeMode>("dark");
-
-  useEffect(() => {
-    try {
-      const savedLang = localStorage.getItem("ftl_lang");
-      if (savedLang === "ru" || savedLang === "en") {
-        setLangState(savedLang);
-      }
-      const savedTheme = localStorage.getItem("ftl_theme");
-      if (savedTheme === "dark" || savedTheme === "light") {
-        setThemeState(savedTheme);
-        applyThemeClass(savedTheme);
-      } else {
-        applyThemeClass("dark");
-      }
-    } catch {
-      applyThemeClass("dark");
-    }
-  }, []);
 
   const applyThemeClass = (mode: ThemeMode) => {
     const html = document.documentElement;
@@ -60,6 +48,25 @@ export function AppSettingsProvider({ children }: { children: React.ReactNode })
     }
   };
 
+  useEffect(() => {
+    try {
+      const savedLang = localStorage.getItem("ftl_lang");
+      if (isSupportedLang(savedLang)) {
+        setLangState(savedLang);
+        document.documentElement.lang = savedLang;
+      }
+      const savedTheme = localStorage.getItem("ftl_theme");
+      if (savedTheme === "dark" || savedTheme === "light") {
+        setThemeState(savedTheme);
+        applyThemeClass(savedTheme);
+      } else {
+        applyThemeClass("dark");
+      }
+    } catch {
+      applyThemeClass("dark");
+    }
+  }, []);
+
   const setLang = (next: Language) => {
     setLangState(next);
     document.documentElement.lang = next;
@@ -69,7 +76,9 @@ export function AppSettingsProvider({ children }: { children: React.ReactNode })
   };
 
   const toggleLang = () => {
-    setLang(lang === "ru" ? "en" : "ru");
+    const idx = LANGUAGE_ORDER.indexOf(lang);
+    const next = LANGUAGE_ORDER[(idx + 1) % LANGUAGE_ORDER.length];
+    setLang(next);
   };
 
   const setTheme = (next: ThemeMode) => {

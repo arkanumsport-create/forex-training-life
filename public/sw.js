@@ -1,4 +1,4 @@
-const CACHE_NAME = "ftl-trading-pwa-v7";
+const CACHE_NAME = "ftl-trading-pwa-v8";
 const STATIC_ASSETS = [
   "/",
   "/manifest.json",
