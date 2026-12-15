@@ -1,7 +1,7 @@
-﻿{
+{
   "name": "ForexTraining Life",
   "short_name": "FTL Trading",
-  "description": "ForexTraining Life вЂ” РџСЂРѕС„РµСЃСЃРёРѕРЅР°Р»СЊРЅС‹Р№ С‚СЂРµР№РґРёРЅРі РЅР° СЂС‹РЅРєР°С… Forex Рё РљСЂРёРїС‚РѕРІР°Р»СЋС‚, РѕР±СѓС‡РµРЅРёРµ, РѕР±Р·РѕСЂС‹ СЂС‹РЅРєР° Рё СЃРёРіРЅР°Р»С‹.",
+  "description": "ForexTraining Life — Профессиональный трейдинг на рынках Forex и Криптовалют, обучение, обзоры рынка и сигналы.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -31,4 +31,3 @@
     }
   ]
 }
-
