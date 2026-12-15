@@ -34,3 +34,6 @@
   - **История сообщества без привязки к имени (`translations.ts`, `AboutTrader.tsx`, `EducationSection.tsx`, `SignalsSection.tsx`)**: полностью убрано имя Павел, переписана история на 4 языках (RU, EN, TR, ES) о команде трейдеров-практиков, прошедших тернистый путь и объединивших опыт для обучения комьюнити и создания совместного индикатора для копи-трейдинга.
   - **Живые графики и котировки TradingView (`TradingViewTerminal.tsx`, `MarketQuotesPanel.tsx`, `HomeClient.tsx`)**: добавлена лента котировок TradingView Ticker Tape в реальном времени и интерактивный график TradingView Advanced Chart с быстрым выбором всех 10 инструментов (5 Forex + 5 Crypto) и синхронизацией с темой и языком сайта.
   - **Копи-трейдинг Telegram `@kealem777` (`siteConfig.ts`, `SignalsSection.tsx`, `Footer.tsx`)**: подключена ссылка `https://t.me/kealem777` для подключения к копи-трейдингу.
+
+- [x] **Этап 14. Официальные живые котировки TradingView в правом блоке Hero (`v12`)**
+  - Заменён кастомный опрос курсов в `MarketQuotesPanel.tsx` на официальный виджет реального времени **TradingView Market Overview** (`embed-widget-market-overview.js`) с вкладками `Все (10)`, `Forex (5)`, `Crypto (5)`, синхронизацией темы и языка, без статусов задержки/загрузки и с быстрым переключением на интерактивный график `#live-chart`.
