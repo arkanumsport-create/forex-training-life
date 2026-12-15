@@ -53,15 +53,26 @@ export default function Footer() {
                 <p className="mt-3.5 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                   {t.footer.desc}
                 </p>
-                <a
-                  href={siteConfig.socials.telegramPersonal.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-[#D4AF37]/35 bg-[#D4AF37]/10 px-3 py-1.5 font-mono text-[11px] font-bold text-amber-800 dark:text-[#F5B041] hover:bg-[#D4AF37] hover:text-[#07090E] transition"
-                >
-                  <Send className="h-3 w-3 shrink-0" />
-                  <span>{siteConfig.socials.telegramPersonal.handle}</span>
-                </a>
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                  <a
+                    href={siteConfig.socials.telegramPersonal.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#D4AF37]/35 bg-[#D4AF37]/10 px-3 py-1.5 font-mono text-[11px] font-bold text-amber-800 dark:text-[#F5B041] hover:bg-[#D4AF37] hover:text-[#07090E] transition"
+                  >
+                    <Send className="h-3 w-3 shrink-0" />
+                    <span>{siteConfig.socials.telegramPersonal.handle}</span>
+                  </a>
+                  <a
+                    href={siteConfig.socials.telegramCopyTrading.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-sky-500/35 bg-sky-500/10 px-3 py-1.5 font-mono text-[11px] font-bold text-sky-700 dark:text-[#38BDF8] hover:bg-sky-500 hover:text-[#07090E] transition"
+                  >
+                    <Send className="h-3 w-3 shrink-0" />
+                    <span>Copy: {siteConfig.socials.telegramCopyTrading.handle}</span>
+                  </a>
+                </div>
               </div>
 
               <div className="lg:col-span-7 grid grid-cols-1 gap-3.5 sm:grid-cols-3">

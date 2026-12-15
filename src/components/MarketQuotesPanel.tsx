@@ -109,7 +109,11 @@ const BINANCE_SYMBOLS: Record<string, string> = {
   "BNB/USDT": "BNBUSDT",
 };
 
-export default function MarketQuotesPanel() {
+export default function MarketQuotesPanel({
+  onSelectChartSymbol,
+}: {
+  onSelectChartSymbol?: (tvSymbol: string) => void;
+}) {
   const { lang } = useAppSettings();
   const t = getT(lang);
 
@@ -570,19 +574,36 @@ export default function MarketQuotesPanel() {
                 </div>
               </div>
 
-              {/* Кнопка перехода на график TradingView */}
-              <a
-                href={quote.tvUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                title={t.hero.quotesPanel.openTradingView}
-                className="shrink-0 inline-flex items-center gap-1 rounded-lg border border-[#D4AF37]/35 bg-[#D4AF37]/10 px-2.5 py-1.5 text-[10px] sm:text-[11px] font-bold text-amber-800 dark:text-[#F5B041] hover:bg-[#D4AF37] hover:text-[#07090E] transition"
-              >
-                <span className="hidden xs:inline sm:inline">
-                  {t.hero.quotesPanel.viewChart}
-                </span>
-                <ExternalLink className="h-3 w-3 shrink-0" />
-              </a>
+              {/* Кнопка выбора живого графика на сайте + переход на TradingView */}
+              <div className="shrink-0 flex items-center gap-1">
+                {onSelectChartSymbol ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onSelectChartSymbol(quote.tvSymbol);
+                      document
+                        .getElementById("live-chart")
+                        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+                    }}
+                    title={t.hero.quotesPanel.viewChart}
+                    className="inline-flex items-center gap-1 rounded-lg border border-[#D4AF37]/35 bg-[#D4AF37]/10 px-2.5 py-1.5 text-[10px] sm:text-[11px] font-bold text-amber-800 dark:text-[#F5B041] hover:bg-[#D4AF37] hover:text-[#07090E] transition cursor-pointer"
+                  >
+                    <LineChart className="h-3 w-3 shrink-0" />
+                    <span className="hidden xs:inline sm:inline">
+                      {t.hero.quotesPanel.viewChart}
+                    </span>
+                  </button>
+                ) : null}
+                <a
+                  href={quote.tvUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={t.hero.quotesPanel.openTradingView}
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-slate-200 dark:border-white/12 bg-white/80 dark:bg-[#131926] text-slate-600 dark:text-slate-300 hover:border-[#D4AF37] hover:text-amber-700 dark:hover:text-[#F5B041] transition"
+                >
+                  <ExternalLink className="h-3 w-3 shrink-0" />
+                </a>
+              </div>
             </div>
           );
         })}

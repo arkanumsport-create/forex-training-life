@@ -31,7 +31,7 @@ export default function SignalsSection() {
 
   const copyTradingHref =
     siteConfig.socials.copyTradingExternalUrl ||
-    siteConfig.socials.telegramPersonal.url;
+    siteConfig.socials.telegramCopyTrading.url;
 
   const activeData = isBuy
     ? {
@@ -273,7 +273,7 @@ export default function SignalsSection() {
         </RevealOnScroll>
       </div>
 
-      {/* Блок 2: Копи-трейдинг (полная история алгоритма + личный Telegram @EminForexTrainingLife) */}
+      {/* Блок 2: Копи-трейдинг (история алгоритма сообщества + Telegram @kealem777) */}
       <div id="copy-trading">
         <RevealOnScroll variant="module-open" delay={0.08}>
           <div className="rounded-3xl border border-sky-500/35 bg-white/80 dark:bg-[#0F141F]/74 p-6 sm:p-8 lg:p-10 backdrop-blur-md shadow-2xl">
@@ -299,7 +299,7 @@ export default function SignalsSection() {
                 </p>
               </div>
 
-              {/* Личный Telegram Павла для подключения копитрейдинга */}
+              {/* Telegram @kealem777 для подключения копитрейдинга */}
               <a
                 href={copyTradingHref}
                 target="_blank"
@@ -308,7 +308,7 @@ export default function SignalsSection() {
               >
                 <Send className="h-4 w-4 shrink-0" />
                 <span>
-                  {t.services.copyTrading.ctaLabel} ({siteConfig.socials.telegramPersonal.handle})
+                  {t.services.copyTrading.ctaLabel} ({siteConfig.socials.telegramCopyTrading.handle})
                 </span>
               </a>
             </div>

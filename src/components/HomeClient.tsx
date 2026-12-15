@@ -10,6 +10,7 @@ import {
 import Navbar from "@/components/Navbar";
 import FloatingSectionNav from "@/components/FloatingSectionNav";
 import HeroAnimated from "@/components/HeroAnimated";
+import TradingViewTerminal from "@/components/TradingViewTerminal";
 import AboutTrader from "@/components/AboutTrader";
 import ServicesSection from "@/components/ServicesSection";
 import WeeklyReviews from "@/components/WeeklyReviews";
@@ -20,6 +21,7 @@ import { assetPath } from "@/config/siteConfig";
 
 export default function HomeClient() {
   const [introDone, setIntroDone] = useState(false);
+  const [selectedTvSymbol, setSelectedTvSymbol] = useState("OANDA:XAUUSD");
   const bgVideoRef = useRef<HTMLVideoElement | null>(null);
 
   useEffect(() => {
@@ -67,7 +69,11 @@ export default function HomeClient() {
 
           {/* Основной контент */}
           <main className="flex-1">
-            <HeroAnimated />
+            <HeroAnimated onSelectChartSymbol={setSelectedTvSymbol} />
+            <TradingViewTerminal
+              selectedSymbol={selectedTvSymbol}
+              onSelectSymbol={setSelectedTvSymbol}
+            />
             <AboutTrader />
             <ServicesSection />
             <WeeklyReviews />

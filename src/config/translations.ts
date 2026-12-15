@@ -2,6 +2,7 @@ import type { Language } from "@/context/AppSettingsContext";
 
 export interface MarketQuote {
   symbol: string;
+  tvSymbol: string;
   label: string;
   category: "forex" | "crypto";
   price: string;
@@ -15,6 +16,7 @@ export interface MarketQuote {
 export const MARKET_QUOTES: MarketQuote[] = [
   {
     symbol: "XAU/USD",
+    tvSymbol: "OANDA:XAUUSD",
     label: "Gold Spot / USD",
     category: "forex",
     price: "2,718.45",
@@ -25,6 +27,7 @@ export const MARKET_QUOTES: MarketQuote[] = [
   },
   {
     symbol: "EUR/USD",
+    tvSymbol: "FX:EURUSD",
     label: "Euro / US Dollar",
     category: "forex",
     price: "1.0548",
@@ -34,6 +37,7 @@ export const MARKET_QUOTES: MarketQuote[] = [
   },
   {
     symbol: "GBP/USD",
+    tvSymbol: "FX:GBPUSD",
     label: "British Pound / USD",
     category: "forex",
     price: "1.2694",
@@ -43,6 +47,7 @@ export const MARKET_QUOTES: MarketQuote[] = [
   },
   {
     symbol: "USD/JPY",
+    tvSymbol: "FX:USDJPY",
     label: "US Dollar / Yen",
     category: "forex",
     price: "153.82",
@@ -52,6 +57,7 @@ export const MARKET_QUOTES: MarketQuote[] = [
   },
   {
     symbol: "USD/CHF",
+    tvSymbol: "FX:USDCHF",
     label: "US Dollar / Franc",
     category: "forex",
     price: "0.8842",
@@ -61,6 +67,7 @@ export const MARKET_QUOTES: MarketQuote[] = [
   },
   {
     symbol: "BTC/USDT",
+    tvSymbol: "BINANCE:BTCUSDT",
     label: "Bitcoin",
     category: "crypto",
     price: "96,420.00",
@@ -70,6 +77,7 @@ export const MARKET_QUOTES: MarketQuote[] = [
   },
   {
     symbol: "ETH/USDT",
+    tvSymbol: "BINANCE:ETHUSDT",
     label: "Ethereum",
     category: "crypto",
     price: "3,485.60",
@@ -79,6 +87,7 @@ export const MARKET_QUOTES: MarketQuote[] = [
   },
   {
     symbol: "SOL/USDT",
+    tvSymbol: "BINANCE:SOLUSDT",
     label: "Solana",
     category: "crypto",
     price: "242.15",
@@ -88,6 +97,7 @@ export const MARKET_QUOTES: MarketQuote[] = [
   },
   {
     symbol: "XRP/USDT",
+    tvSymbol: "BINANCE:XRPUSDT",
     label: "Ripple",
     category: "crypto",
     price: "1.4820",
@@ -97,6 +107,7 @@ export const MARKET_QUOTES: MarketQuote[] = [
   },
   {
     symbol: "BNB/USDT",
+    tvSymbol: "BINANCE:BNBUSDT",
     label: "BNB Chain",
     category: "crypto",
     price: "654.30",
@@ -164,6 +175,14 @@ export interface TranslationSchema {
       overviewCrypto: string;
       advancingLabel: string;
     };
+  };
+  liveCharts: {
+    badge: string;
+    title: string;
+    subtitle: string;
+    openFullChart: string;
+    liveStatus: string;
+    selectPairLabel: string;
   };
   about: {
     badge: string;
@@ -373,38 +392,47 @@ export const translations: Record<Language, TranslationSchema> = {
         advancingLabel: "в росте",
       },
     },
-    about: {
-      badge: "О НАС • ИСТОРИЯ И МЕТОДОЛОГИЯ",
-      title: "История Павла: путь к системному трейдингу с 2008 года",
+    liveCharts: {
+      badge: "TRADINGVIEW • РЕАЛЬНОЕ ВРЕМЯ",
+      title: "Живые графики и котировки TradingView",
       subtitle:
-        "От аудиторий экономического факультета и первых рыночных испытаний — к выверенной торговой системе, авторскому индикатору и круглосуточному копитрейдингу.",
-      methodTag: "ТОРГОВАЯ МЕТОДОЛОГИЯ",
-      authorName: "Павел — основатель ForexTraining Life",
-      authorRole: "Трейдер-практик • Экономист • Создатель индикатора и алгоритма",
+        "Переключайтесь между ключевыми парами Forex, золотом XAU/USD и криптовалютами — интерактивный график и лента котировок обновляются в реальном времени.",
+      openFullChart: "Открыть на TradingView",
+      liveStatus: "Поток TradingView онлайн",
+      selectPairLabel: "Выберите инструмент:",
+    },
+    about: {
+      badge: "О СООБЩЕСТВЕ • ИСТОРИЯ И МЕТОДОЛОГИЯ",
+      title: "История нашего сообщества: от тернистого пути к системному трейдингу",
+      subtitle:
+        "Объединение практикующих трейдеров, которые прошли через все испытания рынка, собрали воедино знания и опыт для обучения комьюнити и создали собственный индикатор для копи-трейдинга.",
+      methodTag: "КОЛЛЕКТИВНЫЙ ОПЫТ",
+      authorName: "Сообщество ForexTraining Life",
+      authorRole: "Объединение трейдеров-практиков • Академия • Копи-трейдинг",
       pillars: [
         {
-          title: "Обучение — полный курс для новичков",
-          desc: "Пошаговая программа по трейдингу с нуля: от психологии, структуры рынка и риск-менеджмента до стабильного заработка на Форекс.",
+          title: "Обучение комьюнити от практиков",
+          desc: "Пошаговая программа по трейдингу с нуля: от психологии, структуры рынка и риск-менеджмента до стабильного заработка на Форекс и Криптовалютах.",
         },
         {
-          title: "Авторский индикатор (6+ лет в рынке)",
-          desc: "Собственная разработка, которая торгует уже более шести лет и сохраняет положительную статистику при любых изменениях рынка.",
+          title: "Совместный индикатор (6+ лет в рынке)",
+          desc: "Результат коллективной работы и личного опыта участников сообщества: индикатор работает более шести лет с положительной статистикой при любых рыночных циклах.",
         },
         {
           title: "Автоматический алгоритм и Копи-трейдинг",
-          desc: "Робот-советник на базе индикатора (H4 / H1): открывает интрадей и среднесрок, тралит стоп-лосс, ставит в безубыток и работает под любой депозит 24/7.",
+          desc: "На базе нашего индикатора (H4 / H1): открывает интрадей и среднесрочные сделки, тралит стоп-лосс, ставит в безубыток и работает под любой депозит 24/7.",
         },
       ],
       storyParagraphs: [
-        "Меня зовут Павел. Я учился на экономическом факультете Российского государственного университета, и с 2008 года мой искренний интерес к экономике и международным экономическим отношениям шаг за шагом привёл меня на рынок Форекс.",
-        "Этот путь не был безоблачным. Как и у многих, поначалу не всё получалось: сказывались проблемы с психологией, сомнения и поспешные решения, из-за которых первые депозиты уходили в минус. Но упорная работа над собой, глубокое изучение рыночной механики и внутренняя дисциплина превратили хаос графиков в чёткую, предсказуемую систему, при которой я научился стабильно зарабатывать и передавать этот опыт другим.",
-        "Свои знания я воплотил в конкретных продуктах: создал полный курс обучения, который идеально подходит для новичков, а также собственный индикатор, работающий уже более шести лет с положительной статистикой вопреки любым рыночным переменам. С помощью современных технологий на основе этого индикатора мы разработали автоматический алгоритм: робот-советник самостоятельно открывает и закрывает продуманные сделки интрадей и среднесрок на таймфреймах H4 и H1, подтягивает стоп-лосс, переводит позиции в безубыток, подстраивается под любой депозит и приносит прибыль круглые сутки через копитрейдинг.",
+        "История ForexTraining Life началась с объединения трейдеров-практиков, каждый из которых прошёл долгий и тернистый путь на финансовых рынках. Мы лично столкнулись со всеми испытаниями торговли: высокой волатильностью, болезненными просадками, психологическим давлением и поиском по-настоящему рабочих правил.",
+        "Вместо того чтобы сдаться после первых неудач, мы объединили наши знания, дисциплину и реальный рыночный опыт в единую систему. Постепенно хаос графиков превратился в чёткую и воспроизводимую методологию — так появилось сообщество ForexTraining Life, главная цель которого — организовать честное обучение комьюнити и взаимную поддержку трейдеров.",
+        "Совместными усилиями и опираясь на многолетний личный опыт каждого участника команды, мы создали не только структурированный курс для новичков и практиков, но и собственный индикатор для копи-трейдинга с более чем шестилетней положительной статистикой. На основе этого индикатора наш алгоритм 24/7 ведёт продуманные сделки на таймфреймах H4 и H1 (интрадей и среднесрок), подтягивает стоп-лосс, переводит позиции в безубыток и гибко подстраивается под любой депозит.",
       ],
       counters: [
-        { value: "17+", label: "Лет пути с 2008 года", accent: "gold" },
+        { value: "17+", label: "Лет опыта команды", accent: "gold" },
         { value: "6+ лет", label: "Статистика индикатора", accent: "green" },
         { value: "H4 & H1", label: "Интрадей и среднесрок", accent: "green" },
-        { value: "24/7", label: "Робот и Копи-трейдинг", accent: "gold" },
+        { value: "24/7", label: "Индикатор и Копи-трейдинг", accent: "gold" },
       ],
       schematic: {
         headerTag: "ВИЗУАЛЬНАЯ МОДЕЛЬ АНАЛИЗА",
@@ -494,16 +522,16 @@ export const translations: Record<Language, TranslationSchema> = {
         },
       },
       copyTrading: {
-        tag: "КОПИ-ТРЕЙДИНГ • РОБОТ-СОВЕТНИК",
-        title: "Автоматический алгоритм и Копи-трейдинг 24/7",
+        tag: "КОПИ-ТРЕЙДИНГ • ИНДИКАТОР СООБЩЕСТВА",
+        title: "Индикатор для Копи-трейдинга и Алгоритм 24/7",
         subtitle:
-          "С помощью современных технологий мы создали автоматический алгоритм на базе нашего авторского индикатора (6+ лет в рынке), который самостоятельно открывает и закрывает сделки и приносит прибыль круглые сутки.",
+          "Совместными усилиями и опираясь на личный опыт трейдеров нашего сообщества мы создали индикатор (6+ лет в рынке) и автоматический алгоритм, который самостоятельно ведёт сделки и приносит прибыль круглые сутки.",
         story:
-          "Наш робот-советник работает на проверенных таймфреймах H4 и H1, открывая продуманные сделки как внутри дня (интрадей), так и в среднесрок. Алгоритм сам подтягивает стоп-лосс, переводит открытую позицию в безубыток и гибко подстраивается под любой размер депозита — для комфортного и системного копитрейдинга.",
+          "Наш робот-советник работает на проверенных таймфреймах H4 и H1, открывая продуманные сделки как внутри дня (интрадей), так и в среднесрок. Алгоритм сам подтягивает стоп-лосс, переводит открытую позицию в безубыток и гибко подстраивается под любой размер депозита — для комфортного и системного копи-трейдинга.",
         points: [
           {
             title: "На базе индикатора 6+ лет",
-            desc: "Сигналы формируются авторским индикатором с более чем шестилетней положительной статистикой при любых изменениях рынка.",
+            desc: "Сигналы формируются коллективно созданным индикатором с более чем шестилетней положительной статистикой при любых изменениях рынка.",
           },
           {
             title: "Таймфреймы H4 и H1",
@@ -515,12 +543,12 @@ export const translations: Record<Language, TranslationSchema> = {
           },
           {
             title: "Под любой депозит • 24/7",
-            desc: "Советник подстраивается под объём любого депозита и ведёт торговлю круглые сутки в формате копитрейдинга.",
+            desc: "Советник подстраивается под объём любого депозита и ведёт торговлю круглые сутки в формате копи-трейдинга.",
           },
         ],
-        ctaLabel: "Подключиться к копитрейдингу",
+        ctaLabel: "Подключиться к копи-трейдингу",
         disclaimer:
-          "Торговля на финансовых рынках сопряжена с рисками. Подробности подключения и актуальную статистику алгоритма уточняйте в официальном Telegram-канале.",
+          "Торговля на финансовых рынках сопряжена с рисками. Подробности подключения к копи-трейдингу и статистику индикатора уточняйте в Telegram @kealem777.",
       },
     },
     reviews: {
@@ -672,38 +700,47 @@ export const translations: Record<Language, TranslationSchema> = {
         advancingLabel: "advancing",
       },
     },
-    about: {
-      badge: "ABOUT US • STORY & METHODOLOGY",
-      title: "Pavel's Story: A Path to Systematic Trading Since 2008",
+    liveCharts: {
+      badge: "TRADINGVIEW • REAL-TIME",
+      title: "Live TradingView Charts & Real-Time Quotes",
       subtitle:
-        "From university economics lecture halls and early market setbacks to a disciplined trading system, a 6+ year indicator, and 24/7 algorithmic copy trading.",
-      methodTag: "TRADING METHODOLOGY",
-      authorName: "Pavel — Founder of ForexTraining Life",
-      authorRole: "Practicing Trader • Economist • Creator of Indicator & Algorithm",
+        "Switch between major Forex pairs, Gold XAU/USD, and top Cryptocurrencies — the interactive chart and ticker tape stream live market updates.",
+      openFullChart: "Open on TradingView",
+      liveStatus: "TradingView Live Feed",
+      selectPairLabel: "Select instrument:",
+    },
+    about: {
+      badge: "OUR COMMUNITY • STORY & METHODOLOGY",
+      title: "Community Story: From a Thorny Path to Systematic Trading",
+      subtitle:
+        "A union of practicing traders who went through a tough, thorny journey in the markets, pooled their knowledge to organize community training, and built a proprietary copy-trading indicator.",
+      methodTag: "COLLECTIVE EXPERIENCE",
+      authorName: "ForexTraining Life Community",
+      authorRole: "Union of Practicing Traders • Academy • Copy Trading",
       pillars: [
         {
-          title: "Complete Trading Course (Beginner-Friendly)",
-          desc: "A full step-by-step program designed for beginners: from trading psychology and market structure to earning consistently on Forex.",
+          title: "Community Training by Practitioners",
+          desc: "A step-by-step program from scratch: from trading psychology and market structure to consistent results in Forex and Crypto.",
         },
         {
-          title: "Proprietary Indicator (6+ Years Live)",
-          desc: "An original indicator trading for over six years with positive long-term performance across changing market regimes.",
+          title: "Shared Community Indicator (6+ Years Live)",
+          desc: "Built through joint efforts and personal trading experience: running for over six years with positive long-term statistics across market cycles.",
         },
         {
           title: "Automated Algorithm & Copy Trading (H4 / H1)",
-          desc: "Built on our indicator: executes intraday & swing trades, trails Stop-Loss, sets breakeven, and adapts to any deposit 24/7.",
+          desc: "Powered by our indicator: executes intraday & swing trades, trails Stop-Loss, sets breakeven, and adapts to any deposit 24/7.",
         },
       ],
       storyParagraphs: [
-        "My name is Pavel. I studied at the Faculty of Economics of Russian State University, and since 2008 a lifelong passion for economics and international economic relations led me naturally into the Forex market and active trading.",
-        "The journey was never effortless. Early on, not everything worked out: psychological hurdles and emotional trades caused my first deposits to end in drawdown. Yet persistent self-discipline, relentless study, and deep psychological work transformed those setbacks into a structured system where I learned to trade profitably and teach others to earn on Forex.",
-        "Out of that experience came concrete tools: a complete trading course tailored for beginners, and my own indicator that has been trading for over six years with positive statistics despite shifting market cycles. Using modern technology, we also built an automated algorithm on top of this indicator — a trading advisor that opens and closes thoughtful intraday and swing trades on H4 and H1 timeframes, trails Stop-Loss, moves Stop-Loss to breakeven, adapts to any deposit size, and works 24/7 via Copy Trading.",
+        "ForexTraining Life began when a group of practicing traders—each of whom had walked a long and thorny path across financial markets—decided to join forces. Everyone in our core team went through the hardest lessons of trading firsthand: high volatility, painful drawdowns, emotional pressure, and the long search for rules that truly endure.",
+        "Instead of stopping at early setbacks, we gathered all our hard-won knowledge, discipline, and practical market experience into one unified system. Step by step, chart chaos turned into a clear, repeatable methodology — giving birth to ForexTraining Life, a community built around honest trader education and mutual support.",
+        "Through joint efforts and years of personal practice, we turned that shared experience into concrete tools: a complete training program for beginners and experienced traders alike, and a proprietary copy-trading indicator with over six years of positive performance. Built on top of this indicator, our automated algorithm operates 24/7 on H4 and H1 timeframes, managing intraday and swing entries, trailing Stop-Loss, securing breakeven, and scaling smoothly to any deposit size.",
       ],
       counters: [
-        { value: "17+", label: "Years Since 2008", accent: "gold" },
+        { value: "17+", label: "Years Combined Experience", accent: "gold" },
         { value: "6+ yrs", label: "Indicator Track Record", accent: "green" },
         { value: "H4 & H1", label: "Intraday & Swing", accent: "green" },
-        { value: "24/7", label: "Robot & Copy Trading", accent: "gold" },
+        { value: "24/7", label: "Indicator & Copy Trading", accent: "gold" },
       ],
       schematic: {
         headerTag: "ANALYTICAL FRAMEWORK MODEL",
@@ -793,16 +830,16 @@ export const translations: Record<Language, TranslationSchema> = {
         },
       },
       copyTrading: {
-        tag: "COPY TRADING • TRADING ROBOT",
-        title: "Automated Indicator Algorithm & 24/7 Copy Trading",
+        tag: "COPY TRADING • COMMUNITY INDICATOR",
+        title: "Copy-Trading Indicator & 24/7 Automated Algorithm",
         subtitle:
-          "Powered by modern technology and our proprietary indicator (6+ years live), our automated trading advisor opens and closes calculated positions around the clock.",
+          "Created through the joint efforts and personal experience of our trading community, our proprietary indicator (6+ years live) powers an automated algorithm that trades around the clock.",
         story:
           "Operating on H4 and H1 timeframes, the algorithm executes disciplined intraday and swing setups. It automatically trails Stop-Loss, moves positions to breakeven, and scales smoothly to any deposit size — letting you participate seamlessly through 24/7 Copy Trading.",
         points: [
           {
             title: "6+ Year Indicator Core",
-            desc: "Driven by our proprietary indicator with over six years of positive performance across shifting markets.",
+            desc: "Driven by our community-built indicator with over six years of positive performance across shifting markets.",
           },
           {
             title: "H4 & H1 Timeframes",
@@ -817,9 +854,9 @@ export const translations: Record<Language, TranslationSchema> = {
             desc: "Our advisor adapts position sizing to any deposit and operates continuously via Copy Trading.",
           },
         ],
-        ctaLabel: "Join Copy Trading via Telegram",
+        ctaLabel: "Join Copy Trading",
         disclaimer:
-          "Trading involves financial risk; past performance does not guarantee future results. Contact us in Telegram for connection details.",
+          "Trading involves financial risk; past performance does not guarantee future results. Contact us on Telegram @kealem777 for copy-trading connection details.",
       },
     },
     reviews: {
@@ -971,38 +1008,47 @@ export const translations: Record<Language, TranslationSchema> = {
         advancingLabel: "yükselişte",
       },
     },
-    about: {
-      badge: "HAKKIMIZDA • HİKAYE VE METODOLOJİ",
-      title: "Pavel'in Hikayesi: 2008'den Bugüne Sistematik Trading",
+    liveCharts: {
+      badge: "TRADINGVIEW • GERÇEK ZAMANLI",
+      title: "Canlı TradingView Grafikleri ve Piyasa Kurları",
       subtitle:
-        "Ekonomi fakültesi sıralarından ve ilk piyasa zorluklarından disiplinli bir işlem sistemine, 6+ yıllık özgün indikatöre ve 7/24 kopya işlem algoritmasına.",
-      methodTag: "İŞLEM METODOLOJİSİ",
-      authorName: "Pavel — ForexTraining Life Kurucusu",
-      authorRole: "Aktif Trader • Ekonomist • İndikatör ve Algoritma Geliştiricisi",
+        "Başlıca Forex pariteleri, Altın XAU/USD ve önde gelen kripto paralar arasında geçiş yapın — etkileşimli grafik ve bant akışı gerçek zamanlı güncellenir.",
+      openFullChart: "TradingView'de Aç",
+      liveStatus: "Canlı TradingView Akışı",
+      selectPairLabel: "Enstrüman seçin:",
+    },
+    about: {
+      badge: "TOPLULUĞUMUZ • HİKAYE VE METODOLOJİ",
+      title: "Topluluğumuzun Hikayesi: Zorlu Yollardan Sistematik Trading'e",
+      subtitle:
+        "Piyasalarda çetin ve dikenli bir yoldan geçen, tüm bilgi ve tecrübelerini topluluk eğitimi için birleştiren ve ortak emekle kopya işlem indikatörünü geliştiren aktif trader birliği.",
+      methodTag: "ORTAK TECRÜBE",
+      authorName: "ForexTraining Life Topluluğu",
+      authorRole: "Aktif Trader Birliği • Akademi • Kopya İşlem",
       pillars: [
         {
-          title: "Yeni Başlayanlar İçin Tam Eğitim Kursu",
-          desc: "Sıfırdan Forex öğrenmek isteyenler için psikoloji, piyasa yapısı ve risk yönetimini kapsayan kapsamlı eğitim programı.",
+          title: "Uygulayıcılardan Topluluk Eğitimi",
+          desc: "Sıfırdan Forex ve Kripto öğrenmek isteyenler için psikoloji, piyasa yapısı ve risk yönetimini kapsayan adım adım eğitim programı.",
         },
         {
-          title: "Özgün İndikatör (6+ Yıllık Geçmiş)",
-          desc: "Altı yılı aşkın süredir işlem yapan ve değişen piyasa koşullarına rağmen pozitif istatistiğini koruyan özel geliştirme.",
+          title: "Ortak İndikatör (6+ Yıllık Geçmiş)",
+          desc: "Ekibimizin ortak emeği ve kişisel piyasa tecrübesiyle geliştirildi: altı yılı aşkın süredir değişen piyasalara rağmen pozitif performans sunar.",
         },
         {
           title: "Otomatik Algoritma ve Kopya İşlem (H4 / H1)",
-          desc: "İndikatör tabanlı robot danışman: gün içi ve orta vadeli işlemler açar, Stop-Loss takip eder, başabaşa çeker ve her bakiyeye uyum sağlar.",
+          desc: "İndikatörümüz üzerine kurulu robot danışman: gün içi ve orta vadeli işlemler açar, Stop-Loss takip eder, başabaşa çeker ve 7/24 her bakiyeye uyum sağlar.",
         },
       ],
       storyParagraphs: [
-        "Adım Pavel. Rusya Devlet Üniversitesi Ekonomi Fakültesi'nde eğitim aldım. 2008 yılından bu yana ekonomiye ve uluslararası ekonomik ilişkilere duyduğum derin ilgi beni Forex piyasasına ve aktif ticarete yönlendirdi.",
-        "Başlangıçta her şey kolay değildi: psikolojik baskılar ve duygusal kararlar nedeniyle ilk depozitolarım eksiye düştü. Ancak kendim üzerinde yoğun çalışarak, piyasayı derinlemesine öğrenerek ve psikolojik disiplin kazanarak Forex'te istikrarlı kazanç sağlayan ve başkalarına da öğretebileceğim bir sistem kurdum.",
-        "Bu birikimle yeni başlayanlar için uygun tam kapsamlı bir eğitim kursu ve 6 yılı aşkın süredir değişen piyasalara rağmen pozitif sonuç veren kendi indikatörümü oluşturdum. Modern teknolojilerle bu indikatör üzerine H4 ve H1 zaman dilimlerinde çalışan, gün içi ve orta vadeli bilinçli işlemler açıp kapatan, Stop-Loss'u takip edip başabaşa çeken, her depozitoya uyum sağlayarak 7/24 kopya işlem sunan otomatik bir robot danışman geliştirdik.",
+        "ForexTraining Life'ın hikayesi, her biri finans piyasalarında uzun ve dikenli bir yoldan geçmiş aktif traderların güçlerini birleştirmesiyle başladı. Ekibimizdeki herkes ticaretin en zorlu sınavlarını bizzat yaşadı: yüksek volatilite, ağır düşüşler, psikolojik baskı ve gerçekten işe yarayan kuralların arayışı.",
+        "İlk zorluklarda pes etmek yerine yıllar içinde biriktirdiğimiz tüm bilgi, disiplin ve gerçek işlem tecrübesini tek bir sistemde topladık. Zamanla grafiklerdeki karmaşa net ve tekrarlanabilir bir metodolojiye dönüştü — böylece şeffaf bir topluluk eğitimi ve karşılıklı destek sunan ForexTraining Life doğdu.",
+        "Ortak çabalarımız ve yıllara dayanan kişisel tecrübemizle sadece yeni başlayanlar ve deneyimli yatırımcılar için kapsamlı bir eğitim kursu değil, aynı zamanda 6 yılı aşkın süredir pozitif istatistiğe sahip kendi kopya işlem indikatörümüzü de geliştirdik. Bu indikatör temelinde çalışan otomatik algoritmamız, H4 ve H1 zaman dilimlerinde 7/24 gün içi ve orta vadeli işlemler açar, Stop-Loss'u takip edip başabaşa çeker ve her depozito büyüklüğüne uyum sağlar.",
       ],
       counters: [
-        { value: "17+", label: "2008'den Beri Tecrübe", accent: "gold" },
+        { value: "17+", label: "Ekibin Toplam Tecrübesi", accent: "gold" },
         { value: "6+ yıl", label: "İndikatör İstatistiği", accent: "green" },
         { value: "H4 & H1", label: "Gün İçi ve Orta Vade", accent: "green" },
-        { value: "24/7", label: "Robot ve Kopya İşlem", accent: "gold" },
+        { value: "24/7", label: "İndikatör ve Kopya İşlem", accent: "gold" },
       ],
       schematic: {
         headerTag: "ANALİTİK YAPI MODELİ",
@@ -1092,16 +1138,16 @@ export const translations: Record<Language, TranslationSchema> = {
         },
       },
       copyTrading: {
-        tag: "KOPYA İŞLEM • ROBOT DANIŞMAN",
-        title: "Otomatik İndikatör Algoritması ve 7/24 Kopya İşlem",
+        tag: "KOPYA İŞLEM • TOPLULUK İNDİKATÖRÜ",
+        title: "Kopya İşlem İndikatörü ve 7/24 Otomatik Algoritma",
         subtitle:
-          "Modern teknolojilerle 6+ yıllık özgün indikatörümüz üzerine kurduğumuz otomatik algoritma, gün boyu bilinçli işlemler açıp kapatarak kopya işlem üzerinden kazanç sağlar.",
+          "Topluluğumuzdaki traderların ortak çabası ve kişisel deneyimleriyle oluşturduğumuz 6+ yıllık indikatör ve otomatik algoritma, gün boyu bilinçli işlemler açıp kapatarak kopya işlem üzerinden kazanç sağlar.",
         story:
           "Robot danışmanımız H4 ve H1 zaman dilimlerinde çalışarak hem gün içi (intraday) hem de orta vadeli işlemler gerçekleştirir. Stop-Loss seviyesini otomatik takip eder, pozisyonu başabaş noktasına çeker ve her büyüklükteki depozitoya uyum sağlayarak 7/24 çalışır.",
         points: [
           {
             title: "6+ Yıllık İndikatör Temeli",
-            desc: "Piyasadaki değişimlere rağmen altı yılı aşkın süredir pozitif istatistiğe sahip özgün indikatöre dayanır.",
+            desc: "Piyasadaki değişimlere rağmen altı yılı aşkın süredir pozitif istatistiğe sahip topluluk indikatörümüze dayanır.",
           },
           {
             title: "H4 ve H1 Zaman Dilimleri",
@@ -1116,9 +1162,9 @@ export const translations: Record<Language, TranslationSchema> = {
             desc: "Robot danışman her hesap bakiyesine uyum sağlar ve kopya işlem ile kesintisiz çalışır.",
           },
         ],
-        ctaLabel: "Telegram'dan Kopya İşleme Katıl",
+        ctaLabel: "Kopya İşleme Katıl",
         disclaimer:
-          "Finansal piyasalarda işlem yapmak risk içerir; geçmiş sonuçlar gelecekteki getiriyi garanti etmez. Detaylar için Telegram'dan yazabilirsiniz.",
+          "Finansal piyasalarda işlem yapmak risk içerir; geçmiş sonuçlar gelecekteki getiriyi garanti etmez. Kopya işlem bağlantısı için Telegram: @kealem777.",
       },
     },
     reviews: {
@@ -1270,38 +1316,47 @@ export const translations: Record<Language, TranslationSchema> = {
         advancingLabel: "al alza",
       },
     },
-    about: {
-      badge: "SOBRE NOSOTROS • HISTORIA Y METODOLOGÍA",
-      title: "La historia de Pavel: camino al trading sistemático desde 2008",
+    liveCharts: {
+      badge: "TRADINGVIEW • TIEMPO REAL",
+      title: "Gráficos y Cotizaciones TradingView en Tiempo Real",
       subtitle:
-        "Desde la facultad de economía y los primeros tropiezos en el mercado hasta un sistema rentable, un indicador con más de 6 años de recorrido y copy trading 24/7.",
-      methodTag: "METODOLOGÍA DE TRADING",
-      authorName: "Pavel — Fundador de ForexTraining Life",
-      authorRole: "Trader profesional • Economista • Creador del indicador y algoritmo",
+        "Cambia al instante entre los principales pares Forex, Oro XAU/USD y criptomonedas — el gráfico interactivo y la cinta de precios se actualizan en vivo.",
+      openFullChart: "Abrir en TradingView",
+      liveStatus: "Flujo TradingView en vivo",
+      selectPairLabel: "Selecciona un instrumento:",
+    },
+    about: {
+      badge: "NUESTRA COMUNIDAD • HISTORIA Y METODOLOGÍA",
+      title: "Historia de nuestra comunidad: de un camino difícil al trading sistemático",
+      subtitle:
+        "Unión de traders en activo que superaron un camino lleno de obstáculos, reunieron todo su conocimiento y experiencia para formar a la comunidad y crearon juntos un indicador propio para copy trading.",
+      methodTag: "EXPERIENCIA COLECTIVA",
+      authorName: "Comunidad ForexTraining Life",
+      authorRole: "Unión de Traders Profesionales • Academia • Copy Trading",
       pillars: [
         {
-          title: "Curso completo de trading (para principiantes)",
-          desc: "Programa integral desde cero: psicología, estructura de mercado y control de riesgo para aprender a ganar en Forex.",
+          title: "Formación comunitaria paso a paso",
+          desc: "Programa integral desde cero: psicología, estructura de mercado y control de riesgo para operar con consistencia en Forex y Cripto.",
         },
         {
-          title: "Indicador propio (6+ años en vivo)",
-          desc: "Desarrollo propio operando más de seis años con estadística positiva pese a los cambios del mercado.",
+          title: "Indicador conjunto (6+ años en vivo)",
+          desc: "Fruto del esfuerzo conjunto y la experiencia personal de nuestra comunidad: más de seis años con estadística positiva pese a los cambios del mercado.",
         },
         {
           title: "Algoritmo automático y Copy Trading (H4 / H1)",
-          desc: "Robot asesor basado en el indicador: opera intradía y swing, ajusta Stop-Loss, mueve a breakeven y se adapta a cualquier depósito 24/7.",
+          desc: "Basado en nuestro indicador: opera intradía y swing, ajusta Stop-Loss, mueve a breakeven y se adapta a cualquier depósito 24/7.",
         },
       ],
       storyParagraphs: [
-        "Me llamo Pavel. Estudié en la Facultad de Economía de la Universidad Estatal de Rusia y desde 2008 mi pasión por la economía y las relaciones económicas internacionales me llevó al mercado Forex y al trading.",
-        "El comienzo no fue fácil: tuve problemas psicológicos y tropiezos en la operativa, y los primeros depósitos terminaron en negativo. Pero el trabajo constante sobre mí mismo, el estudio profundo y la disciplina mental construyeron un sistema sólido con el que aprendí a ganar y a enseñar a otros a generar resultados en Forex.",
-        "Fruto de esa experiencia creé productos reales: un curso completo de trading ideal para principiantes y mi propio indicador, que lleva más de seis años operando con estadística positiva. Además, con tecnología moderna desarrollamos un algoritmo automático basado en ese indicador: un robot asesor que abre y cierra operaciones meditadas en intradía y swing en marcos H4 y H1, ajusta el Stop-Loss, protege a breakeven, se adapta a cualquier depósito y opera 24/7 mediante Copy Trading.",
+        "La historia de ForexTraining Life nació de la unión de traders en activo que recorrieron un camino largo y espinoso en los mercados financieros. Cada miembro de nuestro equipo vivió en primera persona las pruebas más duras del trading: volatilidad extrema, rachas difíciles, presión psicológica y la búsqueda incansable de reglas realmente sólidas.",
+        "En lugar de rendirnos ante los tropiezos iniciales, reunimos todo nuestro conocimiento, disciplina y experiencia real en un único sistema. Poco a poco el caos de los gráficos se transformó en una metodología clara y reproducible — así surgió la comunidad ForexTraining Life, creada para organizar una formación honesta y brindar apoyo mutuo.",
+        "Mediante el esfuerzo conjunto y la experiencia personal acumulada, convertimos ese aprendizaje en herramientas reales: un curso estructurado para principiantes y traders avanzados, y un indicador propio para copy trading con más de seis años de estadística positiva. Sobre ese indicador opera nuestro algoritmo automático 24/7 en marcos H4 y H1, gestionando entradas intradía y swing, ajustando el Stop-Loss, protegiendo en breakeven y adaptándose a cualquier tamaño de cuenta.",
       ],
       counters: [
-        { value: "17+", label: "Años desde 2008", accent: "gold" },
+        { value: "17+", label: "Años de experiencia conjunta", accent: "gold" },
         { value: "6+ años", label: "Historial del indicador", accent: "green" },
         { value: "H4 & H1", label: "Intradía y Swing", accent: "green" },
-        { value: "24/7", label: "Robot y Copy Trading", accent: "gold" },
+        { value: "24/7", label: "Indicador y Copy Trading", accent: "gold" },
       ],
       schematic: {
         headerTag: "MODELO VISUAL DE ANÁLISIS",
@@ -1391,16 +1446,16 @@ export const translations: Record<Language, TranslationSchema> = {
         },
       },
       copyTrading: {
-        tag: "COPY TRADING • ROBOT ASESOR",
-        title: "Algoritmo Automático y Copy Trading 24/7",
+        tag: "COPY TRADING • INDICADOR DE LA COMUNIDAD",
+        title: "Indicador de Copy Trading y Algoritmo Automático 24/7",
         subtitle:
-          "Con tecnología moderna creamos un algoritmo automático basado en nuestro indicador (6+ años en el mercado) que abre y cierra operaciones de forma autónoma las 24 horas.",
+          "Mediante el esfuerzo conjunto y la experiencia personal de nuestra comunidad creamos un indicador propio (6+ años en vivo) y un algoritmo automático que opera de forma autónoma las 24 horas.",
         story:
           "Nuestro robot asesor opera en los marcos temporales H4 y H1 ejecutando entradas meditadas tanto intradía como swing. Ajusta automáticamente el Stop-Loss, mueve la posición a breakeven y se adapta a cualquier tamaño de depósito mediante Copy Trading continuo.",
         points: [
           {
             title: "Base de indicador 6+ años",
-            desc: "Impulsado por nuestro indicador propio con más de seis años de estadística positiva pese a los cambios del mercado.",
+            desc: "Impulsado por nuestro indicador comunitario con más de seis años de estadística positiva pese a los cambios del mercado.",
           },
           {
             title: "Temporalidades H4 y H1",
@@ -1415,9 +1470,9 @@ export const translations: Record<Language, TranslationSchema> = {
             desc: "El robot se adapta al capital de cualquier cuenta y opera de forma continua por Copy Trading.",
           },
         ],
-        ctaLabel: "Consultar conexión a Copy Trading",
+        ctaLabel: "Conectar Copy Trading",
         disclaimer:
-          "Operar en mercados financieros implica riesgo; resultados pasados no garantizan rentabilidad futura. Consulta detalles por Telegram.",
+          "Operar en mercados financieros implica riesgo; resultados pasados no garantizan rentabilidad futura. Consulta la conexión por Telegram: @kealem777.",
       },
     },
     reviews: {

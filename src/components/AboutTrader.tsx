@@ -96,7 +96,7 @@ export default function AboutTrader() {
             )}
           </RevealOnScroll>
 
-          {/* Правая колонка: История Павла, 3 продукта и анимированные счётчики */}
+          {/* Правая колонка: История сообщества трейдеров, 3 продукта и анимированные счётчики */}
           <RevealOnScroll className="lg:col-span-7 space-y-6" variant="module-open" delay={0.12}>
             <div className="rounded-2xl border border-slate-200/80 dark:border-white/12 bg-white/80 dark:bg-[#0F141F]/74 p-6 sm:p-7 space-y-4 backdrop-blur-md shadow-xl">
               {t.about.storyParagraphs.map((paragraph, idx) => (

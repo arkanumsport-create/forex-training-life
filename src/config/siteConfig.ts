@@ -38,14 +38,20 @@ export const siteConfig = {
       handle: "@InfoForexTrainingLife",
       url: "https://t.me/InfoForexTrainingLife",
     },
-    // Личный Telegram для вопросов по обучению и копитрейдингу
+    // Личный Telegram для вопросов по обучению
     telegramPersonal: {
       label: "Personal Telegram",
       handle: "@EminForexTrainingLife",
       url: "https://t.me/EminForexTrainingLife",
     },
-    // Дополнительная внешняя ссылка на копитрейдинг (прикрепим позже при необходимости)
-    copyTradingExternalUrl: "",
+    // Telegram для копи-трейдинга и подключения алгоритма
+    telegramCopyTrading: {
+      label: "Copy Trading Telegram",
+      handle: "@kealem777",
+      url: "https://t.me/kealem777",
+    },
+    // Дополнительная внешняя ссылка на копитрейдинг
+    copyTradingExternalUrl: "https://t.me/kealem777",
     youtube: {
       label: "YouTube",
       handle: "@forextraininglife",

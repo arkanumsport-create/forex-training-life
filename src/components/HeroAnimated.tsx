@@ -15,7 +15,11 @@ import { useAppSettings } from "@/context/AppSettingsContext";
 import { getT } from "@/config/translations";
 import MarketQuotesPanel from "@/components/MarketQuotesPanel";
 
-export default function HeroAnimated() {
+export default function HeroAnimated({
+  onSelectChartSymbol,
+}: {
+  onSelectChartSymbol?: (tvSymbol: string) => void;
+}) {
   const { lang } = useAppSettings();
   const t = getT(lang);
   const prefersReduced = useReducedMotion();
@@ -172,7 +176,7 @@ export default function HeroAnimated() {
             transition={{ duration: 0.55, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-6 min-w-0"
           >
-            <MarketQuotesPanel />
+            <MarketQuotesPanel onSelectChartSymbol={onSelectChartSymbol} />
           </motion.div>
         </div>
       </div>

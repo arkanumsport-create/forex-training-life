@@ -49,7 +49,7 @@ export default function EducationSection() {
               </p>
             </div>
 
-            {/* Личный Telegram Павла для записи на обучение */}
+            {/* Telegram для записи на обучение */}
             <a
               href={siteConfig.socials.telegramPersonal.url}
               target="_blank"
