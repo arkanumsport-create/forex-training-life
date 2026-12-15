@@ -19,6 +19,7 @@ import { siteConfig, assetPath } from "@/config/siteConfig";
 import { useAppSettings } from "@/context/AppSettingsContext";
 import { getT } from "@/config/translations";
 import RevealOnScroll from "@/components/RevealOnScroll";
+import { AnimatedMetricValue } from "@/components/AnimatedCounter";
 
 export default function SignalsSection() {
   const { lang } = useAppSettings();
@@ -285,7 +286,7 @@ export default function SignalsSection() {
                     <span>{t.services.copyTrading.tag}</span>
                   </span>
                   <span className="rounded-lg border border-[#D4AF37]/30 bg-[#D4AF37]/10 px-2.5 py-1 font-mono text-[11px] font-bold text-amber-700 dark:text-[#D4AF37]">
-                    H4 & H1 • 24/7
+                    <AnimatedMetricValue value="H4 & H1 • 24/7" />
                   </span>
                 </div>
                 <h3 className="mt-3 font-heading text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
@@ -322,7 +323,9 @@ export default function SignalsSection() {
                       {idx === 1 && <Clock className="h-4 w-4 text-sky-600 dark:text-[#38BDF8] shrink-0" />}
                       {idx === 2 && <ShieldCheck className="h-4 w-4 text-emerald-600 dark:text-[#00E676] shrink-0" />}
                       {idx === 3 && <Wallet className="h-4 w-4 text-sky-600 dark:text-[#38BDF8] shrink-0" />}
-                      <span>{pt.title}</span>
+                      <span>
+                        <AnimatedMetricValue value={pt.title} />
+                      </span>
                     </div>
                     <p className="mt-2 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                       {pt.desc}

@@ -42,8 +42,10 @@ D:\Projects\forex-training-life\
     │   ├── Navbar.tsx               # Sticky Header с Safe Area и slide-over Sidebar фиксированной геометрии
     │   ├── FloatingSectionNav.tsx   # Полупрозрачная боковая панель точек навигации справа (2xl)
     │   ├── AnimatedSectionHeader.tsx# Анимированные заголовки с увеличением слов при прокрутке
+    │   ├── AnimatedCounter.tsx      # Универсальный бегунок цифр для всех показателей опыта и таймфреймов
     │   ├── HeroAnimated.tsx         # Первый экран с побуквенной анимацией и 3 CTA кнопками
-    │   ├── MarketQuotesPanel.tsx    # Терминал котировок с реальными данными, Sparkline и статусом свежести
+    │   ├── TradingViewTerminal.tsx  # Лента котировок и интерактивный график TradingView в реальном времени
+    │   ├── MarketQuotesPanel.tsx    # Официальный виджет TradingView Market Overview (Forex + Crypto)
     │   ├── MarketStructureVisual.tsx# Видео-модель анализа: Рыночная структура, Ликвидность, Опционы (3 MP4 без звука)
     │   ├── AboutTrader.tsx          # Секция «17+ лет опыта», анимированные счётчики и слот фото автора
     │   ├── EducationSection.tsx     # Маршрут обучения из 5 модулей, треки и практический формат

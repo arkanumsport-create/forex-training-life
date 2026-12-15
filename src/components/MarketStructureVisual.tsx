@@ -6,6 +6,7 @@ import { Layers, Droplets, ShieldCheck } from "lucide-react";
 import { assetPath } from "@/config/siteConfig";
 import { useAppSettings } from "@/context/AppSettingsContext";
 import { getT } from "@/config/translations";
+import { AnimatedMetricValue } from "@/components/AnimatedCounter";
 
 type SchematicMode = "structure" | "liquidity" | "options";
 
@@ -103,7 +104,7 @@ export default function MarketStructureVisual() {
           </div>
         </div>
         <span className="shrink-0 rounded-lg border border-emerald-500/35 bg-emerald-500/12 px-2.5 py-1 font-mono text-[11px] font-bold text-emerald-700 dark:text-[#00E676]">
-          H4 / H1
+          <AnimatedMetricValue value="H4 / H1" />
         </span>
       </div>
 

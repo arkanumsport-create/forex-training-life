@@ -330,13 +330,13 @@ export const translations: Record<Language, TranslationSchema> = {
   ru: {
     intro: {
       brandName: "ForexTraining Life",
-      academyLabel: "FOREX & CRYPTO TRADING ACADEMY",
+      academyLabel: "FOREX & CRYPTO КАНАЛ",
       slogan: "Торгуй и зарабатывай вместе с нами",
       skip: "Пропустить",
       enterSite: "Перейти на сайт",
     },
     nav: {
-      subtitle: "Forex & Crypto Academy",
+      subtitle: "Forex & Crypto канал",
       about: "О проекте",
       education: "Обучение",
       signals: "Сигналы",
@@ -356,19 +356,19 @@ export const translations: Record<Language, TranslationSchema> = {
     },
     hero: {
       badge: "17+ ЛЕТ В РЫНКЕ • XAU/USD • FOREX • CRYPTO",
-      academyLabel: "FOREX & CRYPTO TRADING ACADEMY",
-      welcomeLine: "Системная аналитика и обучение трейдингу",
+      academyLabel: "FOREX & CRYPTO КАНАЛ",
+      welcomeLine: "Канал и сообщество трейдеров • 17+ лет опыта",
       animatedTitle: "ForexTraining Life",
-      slogan: "Осознанный трейдинг на рынках Forex и Криптовалют",
+      slogan: "Сообщество людей, неравнодушных к трейдингу",
       subtitle:
-        "Профессиональный анализ рыночной структуры, опционных уровней и зон ликвидности. Пошаговое обучение без иллюзий, ежедневные прогнозы по XAU/USD и валютным парам, а также подключение к копи-трейдингу.",
+        "Канал и живое сообщество людей, которые сами торгуют, занимаются обучением, делятся аналитикой рыночной структуры и опционов, дают торговые сигналы и развивают копи-трейдинг с нашим индикатором (6+ лет).",
       ctaEducation: "Обучение",
       ctaSignals: "Торговые сигналы",
       ctaCopyTrading: "Копи-трейдинг",
       highlights: [
         { label: "Фокус рынка", value: "XAU/USD • Forex • Crypto" },
-        { label: "Методология", value: "Опционы + Ликвидность" },
-        { label: "Аналитика", value: "Еженедельные и дневные разборы" },
+        { label: "Опыт команды", value: "17+ лет • Индикатор 6+ лет" },
+        { label: "Сообщество", value: "Обучение • Сигналы • Копи-трейдинг" },
       ],
       quotesPanel: {
         title: "Рыночные котировки",
@@ -408,15 +408,15 @@ export const translations: Record<Language, TranslationSchema> = {
         "Объединение практикующих трейдеров, которые прошли через все испытания рынка, собрали воедино знания и опыт для обучения комьюнити и создали собственный индикатор для копи-трейдинга.",
       methodTag: "КОЛЛЕКТИВНЫЙ ОПЫТ",
       authorName: "Сообщество ForexTraining Life",
-      authorRole: "Объединение трейдеров-практиков • Академия • Копи-трейдинг",
+      authorRole: "Объединение трейдеров-практиков • Обучение • Копи-трейдинг",
       pillars: [
         {
           title: "Обучение комьюнити от практиков",
           desc: "Пошаговая программа по трейдингу с нуля: от психологии, структуры рынка и риск-менеджмента до стабильного заработка на Форекс и Криптовалютах.",
         },
         {
-          title: "Совместный индикатор (6+ лет в рынке)",
-          desc: "Результат коллективной работы и личного опыта участников сообщества: индикатор работает более шести лет с положительной статистикой при любых рыночных циклах.",
+          title: "Индикатор учителя и учеников (6+ лет в рынке)",
+          desc: "Благодаря нашему учителю и ученикам, которые достигли высот в трейдинге и продолжили работать вместе, этот индикатор торгует более 6 лет с положительной статистикой.",
         },
         {
           title: "Автоматический алгоритм и Копи-трейдинг",
@@ -425,8 +425,8 @@ export const translations: Record<Language, TranslationSchema> = {
       ],
       storyParagraphs: [
         "История ForexTraining Life началась с объединения трейдеров-практиков, каждый из которых прошёл долгий и тернистый путь на финансовых рынках. Мы лично столкнулись со всеми испытаниями торговли: высокой волатильностью, болезненными просадками, психологическим давлением и поиском по-настоящему рабочих правил.",
-        "Вместо того чтобы сдаться после первых неудач, мы объединили наши знания, дисциплину и реальный рыночный опыт в единую систему. Постепенно хаос графиков превратился в чёткую и воспроизводимую методологию — так появилось сообщество ForexTraining Life, главная цель которого — организовать честное обучение комьюнити и взаимную поддержку трейдеров.",
-        "Совместными усилиями и опираясь на многолетний личный опыт каждого участника команды, мы создали не только структурированный курс для новичков и практиков, но и собственный индикатор для копи-трейдинга с более чем шестилетней положительной статистикой. На основе этого индикатора наш алгоритм 24/7 ведёт продуманные сделки на таймфреймах H4 и H1 (интрадей и среднесрок), подтягивает стоп-лосс, переводит позиции в безубыток и гибко подстраивается под любой депозит.",
+        "Вместо того чтобы сдаться после первых неудач, мы объединили наши знания, дисциплину и реальный рыночный опыт в единую систему. Постепенно хаос графиков превратился в чёткую и воспроизводимую методологию — так появилось сообщество ForexTraining Life для честного обучения, обмена сигналами и взаимной поддержки трейдеров.",
+        "Благодаря нашему учителю, который организовал данное сообщество, с помощью наших учеников, которые достигли высот в трейдинге и продолжили работать с нами, мы смогли объединить усилия и создать собственный индикатор — он уже торгует на рынке больше 6 лет и сохраняет положительную статистику несмотря на изменения на рынке. На его основе наш алгоритм 24/7 ведёт продуманные сделки на таймфреймах H4 и H1 (интрадей и среднесрок), подтягивает стоп-лосс, переводит позиции в безубыток и подстраивается под любой депозит через копи-трейдинг.",
       ],
       counters: [
         { value: "17+", label: "Лет опыта команды", accent: "gold" },
@@ -453,15 +453,15 @@ export const translations: Record<Language, TranslationSchema> = {
       subtitle:
         "Системная программа подготовки трейдеров, ежедневные торговые сценарии в Telegram и сопровождение по копи-трейдингу.",
       education: {
-        tag: "АКАДЕМИЯ ТРЕЙДИНГА",
+        tag: "ОБУЧЕНИЕ ТРЕЙДИНГУ",
         title: "Обучение системному трейдингу",
         description:
-          "Последовательный маршрут обучения: от понимания механики рынка и ликвидности до самостоятельного анализа графиков и управления рисками.",
+          "Последовательный маршрут обучения для новичков и практикующих трейдеров: от понимания рыночной структуры до самостоятельного анализа графиков и управления рисками.",
         roadmapTitle: "Маршрут программы обучения",
         programTitle: "Модули программы:",
         modules: [
           "Анализ рыночной структуры и определение истинного тренда",
-          "Уровни ликвидности, опционные зоны и баланс спроса/предложения",
+          "Опционные зоны и баланс спроса/предложения",
           "Специфика работы с золотом (XAU/USD), мажорами Forex и нефтью WTI",
           "Криптовалютный рынок (BTC, ETH, альткоины): спот и фьючерсы",
           "Профессиональный риск-менеджмент и психология дисциплины",
@@ -472,7 +472,7 @@ export const translations: Record<Language, TranslationSchema> = {
           "Последовательная база без лишнего шума: структура рынка, логика движения цены, постановка стоп-ордеров и базовый контроль риска.",
         experiencedTrackTitle: "Для опытных трейдеров",
         experiencedTrackDesc:
-          "Углубление в опционный анализ, карты ликвидности, тонкости работы с XAU/USD и систематизацию собственной статистики сделок.",
+          "Углубление в опционный анализ, тонкости работы с XAU/USD и систематизацию собственной статистики сделок.",
         practiceBadge: "ПРАКТИКА И РАЗБОР",
         formatTitle: "Формат практических занятий:",
         formats: [
@@ -525,13 +525,13 @@ export const translations: Record<Language, TranslationSchema> = {
         tag: "КОПИ-ТРЕЙДИНГ • ИНДИКАТОР СООБЩЕСТВА",
         title: "Индикатор для Копи-трейдинга и Алгоритм 24/7",
         subtitle:
-          "Совместными усилиями и опираясь на личный опыт трейдеров нашего сообщества мы создали индикатор (6+ лет в рынке) и автоматический алгоритм, который самостоятельно ведёт сделки и приносит прибыль круглые сутки.",
+          "Благодаря нашему учителю, который организовал данное сообщество, с помощью наших учеников, которые достигли высот в трейдинге и продолжили работать вместе, мы смогли объединить усилия и создать этот индикатор — он уже торгует на рынке больше 6 лет и имеет положительную статистику несмотря на изменения на рынке.",
         story:
           "Наш робот-советник работает на проверенных таймфреймах H4 и H1, открывая продуманные сделки как внутри дня (интрадей), так и в среднесрок. Алгоритм сам подтягивает стоп-лосс, переводит открытую позицию в безубыток и гибко подстраивается под любой размер депозита — для комфортного и системного копи-трейдинга.",
         points: [
           {
-            title: "На базе индикатора 6+ лет",
-            desc: "Сигналы формируются коллективно созданным индикатором с более чем шестилетней положительной статистикой при любых изменениях рынка.",
+            title: "Индикатор учителя и учеников (6+ лет)",
+            desc: "Создан учителем и сильнейшими учениками сообщества: торгует на рынке больше 6 лет с положительной статистикой несмотря на рыночные изменения.",
           },
           {
             title: "Таймфреймы H4 и H1",
@@ -638,13 +638,13 @@ export const translations: Record<Language, TranslationSchema> = {
   en: {
     intro: {
       brandName: "ForexTraining Life",
-      academyLabel: "FOREX & CRYPTO TRADING ACADEMY",
+      academyLabel: "FOREX & CRYPTO CHANNEL",
       slogan: "Trade and earn together with us",
       skip: "Skip",
       enterSite: "Enter Website",
     },
     nav: {
-      subtitle: "Forex & Crypto Academy",
+      subtitle: "Forex & Crypto Channel",
       about: "About",
       education: "Education",
       signals: "Signals",
@@ -664,19 +664,19 @@ export const translations: Record<Language, TranslationSchema> = {
     },
     hero: {
       badge: "17+ YEARS IN MARKETS • XAU/USD • FOREX • CRYPTO",
-      academyLabel: "FOREX & CRYPTO TRADING ACADEMY",
-      welcomeLine: "Systematic market analytics & trader education",
+      academyLabel: "FOREX & CRYPTO CHANNEL",
+      welcomeLine: "Forex & Crypto trading channel & community",
       animatedTitle: "ForexTraining Life",
-      slogan: "Conscious trading across Forex & Cryptocurrency markets",
+      slogan: "A community of people who truly care about trading",
       subtitle:
-        "Professional analysis of market structure, options balance levels, and liquidity pools. Structured education without illusions, daily XAU/USD and FX scenarios, plus disciplined copy trading.",
+        "A dedicated channel and community of traders who trade actively, teach others, share market structure and options analytics, provide trading signals, and run 24/7 copy trading.",
       ctaEducation: "Education",
       ctaSignals: "Trading Signals",
       ctaCopyTrading: "Copy Trading",
       highlights: [
         { label: "Market Focus", value: "XAU/USD • Forex • Crypto" },
-        { label: "Methodology", value: "Options + Liquidity" },
-        { label: "Analytics", value: "Weekly & Daily Breakdowns" },
+        { label: "Team Track Record", value: "17+ yrs • 6+ yr Indicator" },
+        { label: "Community", value: "Education • Signals • Copy Trading" },
       ],
       quotesPanel: {
         title: "Market Quotes",
@@ -716,15 +716,15 @@ export const translations: Record<Language, TranslationSchema> = {
         "A union of practicing traders who went through a tough, thorny journey in the markets, pooled their knowledge to organize community training, and built a proprietary copy-trading indicator.",
       methodTag: "COLLECTIVE EXPERIENCE",
       authorName: "ForexTraining Life Community",
-      authorRole: "Union of Practicing Traders • Academy • Copy Trading",
+      authorRole: "Union of Practicing Traders • Education • Copy Trading",
       pillars: [
         {
           title: "Community Training by Practitioners",
           desc: "A step-by-step program from scratch: from trading psychology and market structure to consistent results in Forex and Crypto.",
         },
         {
-          title: "Shared Community Indicator (6+ Years Live)",
-          desc: "Built through joint efforts and personal trading experience: running for over six years with positive long-term statistics across market cycles.",
+          title: "Mentor & Students Indicator (6+ Years Live)",
+          desc: "Thanks to our teacher who founded this community and top students who continued working together, this indicator has traded 6+ years with positive statistics.",
         },
         {
           title: "Automated Algorithm & Copy Trading (H4 / H1)",
@@ -733,8 +733,8 @@ export const translations: Record<Language, TranslationSchema> = {
       ],
       storyParagraphs: [
         "ForexTraining Life began when a group of practicing traders—each of whom had walked a long and thorny path across financial markets—decided to join forces. Everyone in our core team went through the hardest lessons of trading firsthand: high volatility, painful drawdowns, emotional pressure, and the long search for rules that truly endure.",
-        "Instead of stopping at early setbacks, we gathered all our hard-won knowledge, discipline, and practical market experience into one unified system. Step by step, chart chaos turned into a clear, repeatable methodology — giving birth to ForexTraining Life, a community built around honest trader education and mutual support.",
-        "Through joint efforts and years of personal practice, we turned that shared experience into concrete tools: a complete training program for beginners and experienced traders alike, and a proprietary copy-trading indicator with over six years of positive performance. Built on top of this indicator, our automated algorithm operates 24/7 on H4 and H1 timeframes, managing intraday and swing entries, trailing Stop-Loss, securing breakeven, and scaling smoothly to any deposit size.",
+        "Instead of stopping at early setbacks, we gathered all our hard-won knowledge, discipline, and practical market experience into one unified system. Step by step, chart chaos turned into a clear, repeatable methodology — giving birth to ForexTraining Life, a community built around honest trader education, market signals, and mutual support.",
+        "Thanks to our teacher who organized this community and the students who reached high mastery in trading and continued working alongside us, we joined forces to create a proprietary copy-trading indicator that has already been trading live for over 6 years with positive statistics despite changing markets. Built on top of this indicator, our automated algorithm operates 24/7 on H4 and H1 timeframes, managing intraday and swing entries, trailing Stop-Loss, securing breakeven, and scaling smoothly to any deposit size.",
       ],
       counters: [
         { value: "17+", label: "Years Combined Experience", accent: "gold" },
@@ -761,15 +761,15 @@ export const translations: Record<Language, TranslationSchema> = {
       subtitle:
         "A structured learning curriculum, daily trading scenarios in Telegram, and risk-controlled copy trading.",
       education: {
-        tag: "TRADING ACADEMY",
+        tag: "TRADING EDUCATION",
         title: "Systematic Trading Education",
         description:
-          "A clear learning path from foundational market mechanics and liquidity to independent chart analysis and risk management.",
+          "A clear learning path from foundational market mechanics and structure to independent chart analysis and risk management.",
         roadmapTitle: "Learning Curriculum Roadmap",
         programTitle: "Program Modules:",
         modules: [
           "Market structure analysis and true trend identification",
-          "Liquidity pools, options balance zones, and supply/demand",
+          "Options balance zones and supply/demand dynamics",
           "Trading Gold (XAU/USD), Forex majors, and WTI crude oil",
           "Cryptocurrency markets (BTC, ETH, altcoins): spot & futures",
           "Professional risk management and trading psychology",
@@ -780,7 +780,7 @@ export const translations: Record<Language, TranslationSchema> = {
           "A clean foundation without noise: market structure, price delivery logic, stop placement, and core risk control.",
         experiencedTrackTitle: "For Experienced Traders",
         experiencedTrackDesc:
-          "Deeper focus on options levels, liquidity mapping, XAU/USD execution nuances, and systematic journaling.",
+          "Deeper focus on options levels, XAU/USD execution nuances, and systematic trade journaling.",
         practiceBadge: "PRACTICE & CLINICS",
         formatTitle: "Practical Learning Format:",
         formats: [
@@ -833,13 +833,13 @@ export const translations: Record<Language, TranslationSchema> = {
         tag: "COPY TRADING • COMMUNITY INDICATOR",
         title: "Copy-Trading Indicator & 24/7 Automated Algorithm",
         subtitle:
-          "Created through the joint efforts and personal experience of our trading community, our proprietary indicator (6+ years live) powers an automated algorithm that trades around the clock.",
+          "Thanks to our teacher who organized this community and our students who reached high mastery in trading and continued working together, we united our efforts to create an indicator that has traded live for over 6 years with positive statistics despite changing markets.",
         story:
           "Operating on H4 and H1 timeframes, the algorithm executes disciplined intraday and swing setups. It automatically trails Stop-Loss, moves positions to breakeven, and scales smoothly to any deposit size — letting you participate seamlessly through 24/7 Copy Trading.",
         points: [
           {
-            title: "6+ Year Indicator Core",
-            desc: "Driven by our community-built indicator with over six years of positive performance across shifting markets.",
+            title: "Mentor & Students Core (6+ yrs)",
+            desc: "Driven by our indicator created by our teacher and accomplished students, trading 6+ years with positive statistics across changing markets.",
           },
           {
             title: "H4 & H1 Timeframes",
@@ -882,7 +882,7 @@ export const translations: Record<Language, TranslationSchema> = {
           kind: "text",
           tag: "TEXT REVIEWS",
           title: "Written Trader Feedback",
-          desc: "Detailed written impressions from Academy students and subscribers of the analytics channel.",
+          desc: "Detailed written impressions from course students and subscribers of our trading channel.",
           meta: "Format: text + profile",
         },
         {
@@ -946,13 +946,13 @@ export const translations: Record<Language, TranslationSchema> = {
   tr: {
     intro: {
       brandName: "ForexTraining Life",
-      academyLabel: "FOREX & CRYPTO TRADING ACADEMY",
+      academyLabel: "FOREX VE KRİPTO KANALI",
       slogan: "Bizimle birlikte işlem yapın ve kazanın",
       skip: "Geç",
       enterSite: "Siteye Gir",
     },
     nav: {
-      subtitle: "Forex ve Kripto Akademisi",
+      subtitle: "Forex ve Kripto Kanalı",
       about: "Proje",
       education: "Eğitim",
       signals: "Sinyaller",
@@ -972,19 +972,19 @@ export const translations: Record<Language, TranslationSchema> = {
     },
     hero: {
       badge: "17+ YIL DENEYİM • XAU/USD • FOREX • KRİPTO",
-      academyLabel: "FOREX & CRYPTO TRADING ACADEMY",
-      welcomeLine: "Sistematik piyasa analitiği ve trader eğitimi",
+      academyLabel: "FOREX VE KRİPTO KANALI",
+      welcomeLine: "Forex ve Kripto trading kanalı ve topluluğu",
       animatedTitle: "ForexTraining Life",
-      slogan: "Forex ve Kripto piyasalarında bilinçli ve disiplinli trading",
+      slogan: "Trading'e gönül veren insanların buluştuğu topluluk",
       subtitle:
-        "Piyasa yapısı, opsiyon seviyeleri ve likidite bölgelerinin profesyonel analizi. Hayalsiz eğitim, günlük XAU/USD ve Forex senaryoları ile kontrollü kopya işlem çözümleri.",
+        "Aktif işlem yapan, eğitim veren, piyasa yapısı ve opsiyon analizleri ile günlük sinyaller paylaşan ve 6+ yıllık indikatörle 7/24 kopya işlem sunan trader topluluğu.",
       ctaEducation: "Eğitim",
       ctaSignals: "İşlem Sinyalleri",
       ctaCopyTrading: "Kopya İşlem",
       highlights: [
         { label: "Piyasa Odağı", value: "XAU/USD • Forex • Kripto" },
-        { label: "Metodoloji", value: "Opsiyonlar + Likidite" },
-        { label: "Analitik", value: "Haftalık ve Günlük İncelemeler" },
+        { label: "Ekip Tecrübesi", value: "17+ Yıl • İndikatör 6+ Yıl" },
+        { label: "Topluluk", value: "Eğitim • Sinyaller • Kopya İşlem" },
       ],
       quotesPanel: {
         title: "Piyasa Kurları",
@@ -1024,15 +1024,15 @@ export const translations: Record<Language, TranslationSchema> = {
         "Piyasalarda çetin ve dikenli bir yoldan geçen, tüm bilgi ve tecrübelerini topluluk eğitimi için birleştiren ve ortak emekle kopya işlem indikatörünü geliştiren aktif trader birliği.",
       methodTag: "ORTAK TECRÜBE",
       authorName: "ForexTraining Life Topluluğu",
-      authorRole: "Aktif Trader Birliği • Akademi • Kopya İşlem",
+      authorRole: "Aktif Trader Birliği • Eğitim • Kopya İşlem",
       pillars: [
         {
           title: "Uygulayıcılardan Topluluk Eğitimi",
           desc: "Sıfırdan Forex ve Kripto öğrenmek isteyenler için psikoloji, piyasa yapısı ve risk yönetimini kapsayan adım adım eğitim programı.",
         },
         {
-          title: "Ortak İndikatör (6+ Yıllık Geçmiş)",
-          desc: "Ekibimizin ortak emeği ve kişisel piyasa tecrübesiyle geliştirildi: altı yılı aşkın süredir değişen piyasalara rağmen pozitif performans sunar.",
+          title: "Öğretmen ve Öğrenci İndikatörü (6+ Yıl)",
+          desc: "Topluluğu kuran öğretmenimiz ve başarıya ulaşıp bizimle çalışmaya devam eden öğrencilerimizle oluşturulan, 6 yılı aşkın süredir pozitif çalışan indikatör.",
         },
         {
           title: "Otomatik Algoritma ve Kopya İşlem (H4 / H1)",
@@ -1041,8 +1041,8 @@ export const translations: Record<Language, TranslationSchema> = {
       ],
       storyParagraphs: [
         "ForexTraining Life'ın hikayesi, her biri finans piyasalarında uzun ve dikenli bir yoldan geçmiş aktif traderların güçlerini birleştirmesiyle başladı. Ekibimizdeki herkes ticaretin en zorlu sınavlarını bizzat yaşadı: yüksek volatilite, ağır düşüşler, psikolojik baskı ve gerçekten işe yarayan kuralların arayışı.",
-        "İlk zorluklarda pes etmek yerine yıllar içinde biriktirdiğimiz tüm bilgi, disiplin ve gerçek işlem tecrübesini tek bir sistemde topladık. Zamanla grafiklerdeki karmaşa net ve tekrarlanabilir bir metodolojiye dönüştü — böylece şeffaf bir topluluk eğitimi ve karşılıklı destek sunan ForexTraining Life doğdu.",
-        "Ortak çabalarımız ve yıllara dayanan kişisel tecrübemizle sadece yeni başlayanlar ve deneyimli yatırımcılar için kapsamlı bir eğitim kursu değil, aynı zamanda 6 yılı aşkın süredir pozitif istatistiğe sahip kendi kopya işlem indikatörümüzü de geliştirdik. Bu indikatör temelinde çalışan otomatik algoritmamız, H4 ve H1 zaman dilimlerinde 7/24 gün içi ve orta vadeli işlemler açar, Stop-Loss'u takip edip başabaşa çeker ve her depozito büyüklüğüne uyum sağlar.",
+        "İlk zorluklarda pes etmek yerine yıllar içinde biriktirdiğimiz tüm bilgi, disiplin ve gerçek işlem tecrübesini tek bir sistemde topladık. Zamanla grafiklerdeki karmaşa net ve tekrarlanabilir bir metodolojiye dönüştü — böylece şeffaf bir topluluk eğitimi, sinyaller ve karşılıklı destek sunan ForexTraining Life doğdu.",
+        "Bu topluluğu kuran öğretmenimiz ve trading'de üstün başarıya ulaşarak bizimle çalışmaya devam eden öğrencilerimiz sayesinde güçlerimizi birleştirip 6 yılı aşkın süredir değişen piyasalara rağmen pozitif istatistikle çalışan özgün indikatörümüzü oluşturduk. Bu indikatör temelinde çalışan otomatik algoritmamız, H4 ve H1 zaman dilimlerinde 7/24 gün içi ve orta vadeli işlemler açar, Stop-Loss'u takip edip başabaşa çeker ve her depozito büyüklüğüne uyum sağlar.",
       ],
       counters: [
         { value: "17+", label: "Ekibin Toplam Tecrübesi", accent: "gold" },
@@ -1069,15 +1069,15 @@ export const translations: Record<Language, TranslationSchema> = {
       subtitle:
         "Yapılandırılmış trader eğitimi, Telegram'da günlük işlem senaryoları ve risk kontrollü kopya işlem altyapısı.",
       education: {
-        tag: "TRADING AKADEMİSİ",
+        tag: "TRADİNG EĞİTİMİ",
         title: "Sistematik Trading Eğitimi",
         description:
-          "Piyasa mekaniğini ve likiditeyi anlamaktan bağımsız grafik analizine ve risk yönetimine uzanan net eğitim rotası.",
+          "Piyasa mekaniğini ve yapısını anlamaktan bağımsız grafik analizine ve risk yönetimine uzanan net eğitim rotası.",
         roadmapTitle: "Eğitim Yol Haritası",
         programTitle: "Program Modülleri:",
         modules: [
           "Piyasa yapısı analizi ve gerçek trendin belirlenmesi",
-          "Likidite seviyeleri, opsiyon bölgeleri ve arz/talep dengesi",
+          "Opsiyon bölgeleri ve arz/talep dengesi",
           "Altın (XAU/USD), Forex majör pariteler ve WTI petrol stratejileri",
           "Kripto para piyasası (BTC, ETH, altcoinler): spot ve vadeli işlemler",
           "Profesyonel risk yönetimi ve işlem psikolojisi disiplini",
@@ -1088,7 +1088,7 @@ export const translations: Record<Language, TranslationSchema> = {
           "Karmaşadan uzak temel yapı: piyasa yapısı, fiyat hareket mantığı, stop emri yerleşimi ve temel risk kontrolü.",
         experiencedTrackTitle: "Deneyimli Traderlar İçin",
         experiencedTrackDesc:
-          "Opsiyon seviyeleri, likidite haritalama, XAU/USD uygulama incelikleri ve işlem istatistiklerinin sistematikleştirilmesi.",
+          "Opsiyon seviyeleri, XAU/USD uygulama incelikleri ve işlem istatistiklerinin sistematikleştirilmesi.",
         practiceBadge: "UYGULAMA VE ANALİZ",
         formatTitle: "Uygulamalı Eğitim Formatı:",
         formats: [
@@ -1141,13 +1141,13 @@ export const translations: Record<Language, TranslationSchema> = {
         tag: "KOPYA İŞLEM • TOPLULUK İNDİKATÖRÜ",
         title: "Kopya İşlem İndikatörü ve 7/24 Otomatik Algoritma",
         subtitle:
-          "Topluluğumuzdaki traderların ortak çabası ve kişisel deneyimleriyle oluşturduğumuz 6+ yıllık indikatör ve otomatik algoritma, gün boyu bilinçli işlemler açıp kapatarak kopya işlem üzerinden kazanç sağlar.",
+          "Bu topluluğu kuran öğretmenimiz ve trading'de başarıya ulaşarak bizimle çalışmaya devam eden öğrencilerimiz sayesinde güçlerimizi birleştirip 6 yılı aşkın süredir pozitif istatistikle çalışan indikatörümüzü oluşturduk.",
         story:
-          "Robot danışmanımız H4 ve H1 zaman dilimlerinde çalışarak hem gün içi (intraday) hem de orta vadeli işlemler gerçekleştirir. Stop-Loss seviyesini otomatik takip eder, pozisyonu başabaş noktasına çeker ve her büyüklükteki depozitoya uyum sağlayarak 7/24 çalışır.",
+          "Robot danışmanımız H4 ve H1 zaman dilimlerinde çalışarak hem gün içi (intraday) hem de orta vadeli işlemler gerçekleştirir. Stop-Loss seviyesini otomatik takip eder, pozisyonu başabaş noktasına çeker ve her büyüklükteki depozitoya uyum sağlayarak 7/24 kopya işlem ile kazanç sağlar.",
         points: [
           {
-            title: "6+ Yıllık İndikatör Temeli",
-            desc: "Piyasadaki değişimlere rağmen altı yılı aşkın süredir pozitif istatistiğe sahip topluluk indikatörümüze dayanır.",
+            title: "Öğretmen ve Öğrenci Emeği (6+ yıl)",
+            desc: "Piyasa değişimlerine rağmen altı yılı aşkın süredir pozitif istatistiğe sahip topluluk indikatörümüze dayanır.",
           },
           {
             title: "H4 ve H1 Zaman Dilimleri",
@@ -1190,7 +1190,7 @@ export const translations: Record<Language, TranslationSchema> = {
           kind: "text",
           tag: "YAZILI YORUMLAR",
           title: "Yazılı Üye Değerlendirmeleri",
-          desc: "Akademi öğrencilerinin ve analiz kanalı takipçilerinin detaylı yazılı geri bildirimleri.",
+          desc: "Eğitim öğrencilerimizin ve analiz kanalı takipçilerinin detaylı yazılı geri bildirimleri.",
           meta: "Format: metin + profil",
         },
         {
@@ -1254,13 +1254,13 @@ export const translations: Record<Language, TranslationSchema> = {
   es: {
     intro: {
       brandName: "ForexTraining Life",
-      academyLabel: "FOREX & CRYPTO TRADING ACADEMY",
+      academyLabel: "CANAL DE FOREX Y CRIPTO",
       slogan: "Opera y gana junto con nosotros",
       skip: "Saltar",
       enterSite: "Entrar al sitio",
     },
     nav: {
-      subtitle: "Academia de Forex y Cripto",
+      subtitle: "Canal de Forex y Cripto",
       about: "Proyecto",
       education: "Formación",
       signals: "Señales",
@@ -1280,19 +1280,19 @@ export const translations: Record<Language, TranslationSchema> = {
     },
     hero: {
       badge: "17+ AÑOS EN MERCADOS • XAU/USD • FOREX • CRIPTO",
-      academyLabel: "FOREX & CRYPTO TRADING ACADEMY",
-      welcomeLine: "Analítica sistemática y formación en trading",
+      academyLabel: "CANAL DE FOREX Y CRIPTO",
+      welcomeLine: "Canal y comunidad de traders de Forex y Cripto",
       animatedTitle: "ForexTraining Life",
-      slogan: "Trading consciente en los mercados de Forex y Criptomonedas",
+      slogan: "Una comunidad de personas apasionadas por el trading",
       subtitle:
-        "Análisis profesional de estructura de mercado, niveles de opciones y zonas de liquidez. Formación paso a paso sin ilusiones, escenarios diarios en XAU/USD y divisas, y copy trading controlado.",
+        "Un canal y comunidad viva de traders que operan, enseñan, comparten análisis de estructura y opciones, publican señales diarias y ofrecen copy trading con nuestro indicador (6+ años).",
       ctaEducation: "Formación",
       ctaSignals: "Señales de Trading",
       ctaCopyTrading: "Copy Trading",
       highlights: [
         { label: "Enfoque de mercado", value: "XAU/USD • Forex • Cripto" },
-        { label: "Metodología", value: "Opciones + Liquidez" },
-        { label: "Analítica", value: "Revisiones semanales y diarias" },
+        { label: "Experiencia", value: "17+ años • Indicador 6+ años" },
+        { label: "Comunidad", value: "Formación • Señales • Copy Trading" },
       ],
       quotesPanel: {
         title: "Cotizaciones del Mercado",
@@ -1332,15 +1332,15 @@ export const translations: Record<Language, TranslationSchema> = {
         "Unión de traders en activo que superaron un camino lleno de obstáculos, reunieron todo su conocimiento y experiencia para formar a la comunidad y crearon juntos un indicador propio para copy trading.",
       methodTag: "EXPERIENCIA COLECTIVA",
       authorName: "Comunidad ForexTraining Life",
-      authorRole: "Unión de Traders Profesionales • Academia • Copy Trading",
+      authorRole: "Unión de Traders Profesionales • Formación • Copy Trading",
       pillars: [
         {
           title: "Formación comunitaria paso a paso",
           desc: "Programa integral desde cero: psicología, estructura de mercado y control de riesgo para operar con consistencia en Forex y Cripto.",
         },
         {
-          title: "Indicador conjunto (6+ años en vivo)",
-          desc: "Fruto del esfuerzo conjunto y la experiencia personal de nuestra comunidad: más de seis años con estadística positiva pese a los cambios del mercado.",
+          title: "Indicador de maestro y alumnos (6+ años)",
+          desc: "Gracias a nuestro maestro que organizó esta comunidad y a los alumnos que alcanzaron gran nivel y siguieron trabajando juntos, lleva más de 6 años con estadística positiva.",
         },
         {
           title: "Algoritmo automático y Copy Trading (H4 / H1)",
@@ -1349,8 +1349,8 @@ export const translations: Record<Language, TranslationSchema> = {
       ],
       storyParagraphs: [
         "La historia de ForexTraining Life nació de la unión de traders en activo que recorrieron un camino largo y espinoso en los mercados financieros. Cada miembro de nuestro equipo vivió en primera persona las pruebas más duras del trading: volatilidad extrema, rachas difíciles, presión psicológica y la búsqueda incansable de reglas realmente sólidas.",
-        "En lugar de rendirnos ante los tropiezos iniciales, reunimos todo nuestro conocimiento, disciplina y experiencia real en un único sistema. Poco a poco el caos de los gráficos se transformó en una metodología clara y reproducible — así surgió la comunidad ForexTraining Life, creada para organizar una formación honesta y brindar apoyo mutuo.",
-        "Mediante el esfuerzo conjunto y la experiencia personal acumulada, convertimos ese aprendizaje en herramientas reales: un curso estructurado para principiantes y traders avanzados, y un indicador propio para copy trading con más de seis años de estadística positiva. Sobre ese indicador opera nuestro algoritmo automático 24/7 en marcos H4 y H1, gestionando entradas intradía y swing, ajustando el Stop-Loss, protegiendo en breakeven y adaptándose a cualquier tamaño de cuenta.",
+        "En lugar de rendirnos ante los tropiezos iniciales, reunimos todo nuestro conocimiento, disciplina y experiencia real en un único sistema. Poco a poco el caos de los gráficos se transformó en una metodología clara y reproducible — así surgió la comunidad ForexTraining Life para brindar formación honesta, señales y apoyo mutuo.",
+        "Gracias a nuestro maestro que organizó esta comunidad y a los alumnos que alcanzaron la excelencia en el trading y siguieron trabajando con nosotros, unimos esfuerzos para crear un indicador propio que opera desde hace más de 6 años con estadística positiva pese a los cambios del mercado. Sobre ese indicador opera nuestro algoritmo automático 24/7 en marcos H4 y H1, gestionando entradas intradía y swing, ajustando el Stop-Loss, protegiendo en breakeven y adaptándose a cualquier cuenta.",
       ],
       counters: [
         { value: "17+", label: "Años de experiencia conjunta", accent: "gold" },
@@ -1377,15 +1377,15 @@ export const translations: Record<Language, TranslationSchema> = {
       subtitle:
         "Ruta formativa estructurada, escenarios diarios en Telegram y copy trading con control de riesgo.",
       education: {
-        tag: "ACADEMIA DE TRADING",
+        tag: "FORMACIÓN EN TRADING",
         title: "Formación en Trading Sistemático",
         description:
-          "Recorrido ordenado desde la mecánica del mercado y la liquidez hasta el análisis independiente y la gestión del riesgo.",
+          "Recorrido ordenado desde la mecánica y estructura del mercado hasta el análisis independiente y la gestión del riesgo.",
         roadmapTitle: "Ruta del programa de formación",
         programTitle: "Módulos del programa:",
         modules: [
           "Análisis de la estructura del mercado e identificación de la tendencia real",
-          "Niveles de liquidez, zonas de opciones y equilibrio entre oferta y demanda",
+          "Zonas de opciones y equilibrio entre oferta y demanda",
           "Operativa en Oro (XAU/USD), pares mayores de Forex y petróleo WTI",
           "Mercado de criptomonedas (BTC, ETH, altcoins): spot y futuros",
           "Gestión profesional del riesgo y psicología de disciplina",
@@ -1396,7 +1396,7 @@ export const translations: Record<Language, TranslationSchema> = {
           "Base clara sin ruido: estructura del mercado, lógica del movimiento del precio, colocación de stops y control básico del riesgo.",
         experiencedTrackTitle: "Para traders con experiencia",
         experiencedTrackDesc:
-          "Profundización en niveles de opciones, mapas de liquidez, operativa en XAU/USD y sistematización estadística.",
+          "Profundización en niveles de opciones, operativa en XAU/USD y sistematización estadística.",
         practiceBadge: "PRÁCTICA Y REVISIÓN",
         formatTitle: "Formato de sesiones prácticas:",
         formats: [
@@ -1449,13 +1449,13 @@ export const translations: Record<Language, TranslationSchema> = {
         tag: "COPY TRADING • INDICADOR DE LA COMUNIDAD",
         title: "Indicador de Copy Trading y Algoritmo Automático 24/7",
         subtitle:
-          "Mediante el esfuerzo conjunto y la experiencia personal de nuestra comunidad creamos un indicador propio (6+ años en vivo) y un algoritmo automático que opera de forma autónoma las 24 horas.",
+          "Gracias a nuestro maestro que organizó esta comunidad y a los alumnos que alcanzaron gran nivel y siguieron trabajando juntos, unimos esfuerzos para crear un indicador que lleva más de 6 años operando con estadística positiva pese a los cambios del mercado.",
         story:
           "Nuestro robot asesor opera en los marcos temporales H4 y H1 ejecutando entradas meditadas tanto intradía como swing. Ajusta automáticamente el Stop-Loss, mueve la posición a breakeven y se adapta a cualquier tamaño de depósito mediante Copy Trading continuo.",
         points: [
           {
-            title: "Base de indicador 6+ años",
-            desc: "Impulsado por nuestro indicador comunitario con más de seis años de estadística positiva pese a los cambios del mercado.",
+            title: "Creado por maestro y alumnos (6+ años)",
+            desc: "Impulsado por el indicador desarrollado por nuestro maestro y alumnos destacados con más de seis años de estadística positiva.",
           },
           {
             title: "Temporalidades H4 y H1",
@@ -1498,7 +1498,7 @@ export const translations: Record<Language, TranslationSchema> = {
           kind: "text",
           tag: "RESEÑAS DE TEXTO",
           title: "Opiniones escritas de alumnos",
-          desc: "Testimonios detallados de participantes de la academia y suscriptores del canal.",
+          desc: "Testimonios detallados de participantes del curso y suscriptores del canal.",
           meta: "Formato: texto + perfil",
         },
         {

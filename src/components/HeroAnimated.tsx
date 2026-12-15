@@ -14,6 +14,7 @@ import { assetPath } from "@/config/siteConfig";
 import { useAppSettings } from "@/context/AppSettingsContext";
 import { getT } from "@/config/translations";
 import MarketQuotesPanel from "@/components/MarketQuotesPanel";
+import { AnimatedMetricValue } from "@/components/AnimatedCounter";
 
 export default function HeroAnimated({
   onSelectChartSymbol,
@@ -30,7 +31,7 @@ export default function HeroAnimated({
     <section className="relative overflow-hidden bg-transparent border-b border-slate-200/70 dark:border-white/10">
       <div className="relative z-10 mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
         <div className="grid grid-cols-1 items-start gap-9 lg:grid-cols-12 lg:gap-10">
-          {/* Левая колонка: Логотип, Академия, Анимированный заголовок, Описание, 3 CTA кнопки */}
+          {/* Левая колонка: Логотип, Канал, Анимированный заголовок, Описание, 3 CTA кнопки */}
           <div className="lg:col-span-6 lg:pt-2 min-w-0">
             {/* Фирменный бейдж с логотипом */}
             <motion.div
@@ -162,7 +163,7 @@ export default function HeroAnimated({
                     <span className="truncate">{item.label}</span>
                   </div>
                   <p className="mt-1 text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
-                    {item.value}
+                    <AnimatedMetricValue value={item.value} />
                   </p>
                 </div>
               ))}

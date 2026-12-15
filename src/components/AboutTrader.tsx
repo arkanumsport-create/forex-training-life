@@ -1,7 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-import { useInView, useReducedMotion } from "framer-motion";
+import React from "react";
 import { Award, TrendingUp, Cpu, Clock, CheckCircle2, ArrowUpRight } from "lucide-react";
 import { siteConfig, assetPath } from "@/config/siteConfig";
 import { useAppSettings } from "@/context/AppSettingsContext";
@@ -9,41 +8,7 @@ import { getT } from "@/config/translations";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import AnimatedSectionHeader from "@/components/AnimatedSectionHeader";
 import MarketStructureVisual from "@/components/MarketStructureVisual";
-
-function AnimatedCounterValue({ value }: { value: string }) {
-  const ref = useRef<HTMLDivElement | null>(null);
-  const inView = useInView(ref, { once: true, amount: 0.5 });
-  const prefersReduced = useReducedMotion();
-
-  const isNumericPlus = /^(\d+)\+$/.test(value.trim());
-  const targetNum = isNumericPlus ? parseInt(value, 10) : 0;
-  const [displayNum, setDisplayNum] = useState(prefersReduced ? targetNum : 0);
-
-  useEffect(() => {
-    if (!isNumericPlus || !inView) return;
-    if (prefersReduced) {
-      setDisplayNum(targetNum);
-      return;
-    }
-
-    let frame = 0;
-    const totalFrames = 28;
-    const id = setInterval(() => {
-      frame += 1;
-      const next = Math.round((frame / totalFrames) * targetNum);
-      setDisplayNum(next);
-      if (frame >= totalFrames) clearInterval(id);
-    }, 28);
-
-    return () => clearInterval(id);
-  }, [inView, isNumericPlus, prefersReduced, targetNum]);
-
-  return (
-    <div ref={ref} className="font-mono text-lg sm:text-xl font-bold">
-      {isNumericPlus ? `${displayNum}+` : value}
-    </div>
-  );
-}
+import { AnimatedMetricValue } from "@/components/AnimatedCounter";
 
 const PRODUCT_HREFS = ["#education", "#signals", "#copy-trading"];
 
@@ -87,7 +52,7 @@ export default function AboutTrader() {
                     </p>
                   </div>
                   <span className="rounded-lg bg-emerald-500/15 px-2.5 py-1 font-mono text-xs font-bold text-emerald-700 dark:text-[#00E676]">
-                    17+ YEARS
+                    <AnimatedMetricValue value="17+ YEARS" />
                   </span>
                 </div>
               </div>
@@ -129,7 +94,7 @@ export default function AboutTrader() {
                       <ArrowUpRight className="h-3.5 w-3.5 text-slate-400 group-hover:text-[#D4AF37] transition" />
                     </div>
                     <h4 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white group-hover:text-amber-700 dark:group-hover:text-[#F5B041] transition-colors">
-                      {pillar.title}
+                      <AnimatedMetricValue value={pillar.title} />
                     </h4>
                     <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
                       {pillar.desc}
@@ -163,13 +128,13 @@ export default function AboutTrader() {
                       )}
                     </div>
                     <div
-                      className={
+                      className={`font-mono text-lg sm:text-xl font-bold ${
                         isGold
                           ? "text-amber-700 dark:text-[#F5B041]"
                           : "text-emerald-700 dark:text-[#00E676]"
-                      }
+                      }`}
                     >
-                      <AnimatedCounterValue value={counter.value} />
+                      <AnimatedMetricValue value={counter.value} />
                     </div>
                     <div className="mt-1 text-xs font-medium text-slate-600 dark:text-slate-300">
                       {counter.label}
