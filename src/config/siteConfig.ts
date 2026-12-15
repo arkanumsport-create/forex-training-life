@@ -38,6 +38,14 @@ export const siteConfig = {
       handle: "@InfoForexTrainingLife",
       url: "https://t.me/InfoForexTrainingLife",
     },
+    // Личный Telegram для вопросов по обучению и копитрейдингу
+    telegramPersonal: {
+      label: "Personal Telegram",
+      handle: "@EminForexTrainingLife",
+      url: "https://t.me/EminForexTrainingLife",
+    },
+    // Дополнительная внешняя ссылка на копитрейдинг (прикрепим позже при необходимости)
+    copyTradingExternalUrl: "",
     youtube: {
       label: "YouTube",
       handle: "@forextraininglife",
@@ -181,7 +189,7 @@ export const siteConfig = {
         "Живые сессии вопросов-ответов и разбор ошибок",
       ],
       ctaLabel: "Узнать об обучении в Telegram",
-      ctaHref: "https://t.me/InfoForexTrainingLife",
+      ctaHref: "https://t.me/EminForexTrainingLife",
     },
     signals: {
       tag: "TELEGRAM СООБЩЕСТВО",

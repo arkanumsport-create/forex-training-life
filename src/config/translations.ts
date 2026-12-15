@@ -241,6 +241,7 @@ export interface TranslationSchema {
       tag: string;
       title: string;
       subtitle: string;
+      story: string;
       points: { title: string; desc: string }[];
       ctaLabel: string;
       disclaimer: string;
@@ -373,37 +374,37 @@ export const translations: Record<Language, TranslationSchema> = {
       },
     },
     about: {
-      badge: "ЭКСПЕРТИЗА И МЕТОДОЛОГИЯ",
-      title: "17+ лет практического опыта на финансовых рынках",
+      badge: "О НАС • ИСТОРИЯ И МЕТОДОЛОГИЯ",
+      title: "История Павла: путь к системному трейдингу с 2008 года",
       subtitle:
-        "От первых сделок на классическом валютном рынке до собственной торговой системы, объединяющей рыночную структуру, ликвидность, опционный анализ и строгий риск-менеджмент.",
+        "От аудиторий экономического факультета и первых рыночных испытаний — к выверенной торговой системе, авторскому индикатору и круглосуточному копитрейдингу.",
       methodTag: "ТОРГОВАЯ МЕТОДОЛОГИЯ",
-      authorName: "Основатель ForexTraining Life",
-      authorRole: "Трейдер-практик • Аналитик Forex & Crypto",
+      authorName: "Павел — основатель ForexTraining Life",
+      authorRole: "Трейдер-практик • Экономист • Создатель индикатора и алгоритма",
       pillars: [
         {
-          title: "Опционный анализ + Рыночная структура",
-          desc: "Определение зон баланса крупного капитала и истинного направления тренда по XAU/USD, Forex и Crypto.",
+          title: "Обучение — полный курс для новичков",
+          desc: "Пошаговая программа по трейдингу с нуля: от психологии, структуры рынка и риск-менеджмента до стабильного заработка на Форекс.",
         },
         {
-          title: "Ликвидность и точки входа",
-          desc: "Работа от снятия ликвидности (BSL/SSL) и реакции на ключевые ценовые зоны с коротким Stop-Loss.",
+          title: "Авторский индикатор (6+ лет в рынке)",
+          desc: "Собственная разработка, которая торгует уже более шести лет и сохраняет положительную статистику при любых изменениях рынка.",
         },
         {
-          title: "Математический риск-менеджмент",
-          desc: "Защита депозита, фиксация прибыли по целям и дисциплинированный перевод позиции в безубыток.",
+          title: "Автоматический алгоритм и Копи-трейдинг",
+          desc: "Робот-советник на базе индикатора (H4 / H1): открывает интрадей и среднесрок, тралит стоп-лосс, ставит в безубыток и работает под любой депозит 24/7.",
         },
       ],
       storyParagraphs: [
-        "Трейдер-практик с 17+ годами реальной торговли на финансовых рынках: Forex, золото XAU/USD, нефть WTI и Криптовалюты.",
-        "За годы работы сформирована целостная система, в которой сочетаются рыночная структура, анализ зон ликвидности, опционные уровни и математический контроль рисков.",
-        "Сегодня ForexTraining Life — это авторский YouTube-канал с регулярными обзорами рынка, обучение трейдингу и открытое Telegram-сообщество с торговыми сценариями.",
+        "Меня зовут Павел. Я учился на экономическом факультете Российского государственного университета, и с 2008 года мой искренний интерес к экономике и международным экономическим отношениям шаг за шагом привёл меня на рынок Форекс.",
+        "Этот путь не был безоблачным. Как и у многих, поначалу не всё получалось: сказывались проблемы с психологией, сомнения и поспешные решения, из-за которых первые депозиты уходили в минус. Но упорная работа над собой, глубокое изучение рыночной механики и внутренняя дисциплина превратили хаос графиков в чёткую, предсказуемую систему, при которой я научился стабильно зарабатывать и передавать этот опыт другим.",
+        "Свои знания я воплотил в конкретных продуктах: создал полный курс обучения, который идеально подходит для новичков, а также собственный индикатор, работающий уже более шести лет с положительной статистикой вопреки любым рыночным переменам. С помощью современных технологий на основе этого индикатора мы разработали автоматический алгоритм: робот-советник самостоятельно открывает и закрывает продуманные сделки интрадей и среднесрок на таймфреймах H4 и H1, подтягивает стоп-лосс, переводит позиции в безубыток, подстраивается под любой депозит и приносит прибыль круглые сутки через копитрейдинг.",
       ],
       counters: [
-        { value: "17+", label: "Лет практического опыта", accent: "gold" },
-        { value: "Forex & Crypto", label: "Золото XAU/USD и валюты", accent: "green" },
-        { value: "Weekly & Daily", label: "Обзоры рынка на YouTube", accent: "green" },
-        { value: "24/7", label: "Сообщество в Telegram", accent: "gold" },
+        { value: "17+", label: "Лет пути с 2008 года", accent: "gold" },
+        { value: "6+ лет", label: "Статистика индикатора", accent: "green" },
+        { value: "H4 & H1", label: "Интрадей и среднесрок", accent: "green" },
+        { value: "24/7", label: "Робот и Копи-трейдинг", accent: "gold" },
       ],
       schematic: {
         headerTag: "ВИЗУАЛЬНАЯ МОДЕЛЬ АНАЛИЗА",
@@ -411,11 +412,11 @@ export const translations: Record<Language, TranslationSchema> = {
         liquidityTab: "Ликвидность",
         optionsTab: "Опционы и Риск",
         structureDesc:
-          "Идентификация импульсных сдвигов (BOS / CHoCH) и ключевых максимумов/минимумов перед поиском точки входа.",
+          "Определение импульсных сдвигов (BOS / CHoCH), баланса старших таймфреймов H4 и H1 перед поиском точной точки входа.",
         liquidityDesc:
-          "Поиск скопления стоп-ордеров (BSL / SSL) и подтверждённой реакции от зоны интереса крупного игрока.",
+          "Поиск скопления стоп-ордеров (BSL / SSL) и подтверждённой реакции от зоны интереса крупного участника рынка.",
         optionsDesc:
-          "Сопоставление опционных уровней баланса с соотношением риск/прибыль от 1:3 и защитой позиции в безубыток.",
+          "Сопоставление опционных уровней баланса с авто-сопровождением: трейлинг стоп-лосса, перевод в безубыток и строгий риск-менеджмент.",
       },
     },
     services: {
@@ -493,27 +494,33 @@ export const translations: Record<Language, TranslationSchema> = {
         },
       },
       copyTrading: {
-        tag: "КОПИ-ТРЕЙДИНГ",
-        title: "Копи-трейдинг с контролем рисков",
+        tag: "КОПИ-ТРЕЙДИНГ • РОБОТ-СОВЕТНИК",
+        title: "Автоматический алгоритм и Копи-трейдинг 24/7",
         subtitle:
-          "Возможность повторять системные торговые сделки по ключевым инструментам (Forex, XAU/USD) с прозрачной логикой управления объёмом и ограничениями просадки.",
+          "С помощью современных технологий мы создали автоматический алгоритм на базе нашего авторского индикатора (6+ лет в рынке), который самостоятельно открывает и закрывает сделки и приносит прибыль круглые сутки.",
+        story:
+          "Наш робот-советник работает на проверенных таймфреймах H4 и H1, открывая продуманные сделки как внутри дня (интрадей), так и в среднесрок. Алгоритм сам подтягивает стоп-лосс, переводит открытую позицию в безубыток и гибко подстраивается под любой размер депозита — для комфортного и системного копитрейдинга.",
         points: [
           {
-            title: "Автоматическое повторение",
-            desc: "Синхронизация сделок напрямую на вашем счёте без необходимости круглосуточно следить за терминалом.",
+            title: "На базе индикатора 6+ лет",
+            desc: "Сигналы формируются авторским индикатором с более чем шестилетней положительной статистикой при любых изменениях рынка.",
           },
           {
-            title: "Прозрачные лимиты риска",
-            desc: "Фиксированный риск на позицию, обязательный Stop-Loss и единые правила риск-менеджмента.",
+            title: "Таймфреймы H4 и H1",
+            desc: "Робот открывает и закрывает продуманные сделки как интрадей, так и в среднесрок без лишнего рыночного шума.",
           },
           {
-            title: "Индивидуальный онбординг",
-            desc: "Условия подключения, минимальные требования и ответы на вопросы предоставляются лично через Telegram.",
+            title: "Трейлинг Stop-Loss и Безубыток",
+            desc: "Алгоритм автоматически подтягивает стоп-лосс по движению цены и переводит сделки в безубыток для защиты капитала.",
+          },
+          {
+            title: "Под любой депозит • 24/7",
+            desc: "Советник подстраивается под объём любого депозита и ведёт торговлю круглые сутки в формате копитрейдинга.",
           },
         ],
-        ctaLabel: "Уточнить условия копи-трейдинга",
+        ctaLabel: "Подключиться к копитрейдингу",
         disclaimer:
-          "Прошлые результаты не гарантируют будущую доходность. Все детали подключения уточняйте в официальном Telegram-канале.",
+          "Торговля на финансовых рынках сопряжена с рисками. Подробности подключения и актуальную статистику алгоритма уточняйте в официальном Telegram-канале.",
       },
     },
     reviews: {
@@ -666,37 +673,37 @@ export const translations: Record<Language, TranslationSchema> = {
       },
     },
     about: {
-      badge: "EXPERTISE & METHODOLOGY",
-      title: "17+ Years of Practical Market Experience",
+      badge: "ABOUT US • STORY & METHODOLOGY",
+      title: "Pavel's Story: A Path to Systematic Trading Since 2008",
       subtitle:
-        "From early currency trades to a complete proprietary system combining market structure, liquidity pools, options analysis, and strict risk management.",
+        "From university economics lecture halls and early market setbacks to a disciplined trading system, a 6+ year indicator, and 24/7 algorithmic copy trading.",
       methodTag: "TRADING METHODOLOGY",
-      authorName: "Founder of ForexTraining Life",
-      authorRole: "Practicing Trader • Forex & Crypto Analyst",
+      authorName: "Pavel — Founder of ForexTraining Life",
+      authorRole: "Practicing Trader • Economist • Creator of Indicator & Algorithm",
       pillars: [
         {
-          title: "Options Analysis + Market Structure",
-          desc: "Identifying institutional balance zones and true trend direction across XAU/USD, Forex, and Crypto.",
+          title: "Complete Trading Course (Beginner-Friendly)",
+          desc: "A full step-by-step program designed for beginners: from trading psychology and market structure to earning consistently on Forex.",
         },
         {
-          title: "Liquidity & Execution Precision",
-          desc: "Working from liquidity sweeps (BSL/SSL) and reactions at key price zones with tight Stop-Loss placement.",
+          title: "Proprietary Indicator (6+ Years Live)",
+          desc: "An original indicator trading for over six years with positive long-term performance across changing market regimes.",
         },
         {
-          title: "Mathematical Risk Management",
-          desc: "Capital preservation, staged target execution, and disciplined breakeven protection.",
+          title: "Automated Algorithm & Copy Trading (H4 / H1)",
+          desc: "Built on our indicator: executes intraday & swing trades, trails Stop-Loss, sets breakeven, and adapts to any deposit 24/7.",
         },
       ],
       storyParagraphs: [
-        "Practicing trader with 17+ years of real trading experience across global financial markets: Forex, Gold XAU/USD, WTI Oil, and Cryptocurrencies.",
-        "Over the years, built a cohesive trading framework uniting market structure, liquidity zones, options levels, and mathematical risk control.",
-        "Today, ForexTraining Life brings together a YouTube channel with regular market reviews, structured trading education, and a Telegram community.",
+        "My name is Pavel. I studied at the Faculty of Economics of Russian State University, and since 2008 a lifelong passion for economics and international economic relations led me naturally into the Forex market and active trading.",
+        "The journey was never effortless. Early on, not everything worked out: psychological hurdles and emotional trades caused my first deposits to end in drawdown. Yet persistent self-discipline, relentless study, and deep psychological work transformed those setbacks into a structured system where I learned to trade profitably and teach others to earn on Forex.",
+        "Out of that experience came concrete tools: a complete trading course tailored for beginners, and my own indicator that has been trading for over six years with positive statistics despite shifting market cycles. Using modern technology, we also built an automated algorithm on top of this indicator — a trading advisor that opens and closes thoughtful intraday and swing trades on H4 and H1 timeframes, trails Stop-Loss, moves Stop-Loss to breakeven, adapts to any deposit size, and works 24/7 via Copy Trading.",
       ],
       counters: [
-        { value: "17+", label: "Years of Practical Experience", accent: "gold" },
-        { value: "Forex & Crypto", label: "Gold XAU/USD & Majors", accent: "green" },
-        { value: "Weekly & Daily", label: "YouTube Market Reviews", accent: "green" },
-        { value: "24/7", label: "Telegram Community", accent: "gold" },
+        { value: "17+", label: "Years Since 2008", accent: "gold" },
+        { value: "6+ yrs", label: "Indicator Track Record", accent: "green" },
+        { value: "H4 & H1", label: "Intraday & Swing", accent: "green" },
+        { value: "24/7", label: "Robot & Copy Trading", accent: "gold" },
       ],
       schematic: {
         headerTag: "ANALYTICAL FRAMEWORK MODEL",
@@ -704,11 +711,11 @@ export const translations: Record<Language, TranslationSchema> = {
         liquidityTab: "Liquidity",
         optionsTab: "Options & Risk",
         structureDesc:
-          "Mapping structural shifts (BOS / CHoCH) and key swing highs/lows before defining trade bias.",
+          "Mapping structural shifts (BOS / CHoCH) across H4 and H1 timeframes before defining precise trade bias.",
         liquidityDesc:
-          "Locating resting stop pools (BSL / SSL) and waiting for confirmed reaction from key zones.",
+          "Locating resting stop pools (BSL / SSL) and waiting for confirmed reaction from institutional zones.",
         optionsDesc:
-          "Aligning options balance zones with 1:3+ Risk/Reward parameters and breakeven protection.",
+          "Aligning options balance levels with automated execution: Stop-Loss trailing, breakeven protection, and strict risk control.",
       },
     },
     services: {
@@ -786,27 +793,33 @@ export const translations: Record<Language, TranslationSchema> = {
         },
       },
       copyTrading: {
-        tag: "COPY TRADING",
-        title: "Risk-Controlled Copy Trading",
+        tag: "COPY TRADING • TRADING ROBOT",
+        title: "Automated Indicator Algorithm & 24/7 Copy Trading",
         subtitle:
-          "Follow systematic trades across core instruments (Forex, XAU/USD) with transparent position sizing and strict drawdown rules.",
+          "Powered by modern technology and our proprietary indicator (6+ years live), our automated trading advisor opens and closes calculated positions around the clock.",
+        story:
+          "Operating on H4 and H1 timeframes, the algorithm executes disciplined intraday and swing setups. It automatically trails Stop-Loss, moves positions to breakeven, and scales smoothly to any deposit size — letting you participate seamlessly through 24/7 Copy Trading.",
         points: [
           {
-            title: "Automated Replication",
-            desc: "Trades synchronize directly to your account without needing to monitor charts all day.",
+            title: "6+ Year Indicator Core",
+            desc: "Driven by our proprietary indicator with over six years of positive performance across shifting markets.",
           },
           {
-            title: "Transparent Risk Limits",
-            desc: "Fixed risk per setup, mandatory Stop-Loss protection, and consistent risk management.",
+            title: "H4 & H1 Timeframes",
+            desc: "Opens and closes thoughtful intraday and medium-term swing trades filtered from market noise.",
           },
           {
-            title: "Personal Onboarding",
-            desc: "Connection terms, account requirements, and guidance are provided directly via Telegram.",
+            title: "Trailing SL & Breakeven",
+            desc: "Automatically trails Stop-Loss behind favorable price action and locks positions at breakeven.",
+          },
+          {
+            title: "Any Deposit Size • 24/7",
+            desc: "Our advisor adapts position sizing to any deposit and operates continuously via Copy Trading.",
           },
         ],
-        ctaLabel: "Request Copy Trading Details",
+        ctaLabel: "Join Copy Trading via Telegram",
         disclaimer:
-          "Past performance does not guarantee future results. Reach out via our official Telegram channel for details.",
+          "Trading involves financial risk; past performance does not guarantee future results. Contact us in Telegram for connection details.",
       },
     },
     reviews: {
@@ -959,37 +972,37 @@ export const translations: Record<Language, TranslationSchema> = {
       },
     },
     about: {
-      badge: "UZMANLIK VE METODOLOJİ",
-      title: "Finans Piyasalarında 17+ Yıllık Pratik Deneyim",
+      badge: "HAKKIMIZDA • HİKAYE VE METODOLOJİ",
+      title: "Pavel'in Hikayesi: 2008'den Bugüne Sistematik Trading",
       subtitle:
-        "İlk döviz işlemlerinden piyasa yapısı, likidite havuzları, opsiyon analizi ve sıkı risk yönetimini birleştiren özgün sisteme.",
+        "Ekonomi fakültesi sıralarından ve ilk piyasa zorluklarından disiplinli bir işlem sistemine, 6+ yıllık özgün indikatöre ve 7/24 kopya işlem algoritmasına.",
       methodTag: "İŞLEM METODOLOJİSİ",
-      authorName: "ForexTraining Life Kurucusu",
-      authorRole: "Aktif Trader • Forex ve Kripto Analisti",
+      authorName: "Pavel — ForexTraining Life Kurucusu",
+      authorRole: "Aktif Trader • Ekonomist • İndikatör ve Algoritma Geliştiricisi",
       pillars: [
         {
-          title: "Opsiyon Analizi + Piyasa Yapısı",
-          desc: "XAU/USD, Forex ve Kripto piyasalarında büyük sermaye denge bölgelerinin ve gerçek trendin tespiti.",
+          title: "Yeni Başlayanlar İçin Tam Eğitim Kursu",
+          desc: "Sıfırdan Forex öğrenmek isteyenler için psikoloji, piyasa yapısı ve risk yönetimini kapsayan kapsamlı eğitim programı.",
         },
         {
-          title: "Likidite ve Giriş Hassasiyeti",
-          desc: "Likidite alımları (BSL/SSL) ve kilit fiyat bölgelerinden dar Stop-Loss ile işlem kurgusu.",
+          title: "Özgün İndikatör (6+ Yıllık Geçmiş)",
+          desc: "Altı yılı aşkın süredir işlem yapan ve değişen piyasa koşullarına rağmen pozitif istatistiğini koruyan özel geliştirme.",
         },
         {
-          title: "Matematiksel Risk Yönetimi",
-          desc: "Sermaye koruması, kademeli kâr realizasyonu ve pozisyonun başabaş (breakeven) noktasına çekilmesi.",
+          title: "Otomatik Algoritma ve Kopya İşlem (H4 / H1)",
+          desc: "İndikatör tabanlı robot danışman: gün içi ve orta vadeli işlemler açar, Stop-Loss takip eder, başabaşa çeker ve her bakiyeye uyum sağlar.",
         },
       ],
       storyParagraphs: [
-        "Küresel finans piyasalarında (Forex, Altın XAU/USD, WTI Petrol ve Kripto paralar) 17+ yıllık gerçek işlem tecrübesine sahip aktif trader.",
-        "Yıllar içinde piyasa yapısı, likidite bölgeleri, opsiyon seviyeleri ve matematiksel risk kontrolünü birleştiren bütünleşik bir sistem oluşturuldu.",
-        "Bugün ForexTraining Life; YouTube'da düzenli piyasa analizleri, yapılandırılmış eğitim ve Telegram topluluğu ile hizmet vermektedir.",
+        "Adım Pavel. Rusya Devlet Üniversitesi Ekonomi Fakültesi'nde eğitim aldım. 2008 yılından bu yana ekonomiye ve uluslararası ekonomik ilişkilere duyduğum derin ilgi beni Forex piyasasına ve aktif ticarete yönlendirdi.",
+        "Başlangıçta her şey kolay değildi: psikolojik baskılar ve duygusal kararlar nedeniyle ilk depozitolarım eksiye düştü. Ancak kendim üzerinde yoğun çalışarak, piyasayı derinlemesine öğrenerek ve psikolojik disiplin kazanarak Forex'te istikrarlı kazanç sağlayan ve başkalarına da öğretebileceğim bir sistem kurdum.",
+        "Bu birikimle yeni başlayanlar için uygun tam kapsamlı bir eğitim kursu ve 6 yılı aşkın süredir değişen piyasalara rağmen pozitif sonuç veren kendi indikatörümü oluşturdum. Modern teknolojilerle bu indikatör üzerine H4 ve H1 zaman dilimlerinde çalışan, gün içi ve orta vadeli bilinçli işlemler açıp kapatan, Stop-Loss'u takip edip başabaşa çeken, her depozitoya uyum sağlayarak 7/24 kopya işlem sunan otomatik bir robot danışman geliştirdik.",
       ],
       counters: [
-        { value: "17+", label: "Yıllık Pratik Deneyim", accent: "gold" },
-        { value: "Forex & Crypto", label: "Altın XAU/USD ve Pariteler", accent: "green" },
-        { value: "Weekly & Daily", label: "YouTube Piyasa Analizleri", accent: "green" },
-        { value: "24/7", label: "Telegram Topluluğu", accent: "gold" },
+        { value: "17+", label: "2008'den Beri Tecrübe", accent: "gold" },
+        { value: "6+ yıl", label: "İndikatör İstatistiği", accent: "green" },
+        { value: "H4 & H1", label: "Gün İçi ve Orta Vade", accent: "green" },
+        { value: "24/7", label: "Robot ve Kopya İşlem", accent: "gold" },
       ],
       schematic: {
         headerTag: "ANALİTİK YAPI MODELİ",
@@ -997,11 +1010,11 @@ export const translations: Record<Language, TranslationSchema> = {
         liquidityTab: "Likidite",
         optionsTab: "Opsiyon ve Risk",
         structureDesc:
-          "İşlem yönünü belirlemeden önce yapısal kırılımların (BOS / CHoCH) ve kilit tepe/diplerin haritalanması.",
+          "İşlem yönünü belirlemeden önce H4 ve H1 zaman dilimlerindeki yapısal kırılımların (BOS / CHoCH) haritalanması.",
         liquidityDesc:
           "Stop emir havuzlarının (BSL / SSL) belirlenmesi ve kurumsal ilgi bölgesinden teyitli tepki beklenilmesi.",
         optionsDesc:
-          "Opsiyon denge seviyelerinin en az 1:3 Risk/Ödül oranı ve başabaş korumasıyla eşleştirilmesi.",
+          "Opsiyon denge seviyelerinin otomatik Stop-Loss takibi, başabaş koruması ve disiplinli risk yönetimiyle birleştirilmesi.",
       },
     },
     services: {
@@ -1079,27 +1092,33 @@ export const translations: Record<Language, TranslationSchema> = {
         },
       },
       copyTrading: {
-        tag: "KOPYA İŞLEM",
-        title: "Risk Kontrollü Kopya İşlem",
+        tag: "KOPYA İŞLEM • ROBOT DANIŞMAN",
+        title: "Otomatik İndikatör Algoritması ve 7/24 Kopya İşlem",
         subtitle:
-          "Temel enstrümanlarda (Forex, XAU/USD) şeffaf pozisyon boyutlandırma ve sıkı düşüş (drawdown) limitleriyle sistematik işlemleri takip etme imkânı.",
+          "Modern teknolojilerle 6+ yıllık özgün indikatörümüz üzerine kurduğumuz otomatik algoritma, gün boyu bilinçli işlemler açıp kapatarak kopya işlem üzerinden kazanç sağlar.",
+        story:
+          "Robot danışmanımız H4 ve H1 zaman dilimlerinde çalışarak hem gün içi (intraday) hem de orta vadeli işlemler gerçekleştirir. Stop-Loss seviyesini otomatik takip eder, pozisyonu başabaş noktasına çeker ve her büyüklükteki depozitoya uyum sağlayarak 7/24 çalışır.",
         points: [
           {
-            title: "Otomatik Eşleştirme",
-            desc: "Gün boyu ekran başında kalmadan işlemler doğrudan hesabınızda senkronize edilir.",
+            title: "6+ Yıllık İndikatör Temeli",
+            desc: "Piyasadaki değişimlere rağmen altı yılı aşkın süredir pozitif istatistiğe sahip özgün indikatöre dayanır.",
           },
           {
-            title: "Şeffaf Risk Limitleri",
-            desc: "İşlem başına sabit risk, zorunlu Stop-Loss koruması ve tutarlı risk yönetimi.",
+            title: "H4 ve H1 Zaman Dilimleri",
+            desc: "Hem gün içi hem orta vadeli düşünülmüş işlemleri otomatik olarak açar ve kapatır.",
           },
           {
-            title: "Bireysel Kurulum Desteği",
-            desc: "Bağlantı koşulları ve hesap gereksinimleri doğrudan Telegram üzerinden paylaşılır.",
+            title: "Trailing Stop ve Başabaş",
+            desc: "Fiyat hareketine göre Stop-Loss'u yukarı/aşağı çeker ve işlemi otomatik olarak başabaşa taşır.",
+          },
+          {
+            title: "Her Depozitoya Uygun • 7/24",
+            desc: "Robot danışman her hesap bakiyesine uyum sağlar ve kopya işlem ile kesintisiz çalışır.",
           },
         ],
-        ctaLabel: "Kopya İşlem Koşullarını Sor",
+        ctaLabel: "Telegram'dan Kopya İşleme Katıl",
         disclaimer:
-          "Geçmiş performans gelecekteki sonuçları garanti etmez. Detaylar için resmi Telegram kanalımızdan ulaşabilirsiniz.",
+          "Finansal piyasalarda işlem yapmak risk içerir; geçmiş sonuçlar gelecekteki getiriyi garanti etmez. Detaylar için Telegram'dan yazabilirsiniz.",
       },
     },
     reviews: {
@@ -1252,37 +1271,37 @@ export const translations: Record<Language, TranslationSchema> = {
       },
     },
     about: {
-      badge: "EXPERIENCIA Y METODOLOGÍA",
-      title: "17+ años de experiencia práctica en los mercados",
+      badge: "SOBRE NOSOTROS • HISTORIA Y METODOLOGÍA",
+      title: "La historia de Pavel: camino al trading sistemático desde 2008",
       subtitle:
-        "Desde las primeras operaciones en divisas hasta un sistema propio que integra estructura de mercado, liquidez, análisis de opciones y gestión estricta del riesgo.",
+        "Desde la facultad de economía y los primeros tropiezos en el mercado hasta un sistema rentable, un indicador con más de 6 años de recorrido y copy trading 24/7.",
       methodTag: "METODOLOGÍA DE TRADING",
-      authorName: "Fundador de ForexTraining Life",
-      authorRole: "Trader profesional • Analista de Forex y Cripto",
+      authorName: "Pavel — Fundador de ForexTraining Life",
+      authorRole: "Trader profesional • Economista • Creador del indicador y algoritmo",
       pillars: [
         {
-          title: "Análisis de Opciones + Estructura",
-          desc: "Detección de zonas de balance institucional y dirección real de la tendencia en XAU/USD, Forex y Cripto.",
+          title: "Curso completo de trading (para principiantes)",
+          desc: "Programa integral desde cero: psicología, estructura de mercado y control de riesgo para aprender a ganar en Forex.",
         },
         {
-          title: "Liquidez y Precisión de Entrada",
-          desc: "Operativa tras tomas de liquidez (BSL/SSL) y reacción en zonas clave con Stop-Loss ajustado.",
+          title: "Indicador propio (6+ años en vivo)",
+          desc: "Desarrollo propio operando más de seis años con estadística positiva pese a los cambios del mercado.",
         },
         {
-          title: "Gestión Matemática del Riesgo",
-          desc: "Protección del capital, cierres parciales por objetivos y paso disciplinado a breakeven.",
+          title: "Algoritmo automático y Copy Trading (H4 / H1)",
+          desc: "Robot asesor basado en el indicador: opera intradía y swing, ajusta Stop-Loss, mueve a breakeven y se adapta a cualquier depósito 24/7.",
         },
       ],
       storyParagraphs: [
-        "Trader en activo con más de 17 años de experiencia real operando en mercados financieros: Forex, Oro XAU/USD, Petróleo WTI y Criptomonedas.",
-        "A lo largo de los años desarrolló un marco integral que une estructura de mercado, zonas de liquidez, niveles de opciones y control matemático del riesgo.",
-        "Hoy ForexTraining Life reúne un canal de YouTube con revisiones periódicas, formación estructurada y una comunidad de trading en Telegram.",
+        "Me llamo Pavel. Estudié en la Facultad de Economía de la Universidad Estatal de Rusia y desde 2008 mi pasión por la economía y las relaciones económicas internacionales me llevó al mercado Forex y al trading.",
+        "El comienzo no fue fácil: tuve problemas psicológicos y tropiezos en la operativa, y los primeros depósitos terminaron en negativo. Pero el trabajo constante sobre mí mismo, el estudio profundo y la disciplina mental construyeron un sistema sólido con el que aprendí a ganar y a enseñar a otros a generar resultados en Forex.",
+        "Fruto de esa experiencia creé productos reales: un curso completo de trading ideal para principiantes y mi propio indicador, que lleva más de seis años operando con estadística positiva. Además, con tecnología moderna desarrollamos un algoritmo automático basado en ese indicador: un robot asesor que abre y cierra operaciones meditadas en intradía y swing en marcos H4 y H1, ajusta el Stop-Loss, protege a breakeven, se adapta a cualquier depósito y opera 24/7 mediante Copy Trading.",
       ],
       counters: [
-        { value: "17+", label: "Años de experiencia práctica", accent: "gold" },
-        { value: "Forex & Crypto", label: "Oro XAU/USD y divisas", accent: "green" },
-        { value: "Weekly & Daily", label: "Análisis en YouTube", accent: "green" },
-        { value: "24/7", label: "Comunidad en Telegram", accent: "gold" },
+        { value: "17+", label: "Años desde 2008", accent: "gold" },
+        { value: "6+ años", label: "Historial del indicador", accent: "green" },
+        { value: "H4 & H1", label: "Intradía y Swing", accent: "green" },
+        { value: "24/7", label: "Robot y Copy Trading", accent: "gold" },
       ],
       schematic: {
         headerTag: "MODELO VISUAL DE ANÁLISIS",
@@ -1290,11 +1309,11 @@ export const translations: Record<Language, TranslationSchema> = {
         liquidityTab: "Liquidez",
         optionsTab: "Opciones y Riesgo",
         structureDesc:
-          "Identificación de quiebres estructurales (BOS / CHoCH) y máximos/mínimos clave antes de buscar entrada.",
+          "Identificación de quiebres estructurales (BOS / CHoCH) en marcos H4 y H1 antes de buscar entrada.",
         liquidityDesc:
-          "Localización de piscinas de stops (BSL / SSL) y confirmación de reacción en zonas de interés.",
+          "Localización de piscinas de stops (BSL / SSL) y confirmación de reacción en zonas de interés institucional.",
         optionsDesc:
-          "Alineación de niveles de balance de opciones con ratios Riesgo/Beneficio desde 1:3 y protección a breakeven.",
+          "Integración de niveles de opciones con gestión automática: trailing de Stop-Loss, breakeven y control de riesgo.",
       },
     },
     services: {
@@ -1372,27 +1391,33 @@ export const translations: Record<Language, TranslationSchema> = {
         },
       },
       copyTrading: {
-        tag: "COPY TRADING",
-        title: "Copy Trading con Control de Riesgo",
+        tag: "COPY TRADING • ROBOT ASESOR",
+        title: "Algoritmo Automático y Copy Trading 24/7",
         subtitle:
-          "Replica operaciones sistemáticas en instrumentos clave (Forex, XAU/USD) con tamaño de posición transparente y límites de drawdown.",
+          "Con tecnología moderna creamos un algoritmo automático basado en nuestro indicador (6+ años en el mercado) que abre y cierra operaciones de forma autónoma las 24 horas.",
+        story:
+          "Nuestro robot asesor opera en los marcos temporales H4 y H1 ejecutando entradas meditadas tanto intradía como swing. Ajusta automáticamente el Stop-Loss, mueve la posición a breakeven y se adapta a cualquier tamaño de depósito mediante Copy Trading continuo.",
         points: [
           {
-            title: "Replicación Automática",
-            desc: "Las operaciones se sincronizan en tu cuenta sin necesidad de vigilar gráficos todo el día.",
+            title: "Base de indicador 6+ años",
+            desc: "Impulsado por nuestro indicador propio con más de seis años de estadística positiva pese a los cambios del mercado.",
           },
           {
-            title: "Límites Claros de Riesgo",
-            desc: "Riesgo fijo por operación, protección obligatoria con Stop-Loss y reglas consistentes.",
+            title: "Temporalidades H4 y H1",
+            desc: "Abre y cierra operaciones meditadas tanto intradía como a medio plazo filtrando el ruido.",
           },
           {
-            title: "Acompañamiento Inicial",
-            desc: "Condiciones de conexión y requisitos de cuenta se entregan directamente por Telegram.",
+            title: "Trailing Stop y Breakeven",
+            desc: "El algoritmo ajusta el Stop-Loss siguiendo el precio y protege cada operación en breakeven.",
+          },
+          {
+            title: "Cualquier depósito • 24/7",
+            desc: "El robot se adapta al capital de cualquier cuenta y opera de forma continua por Copy Trading.",
           },
         ],
-        ctaLabel: "Consultar condiciones de Copy Trading",
+        ctaLabel: "Consultar conexión a Copy Trading",
         disclaimer:
-          "Resultados pasados no garantizan rendimientos futuros. Consulta detalles en nuestro canal oficial de Telegram.",
+          "Operar en mercados financieros implica riesgo; resultados pasados no garantizan rentabilidad futura. Consulta detalles por Telegram.",
       },
     },
     reviews: {

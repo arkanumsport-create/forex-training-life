@@ -6,6 +6,7 @@ import { siteConfig, YouTubeVideoItem, assetPath } from "@/config/siteConfig";
 import { useAppSettings, Language } from "@/context/AppSettingsContext";
 import { getT } from "@/config/translations";
 import RevealOnScroll from "@/components/RevealOnScroll";
+import AnimatedSectionHeader from "@/components/AnimatedSectionHeader";
 
 const DATE_LOCALES: Record<Language, string> = {
   ru: "ru-RU",
@@ -232,55 +233,54 @@ export default function WeeklyReviews() {
       className="relative overflow-hidden bg-transparent py-16 sm:py-24 border-b border-slate-200/70 dark:border-white/10"
     >
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <RevealOnScroll variant="blur">
-          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-rose-500/35 bg-white/88 dark:bg-[#0F141F]/88 px-3.5 py-1 text-xs font-bold tracking-wider text-rose-600 dark:text-[#FF3D57] backdrop-blur-md shadow-sm">
-                <Youtube className="h-4 w-4 shrink-0" />
-                <span>{t.reviews.badge}</span>
-                <button
-                  type="button"
-                  onClick={fetchLatestVideos}
-                  title="Refresh"
-                  className="ml-1 rounded-full p-0.5 hover:bg-rose-500/10 cursor-pointer"
-                >
-                  <RefreshCw
-                    className={`h-3 w-3 text-amber-600 dark:text-[#D4AF37] ${
-                      isSyncing ? "animate-spin" : ""
-                    }`}
-                  />
-                </button>
-              </div>
-              <h2 className="mt-3 font-heading text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
-                {t.reviews.title}
-              </h2>
-              <p className="mt-2 max-w-2xl text-sm sm:text-base text-slate-600 dark:text-slate-300">
-                {t.reviews.subtitle}
-              </p>
+        <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <div className="mb-1 flex items-center gap-2">
+              <button
+                type="button"
+                onClick={fetchLatestVideos}
+                title="Refresh"
+                className="inline-flex items-center gap-1.5 rounded-full border border-rose-500/35 bg-white/82 dark:bg-[#0F141F]/78 px-3 py-1 text-[11px] font-bold text-rose-600 dark:text-[#FF3D57] backdrop-blur-md hover:border-[#D4AF37] transition cursor-pointer"
+              >
+                <RefreshCw
+                  className={`h-3 w-3 text-amber-600 dark:text-[#D4AF37] ${
+                    isSyncing ? "animate-spin" : ""
+                  }`}
+                />
+                <span>SYNC</span>
+              </button>
             </div>
-
-            <a
-              href={siteConfig.socials.youtube.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-11 items-center gap-2 rounded-xl border border-rose-500/40 bg-rose-600 dark:bg-[#FF3D57]/20 px-5 text-xs sm:text-sm font-bold text-white hover:bg-rose-700 dark:hover:bg-[#FF3D57] transition shrink-0 shadow-md backdrop-blur-md"
-            >
-              <Youtube className="h-4 w-4 shrink-0" />
-              <span>YouTube {siteConfig.socials.youtube.handle}</span>
-              <ExternalLink className="h-3.5 w-3.5 shrink-0" />
-            </a>
+            <AnimatedSectionHeader
+              align="left"
+              badge={t.reviews.badge}
+              badgeIcon={<Youtube className="h-4 w-4 shrink-0" />}
+              badgeTone="rose"
+              title={t.reviews.title}
+              subtitle={t.reviews.subtitle}
+            />
           </div>
-        </RevealOnScroll>
+
+          <a
+            href={siteConfig.socials.youtube.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-11 items-center gap-2 rounded-xl border border-rose-500/40 bg-rose-600 dark:bg-[#FF3D57]/20 px-5 text-xs sm:text-sm font-bold text-white hover:bg-rose-700 dark:hover:bg-[#FF3D57] transition shrink-0 shadow-md backdrop-blur-md"
+          >
+            <Youtube className="h-4 w-4 shrink-0" />
+            <span>YouTube {siteConfig.socials.youtube.handle}</span>
+            <ExternalLink className="h-3.5 w-3.5 shrink-0" />
+          </a>
+        </div>
 
         {/* Современная видеогалерея: крупный последний выпуск + 3 миниатюры */}
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12 items-stretch">
           {featuredVideo && (
-            <RevealOnScroll variant="scale" className="lg:col-span-7 flex">
+            <RevealOnScroll variant="module-open" className="lg:col-span-7 flex">
               <a
                 href={featuredVideo.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex w-full flex-col overflow-hidden rounded-3xl border border-slate-200/90 dark:border-white/12 bg-white/92 dark:bg-[#0F141F]/90 backdrop-blur-xl shadow-2xl transition-all duration-300 hover:-translate-y-1 hover:border-[#D4AF37]/60"
+                className="group flex w-full flex-col overflow-hidden rounded-3xl border border-slate-200/80 dark:border-white/12 bg-white/80 dark:bg-[#0F141F]/74 backdrop-blur-md shadow-2xl transition-all duration-300 hover:-translate-y-1 hover:border-[#D4AF37]/60"
               >
                 <div className="relative aspect-video w-full overflow-hidden bg-slate-950">
                   <img
@@ -364,7 +364,7 @@ export default function WeeklyReviews() {
                   href={video.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex h-full flex-col sm:flex-row overflow-hidden rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white/92 dark:bg-[#0F141F]/90 backdrop-blur-xl shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:border-[#D4AF37]/50"
+                  className="group flex h-full flex-col sm:flex-row overflow-hidden rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-[#0F141F]/74 backdrop-blur-md shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:border-[#D4AF37]/50"
                 >
                   <div className="relative aspect-video sm:aspect-auto sm:w-44 shrink-0 overflow-hidden bg-slate-950">
                     <img

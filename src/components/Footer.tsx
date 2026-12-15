@@ -31,8 +31,8 @@ export default function Footer() {
       className="relative bg-transparent pt-14 text-slate-600 dark:text-slate-400"
     >
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <RevealOnScroll>
-          <div className="rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/92 dark:bg-[#0F141F]/90 p-6 sm:p-8 backdrop-blur-xl shadow-2xl">
+        <RevealOnScroll variant="module-open">
+          <div className="rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-[#0F141F]/74 p-6 sm:p-8 backdrop-blur-md shadow-2xl">
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-5">
                 <div className="flex items-center gap-3.5">
@@ -53,6 +53,15 @@ export default function Footer() {
                 <p className="mt-3.5 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                   {t.footer.desc}
                 </p>
+                <a
+                  href={siteConfig.socials.telegramPersonal.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-[#D4AF37]/35 bg-[#D4AF37]/10 px-3 py-1.5 font-mono text-[11px] font-bold text-amber-800 dark:text-[#F5B041] hover:bg-[#D4AF37] hover:text-[#07090E] transition"
+                >
+                  <Send className="h-3 w-3 shrink-0" />
+                  <span>{siteConfig.socials.telegramPersonal.handle}</span>
+                </a>
               </div>
 
               <div className="lg:col-span-7 grid grid-cols-1 gap-3.5 sm:grid-cols-3">

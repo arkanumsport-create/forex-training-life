@@ -40,10 +40,11 @@ D:\Projects\forex-training-life\
     │   ├── ScrollProgressBar.tsx    # Полоса прогресса прокрутки и кнопка возврата наверх
     │   ├── IntroPreloader.tsx       # Полноэкранная видео-заставка Быка и Медведя (16:9 ПК / 9:16 мобильный)
     │   ├── Navbar.tsx               # Sticky Header с Safe Area и slide-over Sidebar фиксированной геометрии
-    │   ├── FloatingSectionNav.tsx   # Боковой фиксированный Sidebar для широких экранов (2xl)
+    │   ├── FloatingSectionNav.tsx   # Полупрозрачная боковая панель точек навигации справа (2xl)
+    │   ├── AnimatedSectionHeader.tsx# Анимированные заголовки с увеличением слов при прокрутке
     │   ├── HeroAnimated.tsx         # Первый экран с побуквенной анимацией и 3 CTA кнопками
     │   ├── MarketQuotesPanel.tsx    # Терминал котировок с реальными данными, Sparkline и статусом свежести
-    │   ├── MarketStructureVisual.tsx# Интерактивная схема структуры рынка, ликвидности и опционов
+    │   ├── MarketStructureVisual.tsx# Видео-модель анализа: Рыночная структура, Ликвидность, Опционы (3 MP4 без звука)
     │   ├── AboutTrader.tsx          # Секция «17+ лет опыта», анимированные счётчики и слот фото автора
     │   ├── EducationSection.tsx     # Маршрут обучения из 5 модулей, треки и практический формат
     │   ├── SignalsSection.tsx       # Терминал превью формата сигнала (BUY/SELL) и блок Копи-трейдинг

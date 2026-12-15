@@ -6,7 +6,7 @@ import { motion, useReducedMotion } from "framer-motion";
 interface RevealOnScrollProps {
   children: React.ReactNode;
   delay?: number;
-  variant?: "fade-up" | "scale" | "blur";
+  variant?: "fade-up" | "scale" | "blur" | "module-open";
   className?: string;
 }
 
@@ -23,14 +23,18 @@ export default function RevealOnScroll({
   }
 
   const initial =
-    variant === "scale"
-      ? { opacity: 0, scale: 0.96, y: 16 }
+    variant === "module-open"
+      ? { opacity: 0, scale: 0.93, y: 34 }
+      : variant === "scale"
+      ? { opacity: 0, scale: 0.95, y: 18 }
       : variant === "blur"
       ? { opacity: 0, y: 18, filter: "blur(6px)" }
       : { opacity: 0, y: 24 };
 
   const target =
-    variant === "scale"
+    variant === "module-open"
+      ? { opacity: 1, scale: 1, y: 0 }
+      : variant === "scale"
       ? { opacity: 1, scale: 1, y: 0 }
       : variant === "blur"
       ? { opacity: 1, y: 0, filter: "blur(0px)" }
@@ -40,9 +44,9 @@ export default function RevealOnScroll({
     <motion.div
       initial={initial}
       whileInView={target}
-      viewport={{ once: true, amount: 0.12 }}
+      viewport={{ once: true, amount: 0.1 }}
       transition={{
-        duration: 0.52,
+        duration: variant === "module-open" ? 0.62 : 0.52,
         delay,
         ease: [0.22, 1, 0.36, 1],
       }}

@@ -45,10 +45,10 @@ export default function HomeClient() {
             playsInline
             preload="auto"
             aria-hidden="true"
-            className="h-full w-full object-cover opacity-55 dark:opacity-50"
+            className="h-full w-full object-cover opacity-65 dark:opacity-60"
           />
-          {/* Полупрозрачная вуаль под Светлую и Тёмную тему для 100% читаемости текста на всей странице */}
-          <div className="absolute inset-0 bg-gradient-to-b from-white/78 via-slate-50/84 to-white/90 dark:from-[#07090E]/70 dark:via-[#07090E]/74 dark:to-[#07090E]/86" />
+          {/* Полупрозрачная прослойка под Светлую и Тёмную тему по всей странице */}
+          <div className="absolute inset-0 bg-gradient-to-b from-white/70 via-slate-50/74 to-white/80 dark:from-[#07090E]/54 dark:via-[#0B0E14]/58 dark:to-[#07090E]/68" />
         </div>
 
         {/* Индикатор прогресса прокрутки */}

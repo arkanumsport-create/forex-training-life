@@ -2,11 +2,12 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { useInView, useReducedMotion } from "framer-motion";
-import { Award, TrendingUp, Youtube, Users, CheckCircle2 } from "lucide-react";
+import { Award, TrendingUp, Cpu, Clock, CheckCircle2, ArrowUpRight } from "lucide-react";
 import { siteConfig, assetPath } from "@/config/siteConfig";
 import { useAppSettings } from "@/context/AppSettingsContext";
 import { getT } from "@/config/translations";
 import RevealOnScroll from "@/components/RevealOnScroll";
+import AnimatedSectionHeader from "@/components/AnimatedSectionHeader";
 import MarketStructureVisual from "@/components/MarketStructureVisual";
 
 function AnimatedCounterValue({ value }: { value: string }) {
@@ -14,12 +15,12 @@ function AnimatedCounterValue({ value }: { value: string }) {
   const inView = useInView(ref, { once: true, amount: 0.5 });
   const prefersReduced = useReducedMotion();
 
-  const isNumericYears = /^\d+\+$/.test(value.trim());
-  const targetNum = isNumericYears ? parseInt(value, 10) : 0;
+  const isNumericPlus = /^(\d+)\+$/.test(value.trim());
+  const targetNum = isNumericPlus ? parseInt(value, 10) : 0;
   const [displayNum, setDisplayNum] = useState(prefersReduced ? targetNum : 0);
 
   useEffect(() => {
-    if (!isNumericYears || !inView) return;
+    if (!isNumericPlus || !inView) return;
     if (prefersReduced) {
       setDisplayNum(targetNum);
       return;
@@ -35,14 +36,16 @@ function AnimatedCounterValue({ value }: { value: string }) {
     }, 28);
 
     return () => clearInterval(id);
-  }, [inView, isNumericYears, prefersReduced, targetNum]);
+  }, [inView, isNumericPlus, prefersReduced, targetNum]);
 
   return (
     <div ref={ref} className="font-mono text-lg sm:text-xl font-bold">
-      {isNumericYears ? `${displayNum}+` : value}
+      {isNumericPlus ? `${displayNum}+` : value}
     </div>
   );
 }
+
+const PRODUCT_HREFS = ["#education", "#signals", "#copy-trading"];
 
 export default function AboutTrader() {
   const { showAuthorPhoto } = siteConfig.features;
@@ -55,26 +58,19 @@ export default function AboutTrader() {
       className="relative overflow-hidden bg-transparent py-16 sm:py-24 border-b border-slate-200/70 dark:border-white/10"
     >
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <RevealOnScroll variant="blur">
-          <div className="mx-auto max-w-3xl text-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/40 bg-white/88 dark:bg-[#0F141F]/88 px-3.5 py-1 text-xs font-bold tracking-wider text-amber-700 dark:text-[#D4AF37] backdrop-blur-md shadow-sm">
-              <Award className="h-3.5 w-3.5" />
-              {t.about.badge}
-            </span>
-            <h2 className="mt-4 font-heading text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
-              {t.about.title}
-            </h2>
-            <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300">
-              {t.about.subtitle}
-            </p>
-          </div>
-        </RevealOnScroll>
+        <AnimatedSectionHeader
+          badge={t.about.badge}
+          badgeIcon={<Award className="h-3.5 w-3.5" />}
+          badgeTone="gold"
+          title={t.about.title}
+          subtitle={t.about.subtitle}
+        />
 
         <div className="mt-12 grid grid-cols-1 gap-8 items-start lg:grid-cols-12">
-          {/* Левая колонка: Фото автора (если включено) или интерактивная схема методологии */}
-          <RevealOnScroll className="lg:col-span-5" variant="scale" delay={0.05}>
+          {/* Левая колонка: Визуальная модель анализа (3 видео без звука) или фото автора */}
+          <RevealOnScroll className="lg:col-span-5" variant="module-open" delay={0.05}>
             {showAuthorPhoto ? (
-              <div className="relative overflow-hidden rounded-2xl border border-[#D4AF37]/40 bg-white/90 dark:bg-[#0F141F]/90 p-3 backdrop-blur-xl shadow-2xl">
+              <div className="relative overflow-hidden rounded-2xl border border-[#D4AF37]/40 bg-white/80 dark:bg-[#0F141F]/74 p-3 backdrop-blur-md shadow-2xl">
                 <img
                   src={assetPath(siteConfig.about.authorPhotoPath)}
                   alt={t.about.authorName}
@@ -100,9 +96,9 @@ export default function AboutTrader() {
             )}
           </RevealOnScroll>
 
-          {/* Правая колонка: История, 3 столпа методологии и анимированные счётчики */}
-          <RevealOnScroll className="lg:col-span-7 space-y-6" delay={0.12}>
-            <div className="rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-[#0F141F]/88 p-6 sm:p-7 space-y-4 backdrop-blur-xl shadow-lg">
+          {/* Правая колонка: История Павла, 3 продукта и анимированные счётчики */}
+          <RevealOnScroll className="lg:col-span-7 space-y-6" variant="module-open" delay={0.12}>
+            <div className="rounded-2xl border border-slate-200/80 dark:border-white/12 bg-white/80 dark:bg-[#0F141F]/74 p-6 sm:p-7 space-y-4 backdrop-blur-md shadow-xl">
               {t.about.storyParagraphs.map((paragraph, idx) => (
                 <p
                   key={idx}
@@ -112,29 +108,33 @@ export default function AboutTrader() {
                 </p>
               ))}
 
-              {/* Ключевые опоры методологии */}
+              {/* 3 ключевых продукта */}
               <div className="mt-4 grid grid-cols-1 gap-3 pt-2 sm:grid-cols-3">
                 {t.about.pillars.map((pillar, idx) => (
-                  <div
+                  <a
                     key={pillar.title}
-                    className="rounded-xl border border-slate-200/80 dark:border-white/10 bg-slate-50/90 dark:bg-[#07090E]/75 p-3.5"
+                    href={PRODUCT_HREFS[idx] || "#education"}
+                    className="group rounded-xl border border-slate-200/80 dark:border-white/10 bg-slate-50/85 dark:bg-[#07090E]/70 p-3.5 transition hover:border-[#D4AF37]/50"
                   >
-                    <CheckCircle2
-                      className={`h-4 w-4 mb-2 ${
-                        idx === 0
-                          ? "text-amber-600 dark:text-[#D4AF37]"
-                          : idx === 1
-                          ? "text-sky-600 dark:text-[#38BDF8]"
-                          : "text-emerald-600 dark:text-[#00E676]"
-                      }`}
-                    />
-                    <h4 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
+                    <div className="flex items-center justify-between mb-2">
+                      <CheckCircle2
+                        className={`h-4 w-4 ${
+                          idx === 0
+                            ? "text-amber-600 dark:text-[#D4AF37]"
+                            : idx === 1
+                            ? "text-emerald-600 dark:text-[#00E676]"
+                            : "text-sky-600 dark:text-[#38BDF8]"
+                        }`}
+                      />
+                      <ArrowUpRight className="h-3.5 w-3.5 text-slate-400 group-hover:text-[#D4AF37] transition" />
+                    </div>
+                    <h4 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white group-hover:text-amber-700 dark:group-hover:text-[#F5B041] transition-colors">
                       {pillar.title}
                     </h4>
                     <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
                       {pillar.desc}
                     </p>
-                  </div>
+                  </a>
                 ))}
               </div>
             </div>
@@ -146,9 +146,9 @@ export default function AboutTrader() {
                 return (
                   <div
                     key={counter.label}
-                    className="rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white/90 dark:bg-[#0F141F]/88 p-4 text-center backdrop-blur-xl shadow-sm hover:border-[#D4AF37]/50 transition"
+                    className="rounded-2xl border border-slate-200/80 dark:border-white/12 bg-white/80 dark:bg-[#0F141F]/74 p-4 text-center backdrop-blur-md shadow-sm hover:border-[#D4AF37]/50 transition"
                   >
-                    <div className="mx-auto mb-2 flex h-9 w-9 items-center justify-center rounded-xl bg-slate-100 dark:bg-[#07090E] border border-slate-200 dark:border-white/10">
+                    <div className="mx-auto mb-2 flex h-9 w-9 items-center justify-center rounded-xl bg-slate-100/90 dark:bg-[#07090E]/85 border border-slate-200 dark:border-white/10">
                       {idx === 0 && (
                         <Award className="h-4 w-4 text-amber-600 dark:text-[#D4AF37]" />
                       )}
@@ -156,10 +156,10 @@ export default function AboutTrader() {
                         <TrendingUp className="h-4 w-4 text-emerald-600 dark:text-[#00E676]" />
                       )}
                       {idx === 2 && (
-                        <Youtube className="h-4 w-4 text-rose-600 dark:text-[#FF3D57]" />
+                        <Clock className="h-4 w-4 text-emerald-600 dark:text-[#00E676]" />
                       )}
                       {idx === 3 && (
-                        <Users className="h-4 w-4 text-sky-600 dark:text-[#38BDF8]" />
+                        <Cpu className="h-4 w-4 text-sky-600 dark:text-[#38BDF8]" />
                       )}
                     </div>
                     <div

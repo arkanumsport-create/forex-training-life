@@ -360,7 +360,7 @@ export default function MarketQuotesPanel() {
       : "delayed";
 
   return (
-    <div className="rounded-2xl border border-slate-200/90 dark:border-white/12 bg-white/92 dark:bg-[#0F141F]/90 p-3.5 sm:p-5 backdrop-blur-xl shadow-2xl">
+    <div className="rounded-2xl border border-slate-200/80 dark:border-white/12 bg-white/82 dark:bg-[#0F141F]/78 p-3.5 sm:p-5 backdrop-blur-md shadow-2xl">
       {/* Шапка терминала котировок */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 dark:border-white/10 pb-3.5">
         <div className="flex items-center gap-2.5 min-w-0">

@@ -11,8 +11,9 @@ import {
   Target,
   Copy,
   ShieldCheck,
-  Repeat,
-  UserCheck,
+  Cpu,
+  Clock,
+  Wallet,
 } from "lucide-react";
 import { siteConfig, assetPath } from "@/config/siteConfig";
 import { useAppSettings } from "@/context/AppSettingsContext";
@@ -26,8 +27,11 @@ export default function SignalsSection() {
 
   const buySample = siteConfig.services.signals.sampleSignal;
   const sellSample = t.services.signals.sellSample;
-
   const isBuy = side === "buy";
+
+  const copyTradingHref =
+    siteConfig.socials.copyTradingExternalUrl ||
+    siteConfig.socials.telegramPersonal.url;
 
   const activeData = isBuy
     ? {
@@ -59,12 +63,11 @@ export default function SignalsSection() {
 
   return (
     <div className="mt-8 space-y-8">
-      {/* Блок 1: Торговый терминал Telegram-сигналов */}
+      {/* Блок 1: Торговый терминал Telegram-сигналов (ссылка на Telegram-канал @InfoForexTrainingLife) */}
       <div id="signals">
-        <RevealOnScroll>
-          <div className="rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/92 dark:bg-[#0F141F]/90 p-6 sm:p-8 lg:p-10 backdrop-blur-xl shadow-2xl">
+        <RevealOnScroll variant="module-open">
+          <div className="rounded-3xl border border-slate-200/80 dark:border-white/12 bg-white/80 dark:bg-[#0F141F]/74 p-6 sm:p-8 lg:p-10 backdrop-blur-md shadow-2xl">
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
-              {/* Левая часть: описание и преимущества Telegram-канала */}
               <div className="lg:col-span-5 flex flex-col justify-between h-full">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
@@ -108,10 +111,8 @@ export default function SignalsSection() {
                 </a>
               </div>
 
-              {/* Правая часть: Терминальная карточка сигнала (честно помечена как пример формата) */}
               <div className="lg:col-span-7">
-                <div className="rounded-2xl border border-slate-200 dark:border-white/12 bg-slate-50/95 dark:bg-[#07090E] p-4 sm:p-6 shadow-xl">
-                  {/* Верхняя строка: Формат превью + переключение BUY / SELL */}
+                <div className="rounded-2xl border border-slate-200 dark:border-white/12 bg-slate-50/90 dark:bg-[#07090E]/90 p-4 sm:p-6 shadow-xl">
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-white/10 pb-3.5">
                     <div className="flex items-center gap-2.5 min-w-0">
                       <img
@@ -134,7 +135,6 @@ export default function SignalsSection() {
                       </div>
                     </div>
 
-                    {/* Вкладки BUY / SELL */}
                     <div className="flex items-center rounded-xl bg-slate-200/80 dark:bg-[#0F141F] p-1 border border-slate-300/60 dark:border-white/10">
                       <button
                         type="button"
@@ -176,7 +176,6 @@ export default function SignalsSection() {
                     </div>
                   </div>
 
-                  {/* Инструмент, BUY/SELL и Risk/Reward */}
                   <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5">
                       <span
@@ -206,7 +205,6 @@ export default function SignalsSection() {
                     </div>
                   </div>
 
-                  {/* Сетка координат: ENTRY, STOP LOSS, TAKE PROFIT, TRAILING STOP */}
                   <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4 font-mono text-xs">
                     <div className="rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0F141F] p-3">
                       <span className="block text-[10px] text-slate-500 dark:text-slate-400">
@@ -248,7 +246,6 @@ export default function SignalsSection() {
                     </div>
                   </div>
 
-                  {/* Визуальная шкала R:R терминала */}
                   <div className="mt-4">
                     <div className="flex h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-white/10">
                       <div className="w-1/4 bg-[#FF3D57]" />
@@ -256,7 +253,6 @@ export default function SignalsSection() {
                     </div>
                   </div>
 
-                  {/* Описание торгового сценария */}
                   <div className="mt-4 rounded-xl border border-slate-200/80 dark:border-white/8 bg-white dark:bg-[#0F141F] p-3.5">
                     <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                       {t.services.signals.scenarioLabel}
@@ -266,7 +262,6 @@ export default function SignalsSection() {
                     </p>
                   </div>
 
-                  {/* Статус сделки */}
                   <div className="mt-3 flex items-center justify-between gap-2 rounded-xl border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-2 text-xs font-semibold text-emerald-800 dark:text-[#00E676]">
                     <span>{t.services.signals.statusLabel}:</span>
                     <span className="text-right">{activeData.status}</span>
@@ -278,51 +273,62 @@ export default function SignalsSection() {
         </RevealOnScroll>
       </div>
 
-      {/* Блок 2: Копи-трейдинг (целевой якорь для 3-й CTA кнопки Hero) */}
+      {/* Блок 2: Копи-трейдинг (полная история алгоритма + личный Telegram @EminForexTrainingLife) */}
       <div id="copy-trading">
-        <RevealOnScroll delay={0.08}>
-          <div className="rounded-3xl border border-sky-500/30 bg-white/92 dark:bg-[#0F141F]/90 p-6 sm:p-8 lg:p-10 backdrop-blur-xl shadow-2xl">
-            <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-              <div className="max-w-2xl">
-                <span className="inline-flex items-center gap-1.5 rounded-lg border border-sky-500/35 bg-sky-500/12 px-3 py-1 text-xs font-bold text-sky-700 dark:text-[#38BDF8]">
-                  <Copy className="h-3.5 w-3.5 shrink-0" />
-                  <span>{t.services.copyTrading.tag}</span>
-                </span>
+        <RevealOnScroll variant="module-open" delay={0.08}>
+          <div className="rounded-3xl border border-sky-500/35 bg-white/80 dark:bg-[#0F141F]/74 p-6 sm:p-8 lg:p-10 backdrop-blur-md shadow-2xl">
+            <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+              <div className="max-w-3xl">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-lg border border-sky-500/35 bg-sky-500/12 px-3 py-1 text-xs font-bold text-sky-700 dark:text-[#38BDF8]">
+                    <Copy className="h-3.5 w-3.5 shrink-0" />
+                    <span>{t.services.copyTrading.tag}</span>
+                  </span>
+                  <span className="rounded-lg border border-[#D4AF37]/30 bg-[#D4AF37]/10 px-2.5 py-1 font-mono text-[11px] font-bold text-amber-700 dark:text-[#D4AF37]">
+                    H4 & H1 • 24/7
+                  </span>
+                </div>
                 <h3 className="mt-3 font-heading text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
                   {t.services.copyTrading.title}
                 </h3>
-                <p className="mt-2 text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300">
+                <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200">
                   {t.services.copyTrading.subtitle}
+                </p>
+                <p className="mt-3 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  {t.services.copyTrading.story}
                 </p>
               </div>
 
+              {/* Личный Telegram Павла для подключения копитрейдинга */}
               <a
-                href={siteConfig.socials.telegram.url}
+                href={copyTradingHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl border border-sky-500/50 bg-sky-500/15 px-6 text-sm font-bold text-sky-700 dark:text-[#38BDF8] hover:bg-sky-500 hover:text-[#07090E] transition"
+                className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl border border-sky-500/50 bg-sky-500/15 px-5 text-xs sm:text-sm font-bold text-sky-700 dark:text-[#38BDF8] hover:bg-sky-500 hover:text-[#07090E] transition"
               >
                 <Send className="h-4 w-4 shrink-0" />
-                <span>{t.services.copyTrading.ctaLabel}</span>
+                <span>
+                  {t.services.copyTrading.ctaLabel} ({siteConfig.socials.telegramPersonal.handle})
+                </span>
               </a>
             </div>
 
-            <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {t.services.copyTrading.points.map((pt, idx) => (
-                <div
-                  key={pt.title}
-                  className="rounded-2xl border border-slate-200/85 dark:border-white/10 bg-slate-50/90 dark:bg-[#07090E]/80 p-4"
-                >
-                  <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
-                    {idx === 0 && <Repeat className="h-4 w-4 text-sky-600 dark:text-[#38BDF8] shrink-0" />}
-                    {idx === 1 && <ShieldCheck className="h-4 w-4 text-emerald-600 dark:text-[#00E676] shrink-0" />}
-                    {idx === 2 && <UserCheck className="h-4 w-4 text-amber-600 dark:text-[#D4AF37] shrink-0" />}
-                    <span>{pt.title}</span>
+                <RevealOnScroll key={pt.title} variant="scale" delay={idx * 0.06} className="h-full">
+                  <div className="h-full rounded-2xl border border-slate-200/80 dark:border-white/10 bg-slate-50/85 dark:bg-[#07090E]/70 p-4 hover:border-sky-400/50 transition">
+                    <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
+                      {idx === 0 && <Cpu className="h-4 w-4 text-amber-600 dark:text-[#D4AF37] shrink-0" />}
+                      {idx === 1 && <Clock className="h-4 w-4 text-sky-600 dark:text-[#38BDF8] shrink-0" />}
+                      {idx === 2 && <ShieldCheck className="h-4 w-4 text-emerald-600 dark:text-[#00E676] shrink-0" />}
+                      {idx === 3 && <Wallet className="h-4 w-4 text-sky-600 dark:text-[#38BDF8] shrink-0" />}
+                      <span>{pt.title}</span>
+                    </div>
+                    <p className="mt-2 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                      {pt.desc}
+                    </p>
                   </div>
-                  <p className="mt-2 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                    {pt.desc}
-                  </p>
-                </div>
+                </RevealOnScroll>
               ))}
             </div>
 

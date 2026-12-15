@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
-import { motion } from "framer-motion";
+import React, { useEffect, useRef, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Layers, Droplets, ShieldCheck } from "lucide-react";
 import { assetPath } from "@/config/siteConfig";
 import { useAppSettings } from "@/context/AppSettingsContext";
@@ -9,10 +9,34 @@ import { getT } from "@/config/translations";
 
 type SchematicMode = "structure" | "liquidity" | "options";
 
+const MODE_ORDER: SchematicMode[] = ["structure", "liquidity", "options"];
+
+const VIDEO_MAP: Record<
+  SchematicMode,
+  { src: string; step: string; tag: string }
+> = {
+  structure: {
+    src: "/videos/analysis-structure.mp4",
+    step: "01 / 03",
+    tag: "BOS / CHoCH",
+  },
+  liquidity: {
+    src: "/videos/analysis-liquidity.mp4",
+    step: "02 / 03",
+    tag: "BSL / SSL",
+  },
+  options: {
+    src: "/videos/analysis-options.mp4",
+    step: "03 / 03",
+    tag: "OPTIONS & RISK",
+  },
+};
+
 export default function MarketStructureVisual() {
   const { lang } = useAppSettings();
   const t = getT(lang);
   const [mode, setMode] = useState<SchematicMode>("structure");
+  const videoRef = useRef<HTMLVideoElement | null>(null);
 
   const tabs: { key: SchematicMode; label: string; icon: React.ReactNode }[] = [
     {
@@ -39,8 +63,25 @@ export default function MarketStructureVisual() {
       ? t.about.schematic.liquidityDesc
       : t.about.schematic.optionsDesc;
 
+  const activeVideo = VIDEO_MAP[mode];
+
+  useEffect(() => {
+    const vid = videoRef.current;
+    if (!vid) return;
+    vid.muted = true;
+    vid.defaultMuted = true;
+    vid.playsInline = true;
+    vid.play().catch(() => {});
+  }, [mode]);
+
+  const handleVideoEnded = () => {
+    const idx = MODE_ORDER.indexOf(mode);
+    const next = MODE_ORDER[(idx + 1) % MODE_ORDER.length];
+    setMode(next);
+  };
+
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-slate-200/90 dark:border-white/12 bg-white/92 dark:bg-[#0F141F]/90 p-5 sm:p-6 backdrop-blur-xl shadow-2xl">
+    <div className="relative overflow-hidden rounded-2xl border border-slate-200/80 dark:border-white/12 bg-white/80 dark:bg-[#0F141F]/74 p-5 sm:p-6 backdrop-blur-md shadow-2xl">
       {/* Шапка карточки с логотипом */}
       <div className="flex items-center justify-between gap-3 border-b border-slate-200/80 dark:border-white/10 pb-4">
         <div className="flex items-center gap-3 min-w-0">
@@ -54,7 +95,7 @@ export default function MarketStructureVisual() {
               {t.about.schematic.headerTag}
             </span>
             <h3 className="font-heading text-base sm:text-lg font-bold text-slate-900 dark:text-white truncate">
-              ForexTraining Life
+              {t.about.authorName}
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
               {t.about.authorRole}
@@ -62,12 +103,12 @@ export default function MarketStructureVisual() {
           </div>
         </div>
         <span className="shrink-0 rounded-lg border border-emerald-500/35 bg-emerald-500/12 px-2.5 py-1 font-mono text-[11px] font-bold text-emerald-700 dark:text-[#00E676]">
-          XAU/USD
+          H4 / H1
         </span>
       </div>
 
-      {/* Интерактивные вкладки схем рыночной структуры / ликвидности / опционов */}
-      <div className="mt-4 grid grid-cols-3 gap-1.5 rounded-xl bg-slate-100 dark:bg-[#07090E] p-1 border border-slate-200 dark:border-white/8">
+      {/* Интерактивные вкладки 3 видео-моделей: Рыночная структура / Ликвидность / Опционы и Риск */}
+      <div className="mt-4 grid grid-cols-3 gap-1.5 rounded-xl bg-slate-100/90 dark:bg-[#07090E]/80 p-1 border border-slate-200 dark:border-white/8">
         {tabs.map((tab) => {
           const active = mode === tab.key;
           return (
@@ -95,151 +136,55 @@ export default function MarketStructureVisual() {
         })}
       </div>
 
-      {/* SVG-терминальная схема */}
-      <div className="mt-4 rounded-xl border border-slate-200 dark:border-white/10 bg-[#07090E] p-4">
-        <div className="flex items-center justify-between font-mono text-[10px] text-slate-400 mb-2">
-          <span>XAU/USD • H1 / D1 MODEL</span>
-          <span className="text-[#D4AF37]">
-            {mode === "structure"
-              ? "BOS / CHoCH"
-              : mode === "liquidity"
-              ? "BSL / SSL SWEEP"
-              : "OPTIONS + R:R 1:3"}
+      {/* Современный 16:9 плеер без звука (последовательная смена 48.02 -> 48.03 -> 48.04) */}
+      <div className="relative mt-4 aspect-video w-full overflow-hidden rounded-xl border border-slate-200 dark:border-white/12 bg-[#05070B] shadow-inner">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={mode}
+            initial={{ opacity: 0.35, scale: 1.02 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0.35 }}
+            transition={{ duration: 0.35, ease: "easeOut" }}
+            className="relative h-full w-full"
+          >
+            <video
+              ref={videoRef}
+              key={activeVideo.src}
+              src={assetPath(activeVideo.src)}
+              autoPlay
+              muted
+              playsInline
+              preload="metadata"
+              onLoadedData={() => videoRef.current?.play().catch(() => {})}
+              onEnded={handleVideoEnded}
+              className="h-full w-full object-cover"
+            />
+          </motion.div>
+        </AnimatePresence>
+
+        {/* Деликатный верхний/нижний градиент и бейджи шага */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between bg-gradient-to-b from-black/65 via-black/20 to-transparent px-3 py-2.5">
+          <span className="rounded-md border border-[#D4AF37]/45 bg-black/65 px-2 py-0.5 font-mono text-[10px] font-bold text-[#F5B041] backdrop-blur-md">
+            {activeVideo.step}
+          </span>
+          <span className="rounded-md border border-white/15 bg-black/65 px-2 py-0.5 font-mono text-[10px] font-bold text-sky-300 backdrop-blur-md">
+            {activeVideo.tag}
           </span>
         </div>
 
-        <svg viewBox="0 0 360 155" className="w-full h-36 overflow-visible">
-          <defs>
-            <linearGradient id="structFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#D4AF37" stopOpacity="0.22" />
-              <stop offset="100%" stopColor="#D4AF37" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-
-          {/* Сетка терминала */}
-          {[35, 75, 115].map((y) => (
-            <line
-              key={y}
-              x1="0"
-              y1={y}
-              x2="360"
-              y2={y}
-              stroke="rgba(148,163,184,0.12)"
-              strokeDasharray="4 4"
+        {/* Индикаторы последовательности внизу */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center gap-1.5 bg-gradient-to-t from-black/70 via-black/20 to-transparent px-3 pb-2.5 pt-6">
+          {MODE_ORDER.map((item) => (
+            <span
+              key={item}
+              className={`h-1 flex-1 rounded-full transition-all duration-300 ${
+                item === mode
+                  ? "bg-gradient-to-r from-[#D4AF37] to-[#38BDF8]"
+                  : "bg-white/25"
+              }`}
             />
           ))}
-
-          {mode === "structure" && (
-            <g>
-              <motion.path
-                initial={{ pathLength: 0 }}
-                animate={{ pathLength: 1 }}
-                transition={{ duration: 0.7, ease: "easeOut" }}
-                d="M15 125 L68 78 L108 102 L175 48 L215 74 L288 26 L345 40"
-                fill="none"
-                stroke="#D4AF37"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              {/* BOS линия */}
-              <line
-                x1="68"
-                y1="78"
-                x2="165"
-                y2="78"
-                stroke="#00E676"
-                strokeWidth="1.4"
-                strokeDasharray="4 3"
-              />
-              <text x="115" y="72" fill="#00E676" fontSize="9" fontFamily="monospace">
-                BOS
-              </text>
-              <line
-                x1="175"
-                y1="48"
-                x2="275"
-                y2="48"
-                stroke="#38BDF8"
-                strokeWidth="1.4"
-                strokeDasharray="4 3"
-              />
-              <text x="224" y="42" fill="#38BDF8" fontSize="9" fontFamily="monospace">
-                HH / BOS
-              </text>
-              {[
-                { cx: 68, cy: 78, lbl: "HL" },
-                { cx: 108, cy: 102, lbl: "HL" },
-                { cx: 175, cy: 48, lbl: "HH" },
-                { cx: 215, cy: 74, lbl: "HL" },
-                { cx: 288, cy: 26, lbl: "HH" },
-              ].map((pt, idx) => (
-                <g key={idx}>
-                  <circle cx={pt.cx} cy={pt.cy} r="4" fill="#07090E" stroke="#F5B041" strokeWidth="2" />
-                </g>
-              ))}
-            </g>
-          )}
-
-          {mode === "liquidity" && (
-            <g>
-              {/* SSL / BSL пулы ликвидности */}
-              <rect x="20" y="102" width="320" height="22" rx="4" fill="rgba(56,189,248,0.12)" stroke="rgba(56,189,248,0.4)" strokeDasharray="3 3" />
-              <text x="28" y="116" fill="#38BDF8" fontSize="9" fontFamily="monospace">
-                SSL LIQUIDITY POOL (STOP CLUSTER)
-              </text>
-              <rect x="195" y="18" width="145" height="20" rx="4" fill="rgba(0,230,118,0.12)" stroke="rgba(0,230,118,0.4)" strokeDasharray="3 3" />
-              <text x="204" y="31" fill="#00E676" fontSize="9" fontFamily="monospace">
-                BSL TARGET ZONE
-              </text>
-              <motion.path
-                initial={{ pathLength: 0 }}
-                animate={{ pathLength: 1 }}
-                transition={{ duration: 0.7, ease: "easeOut" }}
-                d="M18 65 L85 95 L135 82 L162 128 L205 70 L248 84 L322 28"
-                fill="none"
-                stroke="#38BDF8"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <circle cx="162" cy="128" r="5" fill="#FF3D57" />
-              <text x="148" y="144" fill="#FF3D57" fontSize="9" fontFamily="monospace">
-                SWEEP
-              </text>
-            </g>
-          )}
-
-          {mode === "options" && (
-            <g>
-              {/* Опционный баланс и R:R 1:3 */}
-              <rect x="24" y="92" width="312" height="24" rx="4" fill="rgba(212,175,55,0.14)" stroke="#D4AF37" strokeDasharray="4 3" />
-              <text x="32" y="107" fill="#F5B041" fontSize="9" fontFamily="monospace">
-                D1 OPTIONS BALANCE ZONE
-              </text>
-              {/* Risk / Reward блок */}
-              <rect x="180" y="24" width="130" height="72" rx="3" fill="rgba(0,230,118,0.14)" stroke="rgba(0,230,118,0.45)" />
-              <rect x="180" y="96" width="130" height="24" rx="3" fill="rgba(255,61,87,0.16)" stroke="rgba(255,61,87,0.45)" />
-              <text x="188" y="38" fill="#00E676" fontSize="9" fontFamily="monospace">
-                TP (R:R 1 : 3.0)
-              </text>
-              <text x="188" y="112" fill="#FF3D57" fontSize="9" fontFamily="monospace">
-                SL PROTECTION
-              </text>
-              <motion.path
-                initial={{ pathLength: 0 }}
-                animate={{ pathLength: 1 }}
-                transition={{ duration: 0.7, ease: "easeOut" }}
-                d="M25 56 L115 94 L180 96 L245 56 L308 26"
-                fill="none"
-                stroke="#00E676"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </g>
-          )}
-        </svg>
+        </div>
       </div>
 
       <p className="mt-3.5 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">

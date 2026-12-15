@@ -27,8 +27,8 @@ export default function EducationSection() {
 
   return (
     <div id="education" className="mt-12">
-      <RevealOnScroll>
-        <div className="rounded-3xl border border-slate-200/90 dark:border-white/10 bg-white/92 dark:bg-[#0F141F]/90 p-6 sm:p-8 lg:p-10 backdrop-blur-xl shadow-2xl">
+      <RevealOnScroll variant="module-open">
+        <div className="rounded-3xl border border-slate-200/80 dark:border-white/12 bg-white/80 dark:bg-[#0F141F]/74 p-6 sm:p-8 lg:p-10 backdrop-blur-md shadow-2xl">
           {/* Заголовок образовательной платформы */}
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between border-b border-slate-200/80 dark:border-white/10 pb-6">
             <div className="max-w-2xl">
@@ -49,14 +49,17 @@ export default function EducationSection() {
               </p>
             </div>
 
+            {/* Личный Telegram Павла для записи на обучение */}
             <a
-              href={siteConfig.socials.telegram.url}
+              href={siteConfig.socials.telegramPersonal.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#F5B041] px-5 text-xs sm:text-sm font-bold text-[#07090E] shadow-lg hover:brightness-105 transition"
+              className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#F5B041] px-5 text-xs sm:text-sm font-bold text-[#07090E] shadow-lg hover:brightness-105 transition"
             >
               <Send className="h-4 w-4 shrink-0" />
-              <span>{t.services.education.ctaLabel}</span>
+              <span>
+                {t.services.education.ctaLabel} ({siteConfig.socials.telegramPersonal.handle})
+              </span>
             </a>
           </div>
 
@@ -75,8 +78,8 @@ export default function EducationSection() {
               {t.services.education.modules.map((mod, idx) => {
                 const Icon = MODULE_ICONS[idx % MODULE_ICONS.length];
                 return (
-                  <RevealOnScroll key={mod} delay={idx * 0.06} className="h-full">
-                    <div className="group flex h-full flex-col justify-between rounded-2xl border border-slate-200/85 dark:border-white/10 bg-slate-50/90 dark:bg-[#07090E]/80 p-4 transition-all hover:-translate-y-1 hover:border-[#D4AF37]/50">
+                  <RevealOnScroll key={mod} variant="scale" delay={idx * 0.06} className="h-full">
+                    <div className="group flex h-full flex-col justify-between rounded-2xl border border-slate-200/80 dark:border-white/10 bg-slate-50/85 dark:bg-[#07090E]/70 p-4 transition-all hover:-translate-y-1 hover:border-[#D4AF37]/50">
                       <div>
                         <div className="flex items-center justify-between gap-2">
                           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#D4AF37]/12 border border-[#D4AF37]/30 text-amber-700 dark:text-[#D4AF37]">
@@ -106,7 +109,7 @@ export default function EducationSection() {
           {/* Направления: для начинающих и опытных трейдеров + Практические занятия */}
           <div className="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-12">
             <div className="lg:col-span-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="rounded-2xl border border-slate-200/85 dark:border-white/10 bg-slate-50/90 dark:bg-[#07090E]/80 p-5">
+              <div className="rounded-2xl border border-slate-200/80 dark:border-white/10 bg-slate-50/85 dark:bg-[#07090E]/70 p-5">
                 <div className="flex items-center gap-2 text-xs font-bold text-sky-700 dark:text-[#38BDF8]">
                   <Compass className="h-4 w-4 shrink-0" />
                   <span>{t.services.education.beginnerTrackTitle}</span>
@@ -116,7 +119,7 @@ export default function EducationSection() {
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-slate-200/85 dark:border-white/10 bg-slate-50/90 dark:bg-[#07090E]/80 p-5">
+              <div className="rounded-2xl border border-slate-200/80 dark:border-white/10 bg-slate-50/85 dark:bg-[#07090E]/70 p-5">
                 <div className="flex items-center gap-2 text-xs font-bold text-amber-700 dark:text-[#F5B041]">
                   <BarChart2 className="h-4 w-4 shrink-0" />
                   <span>{t.services.education.experiencedTrackTitle}</span>
@@ -127,7 +130,6 @@ export default function EducationSection() {
               </div>
             </div>
 
-            {/* Практические занятия */}
             <div className="lg:col-span-5 rounded-2xl border border-emerald-500/30 bg-emerald-500/8 dark:bg-emerald-500/[0.06] p-5">
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-[#00E676]">
