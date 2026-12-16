@@ -7,79 +7,15 @@ import {
   CheckCircle2,
   Send,
   ExternalLink,
-  Calculator,
   Package,
 } from "lucide-react";
-import { siteConfig } from "@/config/siteConfig";
+import { siteConfig, assetPath } from "@/config/siteConfig";
 import { useAppSettings } from "@/context/AppSettingsContext";
 import { getT } from "@/config/translations";
 
 interface ProductsModalProps {
   open: boolean;
   onClose: () => void;
-}
-
-function IndicatorCircleEmblem() {
-  return (
-    <div className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-[#D4AF37]/70 bg-gradient-to-br from-[#D4AF37]/25 via-amber-500/10 to-[#0B0E14] shadow-[0_0_24px_rgba(212,175,55,0.35)]">
-      <svg
-        viewBox="0 0 48 48"
-        fill="none"
-        className="h-9 w-9"
-        aria-hidden="true"
-      >
-        <path
-          d="M11 33V23M11 19V15"
-          stroke="#D4AF37"
-          strokeWidth="2.4"
-          strokeLinecap="round"
-        />
-        <rect
-          x="8.5"
-          y="19"
-          width="5"
-          height="7"
-          rx="1.2"
-          fill="#D4AF37"
-        />
-        <path
-          d="M24 34V27M24 18V12"
-          stroke="#00E676"
-          strokeWidth="2.4"
-          strokeLinecap="round"
-        />
-        <rect
-          x="21.5"
-          y="18"
-          width="5"
-          height="9"
-          rx="1.2"
-          fill="#00E676"
-        />
-        <path
-          d="M37 29V23M37 14V10"
-          stroke="#F5B041"
-          strokeWidth="2.4"
-          strokeLinecap="round"
-        />
-        <rect
-          x="34.5"
-          y="14"
-          width="5"
-          height="9"
-          rx="1.2"
-          fill="#F5B041"
-        />
-        <path
-          d="M8 31L18 24L27 26L39 14"
-          stroke="#38BDF8"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    </div>
-  );
 }
 
 function RobotCircleEmblem() {
@@ -91,7 +27,6 @@ function RobotCircleEmblem() {
         className="h-9 w-9"
         aria-hidden="true"
       >
-        {/* Антенна ИИ */}
         <path
           d="M24 7V13"
           stroke="#38BDF8"
@@ -99,10 +34,8 @@ function RobotCircleEmblem() {
           strokeLinecap="round"
         />
         <circle cx="24" cy="6.5" r="2.3" fill="#00E676" />
-        {/* Боковые сенсоры */}
         <rect x="8.5" y="21" width="3.5" height="9" rx="1.5" fill="#38BDF8" />
         <rect x="36" y="21" width="3.5" height="9" rx="1.5" fill="#38BDF8" />
-        {/* Корпус головы робота */}
         <rect
           x="12.5"
           y="13.5"
@@ -113,7 +46,6 @@ function RobotCircleEmblem() {
           stroke="#38BDF8"
           strokeWidth="2.2"
         />
-        {/* Визор / глаза */}
         <rect
           x="16"
           y="19"
@@ -127,7 +59,6 @@ function RobotCircleEmblem() {
         />
         <circle cx="20.2" cy="22.5" r="2" fill="#00E676" />
         <circle cx="27.8" cy="22.5" r="2" fill="#38BDF8" />
-        {/* Индикатор работы алгоритма 24/7 */}
         <path
           d="M18.5 30.5H29.5"
           stroke="#D4AF37"
@@ -217,11 +148,17 @@ export default function ProductsModal({ open, onClose }: ProductsModalProps) {
             {/* Прокручиваемое тело с 3 продуктами */}
             <div className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-7 space-y-5">
               <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-                {/* Продукт 1: ForexTraining Life Indicator */}
+                {/* Продукт 1: ForexTraining Life Indicator с логотипом сайта */}
                 <div className="flex flex-col justify-between rounded-2xl border border-[#D4AF37]/35 bg-slate-50/90 dark:bg-[#0F141F]/90 p-5 sm:p-6 shadow-xl">
                   <div>
                     <div className="flex items-start gap-4">
-                      <IndicatorCircleEmblem />
+                      <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full border-2 border-[#D4AF37]/75 bg-[#0B0E14] shadow-[0_0_24px_rgba(212,175,55,0.35)]">
+                        <img
+                          src={assetPath("/logo.png")}
+                          alt={t.productsModal.indicator.name}
+                          className="h-full w-full object-cover"
+                        />
+                      </div>
                       <div className="min-w-0">
                         <span className="inline-block rounded-md border border-[#D4AF37]/35 bg-[#D4AF37]/12 px-2.5 py-0.5 font-mono text-[10px] font-bold text-amber-800 dark:text-[#D4AF37]">
                           {t.productsModal.indicator.tag}
@@ -308,7 +245,7 @@ export default function ProductsModal({ open, onClose }: ProductsModalProps) {
                 </div>
               </div>
 
-              {/* Продукт 3: Калькулятор лота TradeSize (вся вкладка кликабельна) */}
+              {/* Продукт 3: Калькулятор лота TradeSize с логотипом TradeSize и подписью VitaNeX Digital Studio */}
               <a
                 href={siteConfig.products.tradeSizeUrl}
                 target="_blank"
@@ -317,8 +254,12 @@ export default function ProductsModal({ open, onClose }: ProductsModalProps) {
               >
                 <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
                   <div className="flex items-start gap-4">
-                    <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-emerald-500/70 bg-gradient-to-br from-emerald-500/25 via-emerald-500/10 to-[#0B0E14] shadow-[0_0_24px_rgba(0,230,118,0.3)]">
-                      <Calculator className="h-7 w-7 text-emerald-600 dark:text-[#00E676]" />
+                    <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl border-2 border-emerald-500/70 bg-[#0B0F14] shadow-[0_0_24px_rgba(0,230,118,0.3)]">
+                      <img
+                        src={assetPath("/logos/tradesize-logo.webp")}
+                        alt="TradeSize"
+                        className="h-full w-full object-cover"
+                      />
                     </div>
                     <div className="min-w-0">
                       <span className="inline-block rounded-md border border-emerald-500/35 bg-emerald-500/12 px-2.5 py-0.5 font-mono text-[10px] font-bold text-emerald-700 dark:text-[#00E676]">
@@ -350,7 +291,39 @@ export default function ProductsModal({ open, onClose }: ProductsModalProps) {
                     <ExternalLink className="h-4 w-4 shrink-0" />
                   </span>
                 </div>
+
+                {/* Подпись под калькулятором: VitaNeX Digital Studio + ForexTraining Life с маленькими логотипами */}
+                <div className="mt-4 flex flex-wrap items-center gap-2.5 border-t border-emerald-500/20 pt-3 text-[11px] sm:text-xs font-medium text-slate-600 dark:text-slate-300">
+                  <div className="flex items-center -space-x-1.5 shrink-0">
+                    <img
+                      src={assetPath("/logos/vitanex-studio.jpg")}
+                      alt="VitaNeX Digital Studio"
+                      className="h-5 w-5 rounded-full border border-sky-400/60 object-cover bg-[#07090E]"
+                    />
+                    <img
+                      src={assetPath("/logo.png")}
+                      alt="ForexTraining Life"
+                      className="h-5 w-5 rounded-full border border-[#D4AF37]/70 object-cover bg-[#07090E]"
+                    />
+                  </div>
+                  <span>{t.productsModal.calculator.madeByNote}</span>
+                </div>
               </a>
+            </div>
+
+            {/* Нижний колонтитул окна «Наши продукты» с логотипом VitaNeX Digital Studio */}
+            <div className="flex items-center justify-center sm:justify-between gap-3 border-t border-slate-200/80 dark:border-white/10 bg-slate-50/75 dark:bg-[#07090E]/80 px-5 py-3 sm:px-7">
+              <div className="flex items-center gap-2.5 text-xs font-semibold text-slate-600 dark:text-slate-300">
+                <img
+                  src={assetPath("/logos/vitanex-studio.jpg")}
+                  alt="VitaNeX Digital Studio"
+                  className="h-6 w-6 rounded-full border border-sky-400/60 object-cover shadow-sm shrink-0 bg-[#07090E]"
+                />
+                <span>{t.productsModal.studioCredit}</span>
+              </div>
+              <span className="hidden sm:inline font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                ForexTraining Life Ecosystem
+              </span>
             </div>
           </motion.div>
         </motion.div>

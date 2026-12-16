@@ -337,6 +337,7 @@ export interface TranslationSchema {
     title: string;
     subtitle: string;
     closeLabel: string;
+    studioCredit: string;
     indicator: {
       name: string;
       tag: string;
@@ -357,6 +358,7 @@ export interface TranslationSchema {
       description: string;
       features: string[];
       ctaLabel: string;
+      madeByNote: string;
     };
   };
 }
@@ -695,6 +697,7 @@ export const translations: Record<Language, TranslationSchema> = {
       subtitle:
         "Авторские разработки сообщества для ручной торговли, автоматического копи-трейдинга и точного расчёта рисков.",
       closeLabel: "Закрыть",
+      studioCredit: "Разработка VitaNeX Digital Studio",
       indicator: {
         name: "ForexTraining Life Indicator",
         tag: "6+ ЛЕТ В ПЛЮС • РУЧНОЕ УПРАВЛЕНИЕ",
@@ -736,6 +739,7 @@ export const translations: Record<Language, TranslationSchema> = {
           "Удобная работа с телефона и компьютера",
         ],
         ctaLabel: "Открыть калькулятор TradeSize",
+        madeByNote: "Разработка VitaNeX Digital Studio специально для ForexTraining Life",
       },
     },
   },
@@ -1071,6 +1075,7 @@ export const translations: Record<Language, TranslationSchema> = {
       subtitle:
         "Proprietary community-built solutions for manual discretionary trading, automated 24/7 copy trading, and precise risk calculation.",
       closeLabel: "Close",
+      studioCredit: "Developed by VitaNeX Digital Studio",
       indicator: {
         name: "ForexTraining Life Indicator",
         tag: "6+ YEARS LIVE • MANUAL CONTROL",
@@ -1112,6 +1117,7 @@ export const translations: Record<Language, TranslationSchema> = {
           "Responsive layout optimized for mobile and desktop",
         ],
         ctaLabel: "Open TradeSize Calculator",
+        madeByNote: "Developed by VitaNeX Digital Studio exclusively for ForexTraining Life",
       },
     },
   },
@@ -1447,6 +1453,7 @@ export const translations: Record<Language, TranslationSchema> = {
       subtitle:
         "Manuel işlem, 7/24 otomatik kopya işlem ve hassas risk hesaplama için topluluğumuzun özgün çözümleri.",
       closeLabel: "Kapat",
+      studioCredit: "VitaNeX Digital Studio tarafından geliştirildi",
       indicator: {
         name: "ForexTraining Life Indicator",
         tag: "6+ YIL POZİTİF • MANUEL KONTROL",
@@ -1488,6 +1495,7 @@ export const translations: Record<Language, TranslationSchema> = {
           "Mobil ve masaüstünde hızlı ve pratik kullanım",
         ],
         ctaLabel: "TradeSize Hesaplayıcıyı Aç",
+        madeByNote: "VitaNeX Digital Studio tarafından ForexTraining Life için özel olarak geliştirildi",
       },
     },
   },
@@ -1823,6 +1831,7 @@ export const translations: Record<Language, TranslationSchema> = {
       subtitle:
         "Herramientas propias desarrolladas por la comunidad para operativa manual, copy trading automático 24/7 y cálculo preciso de riesgo.",
       closeLabel: "Cerrar",
+      studioCredit: "Desarrollado por VitaNeX Digital Studio",
       indicator: {
         name: "ForexTraining Life Indicator",
         tag: "6+ AÑOS EN POSITIVO • GESTIÓN MANUAL",
@@ -1864,6 +1873,7 @@ export const translations: Record<Language, TranslationSchema> = {
           "Diseño ágil para usar desde móvil u ordenador",
         ],
         ctaLabel: "Abrir Calculadora TradeSize",
+        madeByNote: "Desarrollado por VitaNeX Digital Studio especialmente para ForexTraining Life",
       },
     },
   },
