@@ -618,7 +618,7 @@ export const translations: Record<Language, TranslationSchema> = {
       badge: "ОТЗЫВЫ И КЕЙСЫ СООБЩЕСТВА",
       title: "Отзывы трейдеров и учеников",
       subtitle:
-        "Нажмите на любую вкладку ниже, чтобы открыть отдельное окно с материалами. Оригинальные скриншоты сделок и переписок из Telegram уже доступны; настоящие текстовые отзывы, видеоотзывы и истории учеников будут добавляться постепенно.",
+        "Нажмите на любую вкладку ниже, чтобы открыть отдельное окно с материалами. Реальные отзывы из Highlights Instagram (кружочек «Отзывы») и оригинальные скриншоты сделок из Telegram уже опубликованы; видеоотзывы и развёрнутые истории учеников будут добавляться постепенно.",
       comingSoonTag: "СКОРО",
       publishedTag: "ОПУБЛИКОВАНО",
       clickToZoom: "Нажмите для увеличения",
@@ -632,8 +632,8 @@ export const translations: Record<Language, TranslationSchema> = {
           kind: "text",
           tag: "ТЕКСТОВЫЕ ОТЗЫВЫ",
           title: "Текстовые отклики участников",
-          desc: "Подробные письменные отзывы выпускников программы обучения и подписчиков аналитического канала.",
-          meta: "Добавим постепенно",
+          desc: "Подлинные отзывы учеников, выпускников и подписчиков из Instagram (@eminalischev).",
+          meta: "9 отзывов • Instagram",
         },
         {
           kind: "screenshot",
@@ -996,7 +996,7 @@ export const translations: Record<Language, TranslationSchema> = {
       badge: "COMMUNITY FEEDBACK",
       title: "Trader & Student Reviews",
       subtitle:
-        "Click any tab below to open a dedicated window with its content. Original trade and Telegram screenshots are already available; genuine client text reviews, video testimonials, and student stories are being added gradually.",
+        "Click any tab below to open a dedicated window with its content. Real feedback from Instagram Highlights and original Telegram trade screenshots are now published; video testimonials and full student stories are being added gradually.",
       comingSoonTag: "SOON",
       publishedTag: "VERIFIED",
       clickToZoom: "Click to enlarge",
@@ -1010,8 +1010,8 @@ export const translations: Record<Language, TranslationSchema> = {
           kind: "text",
           tag: "TEXT REVIEWS",
           title: "Written Trader Feedback",
-          desc: "Detailed written impressions from course students and subscribers of our trading channel.",
-          meta: "Adding gradually",
+          desc: "Authentic reviews from course students, graduates, and subscribers shared on Instagram (@eminalischev).",
+          meta: "9 reviews • Instagram",
         },
         {
           kind: "screenshot",
@@ -1374,7 +1374,7 @@ export const translations: Record<Language, TranslationSchema> = {
       badge: "TOPLULUK GERİ BİLDİRİMLERİ",
       title: "Trader ve Öğrenci Yorumları",
       subtitle:
-        "İlgili içeriği ayrı bir pencerede açmak için aşağıdaki herhangi bir sekmeye tıklayın. Orijinal işlem ve Telegram ekran görüntüleri hazır; gerçek müşteri yorumları, video yorumlar ve öğrenci hikayeleri kademeli olarak eklenecektir.",
+        "İlgili içeriği ayrı bir pencerede açmak için aşağıdaki herhangi bir sekmeye tıklayın. Instagram Öne Çıkanlar'dan gerçek yorumlar ve orijinal Telegram işlem ekran görüntüleri yayında; video yorumlar ve öğrenci hikayeleri kademeli olarak eklenecektir.",
       comingSoonTag: "YAKINDA",
       publishedTag: "YAYINLANDI",
       clickToZoom: "Büyütmek için tıklayın",
@@ -1388,8 +1388,8 @@ export const translations: Record<Language, TranslationSchema> = {
           kind: "text",
           tag: "YAZILI YORUMLAR",
           title: "Yazılı Üye Değerlendirmeleri",
-          desc: "Eğitim öğrencilerimizin ve analiz kanalı takipçilerinin detaylı yazılı geri bildirimleri.",
-          meta: "Kademeli eklenecek",
+          desc: "Instagram (@eminalischev) üzerinden paylaşılan gerçek öğrenci, mezun ve takipçi yorumları.",
+          meta: "9 yorum • Instagram",
         },
         {
           kind: "screenshot",
@@ -1752,7 +1752,7 @@ export const translations: Record<Language, TranslationSchema> = {
       badge: "OPINIONES DE LA COMUNIDAD",
       title: "Reseñas de Traders y Alumnos",
       subtitle:
-        "Haz clic en cualquier pestaña para abrir una ventana dedicada con su contenido. Las capturas originales de operaciones y Telegram ya están disponibles; las reseñas reales de clientes, video-reseñas e historias se irán añadiendo gradualmente.",
+        "Haz clic en cualquier pestaña para abrir una ventana dedicada con su contenido. Las reseñas reales de Instagram y las capturas originales de Telegram ya están publicadas; las video-reseñas e historias completas se irán añadiendo gradualmente.",
       comingSoonTag: "PRONTO",
       publishedTag: "PUBLICADO",
       clickToZoom: "Haz clic para ampliar",
@@ -1766,8 +1766,8 @@ export const translations: Record<Language, TranslationSchema> = {
           kind: "text",
           tag: "RESEÑAS DE TEXTO",
           title: "Opiniones escritas de alumnos",
-          desc: "Testimonios detallados de participantes del curso y suscriptores del canal.",
-          meta: "Próximamente",
+          desc: "Opiniones reales de alumnos, graduados y suscriptores compartidas en Instagram (@eminalischev).",
+          meta: "9 reseñas • Instagram",
         },
         {
           kind: "screenshot",
