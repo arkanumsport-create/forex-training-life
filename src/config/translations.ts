@@ -232,6 +232,8 @@ export interface TranslationSchema {
       description: string;
       features: string[];
       ctaLabel: string;
+      privateChannelTitle: string;
+      privateChannelNote: string;
       formatPreviewBadge: string;
       buyTab: string;
       sellTab: string;
@@ -527,17 +529,20 @@ export const translations: Record<Language, TranslationSchema> = {
         ctaLabel: "Узнать об обучении в Telegram",
       },
       signals: {
-        tag: "TELEGRAM СООБЩЕСТВО",
+        tag: "ОТКРЫТЫЙ ИНФО-КАНАЛ И ЗАКРЫТЫЙ VIP",
         title: "Торговые сигналы и прогнозы",
         description:
-          "Ежедневная аналитика, готовые торговые сценарии и чёткие параметры сделки с полным сопровождением до фиксации результата.",
+          "@InfoForexTrainingLife — это информационный канал открытого доступа с ежедневными направлениями основных инструментов внутри дня. Точные торговые сигналы, рекомендации и детальные разборы от наставника публикуются в нашем закрытом Telegram-канале.",
         features: [
-          "Публикация торговых идей до начала импульса с графической разметкой",
-          "Точные координаты сделки: Entry, Stop-Loss, Take-Profit и Trailing Stop",
-          "Оперативное сопровождение: перевод в безубыток и частичная фиксация",
-          "Утренние видео-апдейты по золоту XAU/USD и основным валютным парам",
+          "Открытый инфо-канал: направления основных инструментов внутри дня и ключевые ориентиры",
+          "Закрытый канал с наставником: точные торговые сигналы, рекомендации и детальный обзор рынка",
+          "Чёткие координаты сделок в закрытом канале: Entry, Stop-Loss, Take-Profit и Trailing Stop",
+          "Оперативное сопровождение позиций: перевод в безубыток и частичная фиксация прибыли",
         ],
         ctaLabel: "Перейти в Telegram @InfoForexTrainingLife",
+        privateChannelTitle: "Закрытый канал с точными сигналами от наставника",
+        privateChannelNote:
+          "Для более детального обзора рынка и получения точных сигналов и рекомендаций от наставника предусмотрен закрытый Telegram-канал. Переходите в наш открытый инфо-канал @InfoForexTrainingLife — там вы найдёте ежедневные направления и условия подключения к закрытому каналу.",
         formatPreviewBadge: "ПРИМЕР ФОРМАТА СИГНАЛА",
         buyTab: "BUY • XAU/USD",
         sellTab: "SELL • EUR/USD",
@@ -900,17 +905,20 @@ export const translations: Record<Language, TranslationSchema> = {
         ctaLabel: "Ask About Training in Telegram",
       },
       signals: {
-        tag: "TELEGRAM COMMUNITY",
+        tag: "OPEN INFO CHANNEL & PRIVATE SIGNALS",
         title: "Trading Signals & Forecasts",
         description:
-          "Daily market analytics, clear trade scenarios, and structured order levels with active management through targets.",
+          "@InfoForexTrainingLife is our open-access info channel sharing daily intraday market directions across major instruments. Exact trading signals, recommendations, and detailed mentor breakdowns are published in our private Telegram channel.",
         features: [
-          "Trade scenarios shared ahead of market impulse with chart markups",
-          "Clear parameters: Entry, Stop-Loss, Take-Profit, and Trailing Stop",
-          "Active position management: breakeven shifts and partial profit taking",
-          "Morning video updates on Gold XAU/USD and major currency pairs",
+          "Open info channel: daily intraday directions and key market levels across major instruments",
+          "Private mentor channel: exact trading signals, recommendations, and in-depth market reviews",
+          "Structured trade levels in the private channel: Entry, Stop-Loss, Take-Profit, and Trailing Stop",
+          "Active trade management: breakeven shifts and partial profit taking",
         ],
         ctaLabel: "Join Telegram @InfoForexTrainingLife",
+        privateChannelTitle: "Private Channel with Exact Mentor Signals",
+        privateChannelNote:
+          "For a more detailed market review and exact trading signals and recommendations from our mentor, we run a private Telegram channel. Join our open info channel @InfoForexTrainingLife first — we guide members into the private channel from there.",
         formatPreviewBadge: "SIGNAL FORMAT PREVIEW",
         buyTab: "BUY • XAU/USD",
         sellTab: "SELL • EUR/USD",
@@ -1273,17 +1281,20 @@ export const translations: Record<Language, TranslationSchema> = {
         ctaLabel: "Telegram'dan Eğitim Hakkında Bilgi Al",
       },
       signals: {
-        tag: "TELEGRAM TOPLULUĞU",
+        tag: "AÇIK BİLGİ KANALI VE KAPALI SİNYALLER",
         title: "İşlem Sinyalleri ve Tahminler",
         description:
-          "Günlük piyasa analizi, net işlem senaryoları ve hedeflere ulaşana kadar tam pozisyon takibi.",
+          "@InfoForexTrainingLife, başlıca enstrümanlarda gün içi piyasa yönlerini paylaşan açık erişimli bilgi kanalımızdır. Kesin işlem sinyalleri, öneriler ve mentor analizleri ise kapalı Telegram kanalımızda yayınlanır.",
         features: [
-          "Fiyat hareketi başlamadan önce grafik çizimleriyle paylaşılan işlem fikirleri",
-          "Net parametreler: Entry, Stop-Loss, Take-Profit ve Trailing Stop",
-          "Aktif pozisyon yönetimi: başabaş (BE) ve kısmi kâr realizasyonu",
-          "Altın XAU/USD ve ana döviz pariteleri için sabah video güncellemeleri",
+          "Açık bilgi kanalı: başlıca enstrümanlarda gün içi yön analizleri ve piyasa görünümü",
+          "Kapalı mentor kanalı: kesin işlem sinyalleri, öneriler ve detaylı piyasa incelemeleri",
+          "Kapalı kanalda net işlem parametreleri: Entry, Stop-Loss, Take-Profit ve Trailing Stop",
+          "Aktif pozisyon takibi: başabaş (BE) ve kısmi kâr realizasyonu",
         ],
         ctaLabel: "Telegram'a Katıl @InfoForexTrainingLife",
+        privateChannelTitle: "Mentordan Kesin Sinyaller İçin Kapalı Kanal",
+        privateChannelNote:
+          "Daha detaylı piyasa incelemesi ve mentordan kesin işlem sinyalleri ile öneriler almak için kapalı Telegram kanalımız bulunur. Önce açık bilgi kanalımız @InfoForexTrainingLife'a katılın — kapalı kanala geçiş oradan yönlendirilir.",
         formatPreviewBadge: "SİNYAL FORMAT ÖNİZLEMESİ",
         buyTab: "BUY • XAU/USD",
         sellTab: "SELL • EUR/USD",
@@ -1646,17 +1657,20 @@ export const translations: Record<Language, TranslationSchema> = {
         ctaLabel: "Consultar sobre formación en Telegram",
       },
       signals: {
-        tag: "COMUNIDAD TELEGRAM",
+        tag: "CANAL INFORMATIVO ABIERTO Y CANAL PRIVADO",
         title: "Señales de Trading y Pronósticos",
         description:
-          "Analítica diaria, escenarios claros de trading y parámetros precisos con seguimiento completo hasta objetivos.",
+          "@InfoForexTrainingLife es nuestro canal informativo de acceso abierto con la dirección intradía de los principales instrumentos. Las señales exactas de trading, recomendaciones y análisis detallados del mentor se publican en nuestro canal privado de Telegram.",
         features: [
-          "Ideas de trading publicadas antes del impulso con marcado gráfico",
-          "Parámetros claros: Entry, Stop-Loss, Take-Profit y Trailing Stop",
-          "Gestión activa: paso a breakeven y cierres parciales de beneficios",
-          "Actualizaciones matutinas en video sobre Oro XAU/USD y divisas principales",
+          "Canal informativo abierto: dirección intradía de los principales instrumentos y referencias clave",
+          "Canal privado del mentor: señales exactas de trading, recomendaciones y análisis en profundidad",
+          "Parámetros precisos en el canal privado: Entry, Stop-Loss, Take-Profit y Trailing Stop",
+          "Seguimiento activo de operaciones: paso a breakeven y cierres parciales",
         ],
         ctaLabel: "Unirse a Telegram @InfoForexTrainingLife",
+        privateChannelTitle: "Canal Privado con Señales Exactas del Mentor",
+        privateChannelNote:
+          "Para un análisis más detallado del mercado y recibir señales exactas y recomendaciones del mentor contamos con un canal privado de Telegram. Entra primero en nuestro canal informativo abierto @InfoForexTrainingLife y desde allí te indicaremos cómo unirte al canal privado.",
         formatPreviewBadge: "VISTA PREVIA DE FORMATO",
         buyTab: "BUY • XAU/USD",
         sellTab: "SELL • EUR/USD",

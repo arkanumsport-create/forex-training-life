@@ -14,6 +14,7 @@ import {
   Cpu,
   Clock,
   Wallet,
+  Lock,
 } from "lucide-react";
 import { siteConfig, assetPath } from "@/config/siteConfig";
 import { useAppSettings } from "@/context/AppSettingsContext";
@@ -99,6 +100,16 @@ export default function SignalsSection() {
                       </li>
                     ))}
                   </ul>
+
+                  <div className="mt-5 rounded-2xl border border-[#D4AF37]/35 bg-[#D4AF37]/10 p-4">
+                    <div className="flex items-center gap-2 text-xs font-bold text-amber-800 dark:text-[#F5B041]">
+                      <Lock className="h-4 w-4 shrink-0" />
+                      <span>{t.services.signals.privateChannelTitle}</span>
+                    </div>
+                    <p className="mt-1.5 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
+                      {t.services.signals.privateChannelNote}
+                    </p>
+                  </div>
                 </div>
 
                 <a
