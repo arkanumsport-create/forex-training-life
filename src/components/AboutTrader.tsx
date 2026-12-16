@@ -20,7 +20,7 @@ export default function AboutTrader() {
   return (
     <section
       id="about"
-      className="relative overflow-hidden bg-transparent py-16 sm:py-24 border-b border-slate-200/70 dark:border-white/10"
+      className="relative overflow-x-clip bg-transparent py-16 sm:py-24 border-b border-slate-200/70 dark:border-white/10"
     >
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <AnimatedSectionHeader
@@ -33,7 +33,7 @@ export default function AboutTrader() {
 
         <div className="mt-12 grid grid-cols-1 gap-8 items-start lg:grid-cols-12">
           {/* Левая колонка: Визуальная модель анализа (3 видео без звука) или фото автора */}
-          <RevealOnScroll className="lg:col-span-5" variant="module-open" delay={0.05}>
+          <RevealOnScroll className="lg:col-span-5 lg:sticky lg:top-24" variant="module-open" delay={0.05}>
             {showAuthorPhoto ? (
               <div className="relative overflow-hidden rounded-2xl border border-[#D4AF37]/40 bg-white/80 dark:bg-[#0F141F]/74 p-3 backdrop-blur-md shadow-2xl">
                 <img
@@ -63,15 +63,22 @@ export default function AboutTrader() {
 
           {/* Правая колонка: История сообщества трейдеров, 3 продукта и анимированные счётчики */}
           <RevealOnScroll className="lg:col-span-7 space-y-6" variant="module-open" delay={0.12}>
-            <div className="rounded-2xl border border-slate-200/80 dark:border-white/12 bg-white/80 dark:bg-[#0F141F]/74 p-6 sm:p-7 space-y-4 backdrop-blur-md shadow-xl">
-              {t.about.storyParagraphs.map((paragraph, idx) => (
-                <p
-                  key={idx}
-                  className="text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200"
-                >
-                  {paragraph}
-                </p>
-              ))}
+            <div className="rounded-2xl border border-slate-200/80 dark:border-white/12 bg-white/80 dark:bg-[#0F141F]/74 p-6 sm:p-7 space-y-3.5 backdrop-blur-md shadow-xl">
+              {t.about.storyParagraphs.map((paragraph, idx) => {
+                const isClosing = idx === t.about.storyParagraphs.length - 1;
+                return (
+                  <p
+                    key={idx}
+                    className={
+                      isClosing
+                        ? "border-l-2 border-[#D4AF37]/70 pl-4 text-sm sm:text-base font-medium leading-relaxed text-slate-900 dark:text-white"
+                        : "text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200"
+                    }
+                  >
+                    {paragraph}
+                  </p>
+                );
+              })}
 
               {/* 3 ключевых продукта */}
               <div className="mt-4 grid grid-cols-1 gap-3 pt-2 sm:grid-cols-3">

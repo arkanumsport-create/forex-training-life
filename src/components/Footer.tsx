@@ -17,7 +17,11 @@ import { useAppSettings } from "@/context/AppSettingsContext";
 import { getT } from "@/config/translations";
 import RevealOnScroll from "@/components/RevealOnScroll";
 
-export default function Footer() {
+export default function Footer({
+  onOpenProducts,
+}: {
+  onOpenProducts?: () => void;
+}) {
   const { triggerInstall, openHelpModal } = usePWAInstall();
   const { lang } = useAppSettings();
   const t = getT(lang);
@@ -207,6 +211,14 @@ export default function Footer() {
               <a
                 key={item.id}
                 href={item.href}
+                onClick={
+                  item.key === "products"
+                    ? (e) => {
+                        e.preventDefault();
+                        onOpenProducts?.();
+                      }
+                    : undefined
+                }
                 className="hover:text-slate-900 dark:hover:text-white transition-colors"
               >
                 {t.nav[item.key]}

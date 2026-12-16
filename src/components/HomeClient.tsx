@@ -16,13 +16,21 @@ import ServicesSection from "@/components/ServicesSection";
 import WeeklyReviews from "@/components/WeeklyReviews";
 import ReviewsSection from "@/components/ReviewsSection";
 import PricingCards from "@/components/PricingCards";
+import ProductsModal from "@/components/ProductsModal";
 import Footer from "@/components/Footer";
 import { assetPath } from "@/config/siteConfig";
 
 export default function HomeClient() {
   const [introDone, setIntroDone] = useState(false);
+  const [productsOpen, setProductsOpen] = useState(false);
   const [selectedTvSymbol, setSelectedTvSymbol] = useState("OANDA:XAUUSD");
   const bgVideoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    if (window.location.hash === "#products") {
+      setProductsOpen(true);
+    }
+  }, []);
 
   useEffect(() => {
     const vid = bgVideoRef.current;
@@ -62,10 +70,10 @@ export default function HomeClient() {
           <IntroPreloader onComplete={() => setIntroDone(true)} />
 
           {/* Шапка и мобильный/планшетный Sidebar с Safe Area */}
-          <Navbar />
+          <Navbar onOpenProducts={() => setProductsOpen(true)} />
 
           {/* Фиксированный боковой Sidebar на широких мониторах */}
-          <FloatingSectionNav />
+          <FloatingSectionNav onOpenProducts={() => setProductsOpen(true)} />
 
           {/* Основной контент */}
           <main className="flex-1">
@@ -81,8 +89,14 @@ export default function HomeClient() {
             <PricingCards />
           </main>
 
-          <Footer />
+          <Footer onOpenProducts={() => setProductsOpen(true)} />
         </div>
+
+        {/* Отдельное окно «Наши продукты» */}
+        <ProductsModal
+          open={productsOpen}
+          onClose={() => setProductsOpen(false)}
+        />
 
         {/* Кнопка быстрого возврата наверх */}
         <BackToTopButton />

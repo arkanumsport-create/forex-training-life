@@ -5,13 +5,13 @@ import {
   GraduationCap,
   TrendingUp,
   Layers,
-  Coins,
-  Cpu,
   ShieldCheck,
+  CalendarClock,
+  Cpu,
+  ChartCandlestick,
+  Activity,
   Video,
   CheckCircle2,
-  Compass,
-  BarChart2,
   Send,
 } from "lucide-react";
 import { siteConfig } from "@/config/siteConfig";
@@ -19,11 +19,20 @@ import { useAppSettings } from "@/context/AppSettingsContext";
 import { getT } from "@/config/translations";
 import RevealOnScroll from "@/components/RevealOnScroll";
 
-const MODULE_ICONS = [TrendingUp, Layers, Coins, Cpu, ShieldCheck];
+const MODULE_ICONS = [
+  TrendingUp,
+  Layers,
+  ShieldCheck,
+  CalendarClock,
+  Cpu,
+  ChartCandlestick,
+  Activity,
+];
 
 export default function EducationSection() {
   const { lang } = useAppSettings();
   const t = getT(lang);
+  const totalModules = t.services.education.modules.length;
 
   return (
     <div id="education" className="mt-12">
@@ -63,22 +72,23 @@ export default function EducationSection() {
             </a>
           </div>
 
-          {/* Визуальный маршрут обучения (5 реальных модулей) */}
+          {/* Визуальный маршрут обучения */}
           <div className="mt-8">
             <div className="flex items-center justify-between gap-2 mb-4">
               <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-[#D4AF37]">
                 {t.services.education.roadmapTitle}
               </h4>
               <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
-                01 → 05
+                01 → {String(totalModules).padStart(2, "0")}
               </span>
             </div>
 
-            <div className="relative grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
+            <div className="relative grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
               {t.services.education.modules.map((mod, idx) => {
                 const Icon = MODULE_ICONS[idx % MODULE_ICONS.length];
+                const progressPct = Math.round(((idx + 1) / totalModules) * 100);
                 return (
-                  <RevealOnScroll key={mod} variant="scale" delay={idx * 0.06} className="h-full">
+                  <RevealOnScroll key={mod} variant="scale" delay={idx * 0.05} className="h-full">
                     <div className="group flex h-full flex-col justify-between rounded-2xl border border-slate-200/80 dark:border-white/10 bg-slate-50/85 dark:bg-[#07090E]/70 p-4 transition-all hover:-translate-y-1 hover:border-[#D4AF37]/50">
                       <div>
                         <div className="flex items-center justify-between gap-2">
@@ -86,7 +96,7 @@ export default function EducationSection() {
                             <Icon className="h-4 w-4" />
                           </div>
                           <span className="font-mono text-xs font-bold text-slate-400 dark:text-slate-500 group-hover:text-[#D4AF37] transition-colors">
-                            0{idx + 1}
+                            {String(idx + 1).padStart(2, "0")}
                           </span>
                         </div>
                         <p className="mt-3 text-xs sm:text-[13px] font-semibold leading-snug text-slate-800 dark:text-slate-100">
@@ -95,7 +105,7 @@ export default function EducationSection() {
                       </div>
                       <div className="mt-4 h-1 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-white/8">
                         <div
-                          style={{ width: `${(idx + 1) * 20}%` }}
+                          style={{ width: `${progressPct}%` }}
                           className="h-full rounded-full bg-gradient-to-r from-[#D4AF37] to-[#38BDF8]"
                         />
                       </div>
@@ -106,52 +116,28 @@ export default function EducationSection() {
             </div>
           </div>
 
-          {/* Направления: для начинающих и опытных трейдеров + Практические занятия */}
-          <div className="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-12">
-            <div className="lg:col-span-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="rounded-2xl border border-slate-200/80 dark:border-white/10 bg-slate-50/85 dark:bg-[#07090E]/70 p-5">
-                <div className="flex items-center gap-2 text-xs font-bold text-sky-700 dark:text-[#38BDF8]">
-                  <Compass className="h-4 w-4 shrink-0" />
-                  <span>{t.services.education.beginnerTrackTitle}</span>
-                </div>
-                <p className="mt-2 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                  {t.services.education.beginnerTrackDesc}
-                </p>
-              </div>
-
-              <div className="rounded-2xl border border-slate-200/80 dark:border-white/10 bg-slate-50/85 dark:bg-[#07090E]/70 p-5">
-                <div className="flex items-center gap-2 text-xs font-bold text-amber-700 dark:text-[#F5B041]">
-                  <BarChart2 className="h-4 w-4 shrink-0" />
-                  <span>{t.services.education.experiencedTrackTitle}</span>
-                </div>
-                <p className="mt-2 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                  {t.services.education.experiencedTrackDesc}
-                </p>
-              </div>
+          {/* Формат практических занятий (на всю ширину) */}
+          <div className="mt-8 rounded-2xl border border-emerald-500/30 bg-emerald-500/8 dark:bg-emerald-500/[0.06] p-5 sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-emerald-700 dark:text-[#00E676]">
+                <Video className="h-4 w-4 shrink-0" />
+                <span>{t.services.education.formatTitle}</span>
+              </span>
+              <span className="rounded-md bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-emerald-700 dark:text-[#00E676]">
+                {t.services.education.practiceBadge}
+              </span>
             </div>
-
-            <div className="lg:col-span-5 rounded-2xl border border-emerald-500/30 bg-emerald-500/8 dark:bg-emerald-500/[0.06] p-5">
-              <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-[#00E676]">
-                  <Video className="h-4 w-4 shrink-0" />
-                  <span>{t.services.education.formatTitle}</span>
-                </span>
-                <span className="rounded-md bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-700 dark:text-[#00E676]">
-                  {t.services.education.practiceBadge}
-                </span>
-              </div>
-              <ul className="mt-3 space-y-2">
-                {t.services.education.formats.map((fmt) => (
-                  <li
-                    key={fmt}
-                    className="flex items-start gap-2 text-xs sm:text-sm text-slate-700 dark:text-slate-200"
-                  >
-                    <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-emerald-600 dark:text-[#00E676]" />
-                    <span>{fmt}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <ul className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3">
+              {t.services.education.formats.map((fmt) => (
+                <li
+                  key={fmt}
+                  className="flex items-start gap-2.5 rounded-xl border border-emerald-500/15 bg-white/60 dark:bg-[#07090E]/45 p-3 text-xs sm:text-sm text-slate-700 dark:text-slate-200"
+                >
+                  <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-emerald-600 dark:text-[#00E676]" />
+                  <span>{fmt}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </RevealOnScroll>

@@ -2,7 +2,7 @@ import type { Language } from "@/context/AppSettingsContext";
 
 export interface TextReviewItem {
   id: string;
-  image: string;
+  image?: string;
   author: Record<Language, string>;
   role: Record<Language, string>;
   quote: Record<Language, string>;
@@ -17,120 +17,7 @@ export interface ScreenshotReviewItem {
   caption: Record<Language, string>;
 }
 
-export const TEXT_REVIEWS: TextReviewItem[] = [
-  {
-    id: "vitaliy",
-    image: "/reviews/text/review-vitaliy.jpg",
-    author: {
-      ru: "Виталий, 40 лет",
-      en: "Vitaliy, 40",
-      tr: "Vitaliy, 40",
-      es: "Vitaliy, 40",
-    },
-    role: {
-      ru: "Бизнесмен | Венесуэла • Обучение 3 месяца",
-      en: "Entrepreneur | Venezuela • 3-Month Course",
-      tr: "İş İnsanı | Venezuela • 3 Aylık Eğitim",
-      es: "Empresario | Venezuela • Curso de 3 meses",
-    },
-    badge: {
-      ru: "ОТЗЫВ УЧЕНИКА • КУРС ПО ФОРЕКС",
-      en: "STUDENT REVIEW • FOREX COURSE",
-      tr: "ÖĞRENCİ YORUMU • FOREX KURSU",
-      es: "OPINIÓN DE ALUMNO • CURSO FOREX",
-    },
-    quote: {
-      ru: "«Спустя три месяца плотной теории и практики я наконец перестал торговать наугад и начал открывать свои первые осознанные сделки.»",
-      en: "“After three months of intensive theory and practice, I stopped trading at random and began opening conscious, structured trades.”",
-      tr: "“Üç aylık yoğun teori ve pratiğin ardından rastgele işlem açmayı bırakıp bilinçli ve planlı işlemlere başladım.”",
-      es: "«Tras tres meses de intensa teoría y práctica, dejé de operar al azar y comencé a abrir operaciones conscientes y estructuradas.»",
-    },
-  },
-  {
-    id: "vladimir",
-    image: "/reviews/text/review-vladimir.jpg",
-    author: {
-      ru: "Владимир, 41 год",
-      en: "Vladimir, 41",
-      tr: "Vladimir, 41",
-      es: "Vladimir, 41",
-    },
-    role: {
-      ru: "Россия, Ростов-на-Дону • Индивидуальное обучение",
-      en: "Russia, Rostov-on-Don • Individual Training",
-      tr: "Rusya, Rostov-na-Donu • Birebir Eğitim",
-      es: "Rusia, Rostov del Don • Formación individual",
-    },
-    badge: {
-      ru: "ОТЗЫВ УЧЕНИКА • КУРС ПО ФОРЕКС",
-      en: "STUDENT REVIEW • FOREX COURSE",
-      tr: "ÖĞRENCİ YORUMU • FOREX KURSU",
-      es: "OPINIÓN DE ALUMNO • CURSO FOREX",
-    },
-    quote: {
-      ru: "«Индивидуальные занятия, разбор домашних заданий до мелочей, рабочая стратегия и железная дисциплина на рынке.»",
-      en: "“Individual lessons, detailed homework reviews, a working strategy, and ironclad market discipline.”",
-      tr: "“Birebir dersler, detaylı ödev incelemeleri, çalışan bir strateji ve piyasada sağlam bir disiplin.”",
-      es: "«Clases individuales, revisión minuciosa de tareas, una estrategia sólida y disciplina férrea en el mercado.»",
-    },
-  },
-  {
-    id: "olga",
-    image: "/reviews/text/review-olga.jpg",
-    author: {
-      ru: "Ольга, 30 лет",
-      en: "Olga, 30",
-      tr: "Olga, 30",
-      es: "Olga, 30",
-    },
-    role: {
-      ru: "Казахстан • Учитель, подписчица канала",
-      en: "Kazakhstan • Teacher & Channel Subscriber",
-      tr: "Kazakistan • Öğretmen, Kanal Takipçisi",
-      es: "Kazajistán • Profesora y suscriptora",
-    },
-    badge: {
-      ru: "ОТЗЫВ ПОДПИСЧИЦЫ • ТРЕЙДИНГ НА ФОРЕКС",
-      en: "SUBSCRIBER REVIEW • FOREX TRADING",
-      tr: "TAKİPÇİ YORUMU • FOREX TRADING",
-      es: "OPINIÓN DE SUSCRIPTORA • FOREX",
-    },
-    quote: {
-      ru: "«Вот уже больше пяти лет я стабильно торгую в плюс и продолжаю работать по принципам, которые почерпнула на канале.»",
-      en: "“For over five years I have been trading consistently in profit following the core principles shared on the channel.”",
-      tr: "“Beş yılı aşkın süredir kanalda öğrendiğim prensiplerle istikrarlı bir şekilde artıda işlem yapıyorum.”",
-      es: "«Llevo más de cinco años operando de forma constante en positivo siguiendo los principios aprendidos en el canal.»",
-    },
-  },
-  {
-    id: "yaroslav",
-    image: "/reviews/text/review-yaroslav.jpg",
-    author: {
-      ru: "Ярослав, 25 лет",
-      en: "Yaroslav, 25",
-      tr: "Yaroslav, 25",
-      es: "Yaroslav, 25",
-    },
-    role: {
-      ru: "Россия, Владимир • Выпускник ВлГУ (Экономика и право)",
-      en: "Russia, Vladimir • Economics & Law Graduate",
-      tr: "Rusya, Vladimir • Ekonomi ve Hukuk Mezunu",
-      es: "Rusia, Vladímir • Graduado en Economía",
-    },
-    badge: {
-      ru: "ОТЗЫВ УЧЕНИКА • КУРС ПО ФОРЕКС",
-      en: "STUDENT REVIEW • FOREX COURSE",
-      tr: "ÖĞRENCİ YORUMU • FOREX KURSU",
-      es: "OPINIÓN DE ALUMNO • CURSO FOREX",
-    },
-    quote: {
-      ru: "«Вместо сухой теории я увидел, как работают реальные алгоритмы движения цены, управление рисками и торговая дисциплина.»",
-      en: "“Instead of dry textbook theory, I saw how real price action, risk management, and trading discipline work in practice.”",
-      tr: "“Kuru teori yerine gerçek fiyat hareketlerinin, risk yönetiminin ve işlem disiplininin nasıl işlediğini gördüm.”",
-      es: "«En lugar de teoría abstracta, vi cómo funcionan en la práctica el movimiento real del precio, el riesgo y la disciplina.»",
-    },
-  },
-];
+export const TEXT_REVIEWS: TextReviewItem[] = [];
 
 export const SCREENSHOT_REVIEWS: ScreenshotReviewItem[] = [
   {

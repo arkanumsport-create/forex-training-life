@@ -131,6 +131,7 @@ export interface TranslationSchema {
     education: string;
     signals: string;
     copyTrading: string;
+    products: string;
     marketReview: string;
     reviews: string;
     contacts: string;
@@ -285,6 +286,8 @@ export interface TranslationSchema {
     publishedTag: string;
     clickToZoom: string;
     closePreview: string;
+    openWindow: string;
+    textSoonNote: string;
     videoSoonNote: string;
     storySoonNote: string;
     cards: {
@@ -327,6 +330,33 @@ export interface TranslationSchema {
     otherStep2Desc: string;
     closeBtn: string;
   };
+  productsModal: {
+    badge: string;
+    title: string;
+    subtitle: string;
+    closeLabel: string;
+    indicator: {
+      name: string;
+      tag: string;
+      storyParagraphs: string[];
+      features: string[];
+      ctaLabel: string;
+    };
+    bot: {
+      name: string;
+      tag: string;
+      storyParagraphs: string[];
+      features: string[];
+      ctaLabel: string;
+    };
+    calculator: {
+      name: string;
+      tag: string;
+      description: string;
+      features: string[];
+      ctaLabel: string;
+    };
+  };
 }
 
 const currentYear = new Date().getFullYear();
@@ -346,6 +376,7 @@ export const translations: Record<Language, TranslationSchema> = {
       education: "Обучение",
       signals: "Сигналы",
       copyTrading: "Копи-трейдинг",
+      products: "Наши продукты",
       marketReview: "Обзор рынка",
       reviews: "Отзывы",
       contacts: "Контакты",
@@ -362,7 +393,7 @@ export const translations: Record<Language, TranslationSchema> = {
     hero: {
       badge: "Forex & Crypto Channel • Trading Community & Signals",
       academyLabel: "Forex & Crypto Channel • Trading Community & Signals",
-      welcomeLine: "Forex & Crypto Channel • Сообщество трейдеров • 17+ лет опыта",
+      welcomeLine: "Forex & Crypto Channel • Сообщество трейдеров • 17+ лет опыта учителя",
       animatedTitle: "ForexTraining Life",
       slogan: "Сообщество людей, неравнодушных к трейдингу",
       subtitle:
@@ -372,7 +403,7 @@ export const translations: Record<Language, TranslationSchema> = {
       ctaCopyTrading: "Копи-трейдинг",
       highlights: [
         { label: "Фокус рынка", value: "XAU/USD • Forex • Crypto" },
-        { label: "Опыт команды", value: "17+ лет • Индикатор 6+ лет" },
+        { label: "Опыт учителя", value: "17+ лет опыта учителя • Индикатор 6+" },
         { label: "Сообщество", value: "Обучение • Сигналы • Копи-трейдинг" },
       ],
       quotesPanel: {
@@ -408,9 +439,9 @@ export const translations: Record<Language, TranslationSchema> = {
     },
     about: {
       badge: "О СООБЩЕСТВЕ • ИСТОРИЯ И МЕТОДОЛОГИЯ",
-      title: "История нашего сообщества: от тернистого пути к системному трейдингу",
+      title: "История ForexTraining Life: от опыта учителя к торговой экосистеме",
       subtitle:
-        "Объединение практикующих трейдеров, которые прошли через все испытания рынка, собрали воедино знания и опыт для обучения комьюнити и создали собственный индикатор для копи-трейдинга.",
+        "Путь, который начался в 2020 году с многолетнего опыта нашего учителя, объединил его учеников и вырос в современную экосистему обучения, аналитики и копи-трейдинга.",
       methodTag: "КОЛЛЕКТИВНЫЙ ОПЫТ",
       authorName: "Сообщество ForexTraining Life",
       authorRole: "Объединение трейдеров-практиков • Обучение • Копи-трейдинг",
@@ -429,12 +460,18 @@ export const translations: Record<Language, TranslationSchema> = {
         },
       ],
       storyParagraphs: [
-        "История ForexTraining Life началась с объединения трейдеров-практиков, каждый из которых прошёл долгий и тернистый путь на финансовых рынках. Мы лично столкнулись со всеми испытаниями торговли: высокой волатильностью, болезненными просадками, психологическим давлением и поиском по-настоящему рабочих правил.",
-        "Вместо того чтобы сдаться после первых неудач, мы объединили наши знания, дисциплину и реальный рыночный опыт в единую систему. Постепенно хаос графиков превратился в чёткую и воспроизводимую методологию — так появилось сообщество ForexTraining Life для честного обучения, обмена сигналами и взаимной поддержки трейдеров.",
-        "Благодаря нашему учителю, который организовал данное сообщество, с помощью наших учеников, которые достигли высот в трейдинге и продолжили работать с нами, мы смогли объединить усилия и создать собственный индикатор — он уже торгует на рынке больше 6 лет и сохраняет положительную статистику несмотря на изменения на рынке. На его основе наш алгоритм 24/7 ведёт продуманные сделки на таймфреймах H4 и H1 (интрадей и среднесрок), подтягивает стоп-лосс, переводит позиции в безубыток и подстраивается под любой депозит через копи-трейдинг.",
+        "История ForexTraining Life началась в далёком 2020 году, когда наш учитель, уже имеющий многолетний опыт, заложил основу будущего проекта, создав название, бренд и направление, которое впоследствии объединило вокруг себя единомышленников, заинтересованных в профессиональном развитии на финансовых рынках.",
+        "Под его руководством мы прошли обучение трейдингу, получили практические знания, научились анализировать рынок, работать с рисками и понимать, насколько важны дисциплина, системный подход и постоянное развитие в торговле.",
+        "Со временем среди учеников сформировалась команда единомышленников, которая решила продолжить начатое нашим учителем дело и вывести его на новый уровень. Так появилась идея создания сайта и комьюнити ForexTraining Life — единой торговой экосистемы, главная цель которой — помогать начинающим трейдерам осваивать рынок, делиться практическим опытом, получать поддержку и вместе двигаться к новым профессиональным достижениям.",
+        "Важную роль в создании и развитии этого проекта сыграл наш учитель. Именно его знания, опыт и многолетняя работа стали фундаментом того, что мы сегодня развиваем и продолжаем совершенствовать.",
+        "Одним из ключевых направлений нашей совместной работы стала помощь в развитии и автоматизации его торговой разработки — авторского индикатора, который используется на финансовых рынках уже более шести лет. За это время он прошёл через различные рыночные условия и стал основой нашей торговой методологии.",
+        "На его базе был создан автоматизированный торговый алгоритм, работающий 24/7. Он анализирует рынок и сопровождает сделки на таймфреймах H1 и H4, охватывая интрадей- и среднесрочную торговлю.",
+        "Алгоритм предусматривает комплексное управление открытыми позициями: подтягивание стоп-лоссов, перевод сделок в безубыток и другие инструменты сопровождения. Благодаря технологии копи-трейдинга торговые решения могут адаптироваться под размер депозита каждого участника.",
+        "Сегодня ForexTraining Life — это не просто сайт или сообщество трейдеров. Это экосистема, созданная учениками на основе знаний и опыта своего учителя. Мы объединились, чтобы продолжить его дело, помогать новым поколениям трейдеров, делиться опытом и вместе развивать современные инструменты торговли.",
+        "ForexTraining Life — это результат многолетнего практического опыта, наставничества и совместной работы. Это путь, который начался с одного учителя, объединил его учеников и продолжает развиваться вместе с каждым новым участником.",
       ],
       counters: [
-        { value: "17+", label: "Лет опыта команды", accent: "gold" },
+        { value: "17+", label: "Лет опыта учителя", accent: "gold" },
         { value: "6+ лет", label: "Статистика индикатора", accent: "green" },
         { value: "H4 & H1", label: "Интрадей и среднесрок", accent: "green" },
         { value: "24/7", label: "Индикатор и Копи-трейдинг", accent: "gold" },
@@ -461,15 +498,17 @@ export const translations: Record<Language, TranslationSchema> = {
         tag: "ОБУЧЕНИЕ ТРЕЙДИНГУ",
         title: "Обучение системному трейдингу",
         description:
-          "Последовательный маршрут обучения для новичков и практикующих трейдеров: от понимания рыночной структуры до самостоятельного анализа графиков и управления рисками.",
+          "Программа подходит как для новичков, делающих первые шаги на финансовых рынках, так и для опытных трейдеров, стремящихся систематизировать торговлю. Последовательный маршрут обучения выстроен от понимания рыночной структуры и опционных уровней до уверенного самостоятельного анализа и строгого управления рисками.",
         roadmapTitle: "Маршрут программы обучения",
         programTitle: "Модули программы:",
         modules: [
           "Анализ рыночной структуры и определение истинного тренда",
-          "Опционные зоны и баланс спроса/предложения",
-          "Специфика работы с золотом (XAU/USD), мажорами Forex и нефтью WTI",
-          "Криптовалютный рынок (BTC, ETH, альткоины): спот и фьючерсы",
-          "Профессиональный риск-менеджмент и психология дисциплины",
+          "Опционные уровни CME",
+          "Профессиональный риск-менеджмент и психология",
+          "Фундаментальный анализ рынка и чтение экономического календаря",
+          "Smart Money в техническом анализе",
+          "Price Action: свечные и графические паттерны",
+          "Уровни сопротивления и поддержки, динамические уровни сопротивления и поддержки",
         ],
         tracksTitle: "Кому подходит программа",
         beginnerTrackTitle: "Для начинающих трейдеров",
@@ -572,11 +611,13 @@ export const translations: Record<Language, TranslationSchema> = {
       badge: "ОТЗЫВЫ И КЕЙСЫ СООБЩЕСТВА",
       title: "Отзывы трейдеров и учеников",
       subtitle:
-        "Реальные текстовые отзывы наших учеников и подписчиков, а также оригинальные скриншоты сделок и переписок из Telegram-канала. Видеоотзывы и подробные истории будут добавляться постепенно.",
+        "Нажмите на любую вкладку ниже, чтобы открыть отдельное окно с материалами. Оригинальные скриншоты сделок и переписок из Telegram уже доступны; настоящие текстовые отзывы, видеоотзывы и истории учеников будут добавляться постепенно.",
       comingSoonTag: "СКОРО",
       publishedTag: "ОПУБЛИКОВАНО",
       clickToZoom: "Нажмите для увеличения",
       closePreview: "Закрыть",
+      openWindow: "Открыть",
+      textSoonNote: "Настоящие текстовые отзывы наших клиентов и учеников сейчас собираются и будут постепенно добавляться в это окно.",
       videoSoonNote: "Видеоотзывы участников сейчас монтируются и будут постепенно добавлены в эту вкладку.",
       storySoonNote: "Развёрнутые кейсы и истории пути наших учеников будут добавляться сюда по мере публикации.",
       cards: [
@@ -585,7 +626,7 @@ export const translations: Record<Language, TranslationSchema> = {
           tag: "ТЕКСТОВЫЕ ОТЗЫВЫ",
           title: "Текстовые отклики участников",
           desc: "Подробные письменные отзывы выпускников программы обучения и подписчиков аналитического канала.",
-          meta: "4 реальных отзыва",
+          meta: "Добавим постепенно",
         },
         {
           kind: "screenshot",
@@ -643,6 +684,55 @@ export const translations: Record<Language, TranslationSchema> = {
       otherStep2Desc: "Или «Добавить на главный экран» — иконка FTL Trading появится среди ваших приложений.",
       closeBtn: "Понятно",
     },
+    productsModal: {
+      badge: "НАШИ ПРОДУКТЫ • ЭКОСИСТЕМА FTL",
+      title: "Торговые продукты ForexTraining Life",
+      subtitle:
+        "Авторские разработки сообщества для ручной торговли, автоматического копи-трейдинга и точного расчёта рисков.",
+      closeLabel: "Закрыть",
+      indicator: {
+        name: "ForexTraining Life Indicator",
+        tag: "6+ ЛЕТ В ПЛЮС • РУЧНОЕ УПРАВЛЕНИЕ",
+        storyParagraphs: [
+          "ForexTraining Life Indicator — флагманская авторская разработка, в которой объединены самые прибыльные, надёжные и проверенные временем торговые стратегии нашего учителя и команды трейдеров. Каждый алгоритм фильтрации оттачивался на живых котировках, чтобы отсекать рыночный шум и выделять действительно сильные сценарии.",
+          "Индикатор стабильно работает на финансовых рынках уже более 6 лет, сохраняя положительную статистику в разных рыночных фазах. Он формирует чёткие сигналы на вход и ключевые зоны реакции, но вся торговля строится исключительно на ручном управлении — трейдер сам принимает решение о сделке и сохраняет 100% контроль над капиталом и рисками.",
+        ],
+        features: [
+          "Объединяет самые прибыльные и надёжные стратегии сообщества",
+          "Более 6 лет практической работы в плюс на живом рынке",
+          "Только ручное управление и полный контроль сделок трейдером",
+          "Чёткие сигналы для Forex, XAU/USD и криптовалют",
+        ],
+        ctaLabel: "Узнать об индикаторе (@EminForexTrainingLife)",
+      },
+      bot: {
+        name: "VitaNext AI TradeBot",
+        tag: "24/7 АВТОМАТИЗАЦИЯ • КОПИ-ТРЕЙДИНГ",
+        storyParagraphs: [
+          "VitaNext AI TradeBot — интеллектуальный робот-советник, созданный на базе ForexTraining Life Indicator для полной автоматизации торгового процесса. Алгоритм точно исполняет сигналы индикатора без эмоций, задержек и человеческого фактора.",
+          "Советник самостоятельно открывает сделки по сигналам индикатора, сразу выставляет Stop-Loss и Take-Profit, торгует в рынке круглосуточно 24/7, аккуратно подтягивает Stop-Loss в безубыток по мере движения цены и фиксирует прибыль по Take-Profit. Робот лежит в основе нашей технологии копи-трейдинга, подстраивается под любой депозит и отлично подходит даже для новичков.",
+        ],
+        features: [
+          "Создан на базе ForexTraining Life Indicator — полная автоматизация",
+          "Открывает сделки по сигналам, сразу ставит Stop-Loss и Take-Profit",
+          "Торгует 24/7, переводит стоп-лосс в безубыток и закрывает по TP",
+          "Используется в копи-трейдинге и подходит для новичков",
+        ],
+        ctaLabel: "Подключить копи-трейдинг (@kealem777)",
+      },
+      calculator: {
+        name: "TradeSize — Калькулятор лота",
+        tag: "БЕСПЛАТНЫЙ ИНСТРУМЕНТ • ВЕБ-ПРИЛОЖЕНИЕ",
+        description:
+          "Фирменный калькулятор расчёта рабочего лота и риска на сделку для Forex, золота XAU/USD и криптовалют. Помогает мгновенно подобрать точный объём позиции под ваш депозит и Stop-Loss. Нажмите на карточку, чтобы открыть калькулятор.",
+        features: [
+          "Мгновенный расчёт точного объёма позиции (лота)",
+          "Строгий контроль процента риска от депозита",
+          "Удобная работа с телефона и компьютера",
+        ],
+        ctaLabel: "Открыть калькулятор TradeSize",
+      },
+    },
   },
 
   en: {
@@ -659,6 +749,7 @@ export const translations: Record<Language, TranslationSchema> = {
       education: "Education",
       signals: "Signals",
       copyTrading: "Copy Trading",
+      products: "Our Products",
       marketReview: "Market Review",
       reviews: "Reviews",
       contacts: "Contacts",
@@ -675,7 +766,7 @@ export const translations: Record<Language, TranslationSchema> = {
     hero: {
       badge: "Forex & Crypto Channel • Trading Community & Signals",
       academyLabel: "Forex & Crypto Channel • Trading Community & Signals",
-      welcomeLine: "Forex & Crypto Channel • Trading Community • 17+ Years",
+      welcomeLine: "Forex & Crypto Channel • Trading Community • 17+ Years Mentor Experience",
       animatedTitle: "ForexTraining Life",
       slogan: "A community of people who truly care about trading",
       subtitle:
@@ -685,7 +776,7 @@ export const translations: Record<Language, TranslationSchema> = {
       ctaCopyTrading: "Copy Trading",
       highlights: [
         { label: "Market Focus", value: "XAU/USD • Forex • Crypto" },
-        { label: "Team Track Record", value: "17+ yrs • 6+ yr Indicator" },
+        { label: "Mentor's Experience", value: "17+ yrs mentor experience • Indicator 6+" },
         { label: "Community", value: "Education • Signals • Copy Trading" },
       ],
       quotesPanel: {
@@ -721,9 +812,9 @@ export const translations: Record<Language, TranslationSchema> = {
     },
     about: {
       badge: "OUR COMMUNITY • STORY & METHODOLOGY",
-      title: "Community Story: From a Thorny Path to Systematic Trading",
+      title: "The Story of ForexTraining Life: From Mentor's Experience to a Trading Ecosystem",
       subtitle:
-        "A union of practicing traders who went through a tough, thorny journey in the markets, pooled their knowledge to organize community training, and built a proprietary copy-trading indicator.",
+        "A journey that began in 2020 from our mentor's years of experience, united his students, and evolved into a modern ecosystem for trading education, analytics, and copy trading.",
       methodTag: "COLLECTIVE EXPERIENCE",
       authorName: "ForexTraining Life Community",
       authorRole: "Union of Practicing Traders • Education • Copy Trading",
@@ -742,12 +833,18 @@ export const translations: Record<Language, TranslationSchema> = {
         },
       ],
       storyParagraphs: [
-        "ForexTraining Life began when a group of practicing traders—each of whom had walked a long and thorny path across financial markets—decided to join forces. Everyone in our core team went through the hardest lessons of trading firsthand: high volatility, painful drawdowns, emotional pressure, and the long search for rules that truly endure.",
-        "Instead of stopping at early setbacks, we gathered all our hard-won knowledge, discipline, and practical market experience into one unified system. Step by step, chart chaos turned into a clear, repeatable methodology — giving birth to ForexTraining Life, a community built around honest trader education, market signals, and mutual support.",
-        "Thanks to our teacher who organized this community and the students who reached high mastery in trading and continued working alongside us, we joined forces to create a proprietary copy-trading indicator that has already been trading live for over 6 years with positive statistics despite changing markets. Built on top of this indicator, our automated algorithm operates 24/7 on H4 and H1 timeframes, managing intraday and swing entries, trailing Stop-Loss, securing breakeven, and scaling smoothly to any deposit size.",
+        "The history of ForexTraining Life began back in 2020, when our mentor—already possessing many years of market experience—laid the foundation of the future project by creating its name, brand, and direction, which eventually united like-minded people committed to professional growth in the financial markets.",
+        "Under his guidance, we completed trading training, gained practical knowledge, learned to analyze the market and manage risk, and came to understand how vital discipline, a systematic approach, and continuous development are in trading.",
+        "Over time, a dedicated team of like-minded traders formed among his students, determined to continue the work our mentor started and take it to the next level. That is how the idea for the ForexTraining Life website and community was born — a unified trading ecosystem whose core mission is to help beginner traders master the markets, share practical experience, receive support, and move forward together toward new professional achievements.",
+        "Our mentor played a pivotal role in creating and shaping this project. His knowledge, hands-on experience, and many years of work became the foundation for everything we continue to build and refine today.",
+        "One of the key pillars of our joint efforts became supporting the development and automation of his proprietary trading tool — an original indicator that has been used in the financial markets for over six years. Over that time, it has navigated diverse market regimes and become the cornerstone of our trading methodology.",
+        "On its foundation, we built an automated trading algorithm operating 24/7. It analyzes the market and manages trades on the H1 and H4 timeframes, covering both intraday and swing trading.",
+        "The algorithm provides comprehensive management of open positions: trailing stop-losses, moving trades to breakeven, and other position-management controls. Through copy-trading technology, trading decisions can adapt smoothly to the deposit size of every participant.",
+        "Today, ForexTraining Life is more than just a website or a trading community. It is an ecosystem built by students on the knowledge and experience of their mentor. We united to carry his work forward, support new generations of traders, share real experience, and jointly develop modern trading tools.",
+        "ForexTraining Life is the result of years of practical experience, mentorship, and teamwork. It is a journey that began with one mentor, united his students, and continues to grow together with every new member.",
       ],
       counters: [
-        { value: "17+", label: "Years Combined Experience", accent: "gold" },
+        { value: "17+", label: "Years of Mentor Experience", accent: "gold" },
         { value: "6+ yrs", label: "Indicator Track Record", accent: "green" },
         { value: "H4 & H1", label: "Intraday & Swing", accent: "green" },
         { value: "24/7", label: "Indicator & Copy Trading", accent: "gold" },
@@ -774,15 +871,17 @@ export const translations: Record<Language, TranslationSchema> = {
         tag: "TRADING EDUCATION",
         title: "Systematic Trading Education",
         description:
-          "A clear learning path from foundational market mechanics and structure to independent chart analysis and risk management.",
+          "This program is designed both for beginners taking their first steps in trading and for experienced professionals looking to sharpen and systematize their edge. The structured curriculum takes you from market structure and CME options levels to confident independent analysis and strict risk management.",
         roadmapTitle: "Learning Curriculum Roadmap",
         programTitle: "Program Modules:",
         modules: [
           "Market structure analysis and true trend identification",
-          "Options balance zones and supply/demand dynamics",
-          "Trading Gold (XAU/USD), Forex majors, and WTI crude oil",
-          "Cryptocurrency markets (BTC, ETH, altcoins): spot & futures",
+          "CME options levels",
           "Professional risk management and trading psychology",
+          "Fundamental market analysis and reading the economic calendar",
+          "Smart Money concepts in technical analysis",
+          "Price Action: candlestick and chart patterns",
+          "Support and resistance levels, dynamic support and resistance",
         ],
         tracksTitle: "Who This Program Serves",
         beginnerTrackTitle: "For Beginners",
@@ -885,11 +984,13 @@ export const translations: Record<Language, TranslationSchema> = {
       badge: "COMMUNITY FEEDBACK",
       title: "Trader & Student Reviews",
       subtitle:
-        "Real written reviews from our students and channel subscribers alongside original trade and Telegram screenshots. Video reviews and detailed student stories are being added gradually.",
+        "Click any tab below to open a dedicated window with its content. Original trade and Telegram screenshots are already available; genuine client text reviews, video testimonials, and student stories are being added gradually.",
       comingSoonTag: "SOON",
       publishedTag: "VERIFIED",
       clickToZoom: "Click to enlarge",
       closePreview: "Close",
+      openWindow: "Open",
+      textSoonNote: "Genuine written reviews from our real clients and students are being collected and will be added here gradually.",
       videoSoonNote: "Video testimonials from our community members are currently being prepared and will appear here soon.",
       storySoonNote: "Detailed trader progress stories will be added here gradually as they are published.",
       cards: [
@@ -898,7 +999,7 @@ export const translations: Record<Language, TranslationSchema> = {
           tag: "TEXT REVIEWS",
           title: "Written Trader Feedback",
           desc: "Detailed written impressions from course students and subscribers of our trading channel.",
-          meta: "4 real reviews",
+          meta: "Adding gradually",
         },
         {
           kind: "screenshot",
@@ -956,6 +1057,55 @@ export const translations: Record<Language, TranslationSchema> = {
       otherStep2Desc: "Or «Add to Home Screen» — the FTL Trading icon will appear among your apps.",
       closeBtn: "Got it",
     },
+    productsModal: {
+      badge: "OUR PRODUCTS • FTL ECOSYSTEM",
+      title: "ForexTraining Life Trading Products",
+      subtitle:
+        "Proprietary community-built solutions for manual discretionary trading, automated 24/7 copy trading, and precise risk calculation.",
+      closeLabel: "Close",
+      indicator: {
+        name: "ForexTraining Life Indicator",
+        tag: "6+ YEARS LIVE • MANUAL CONTROL",
+        storyParagraphs: [
+          "ForexTraining Life Indicator is our flagship proprietary tool uniting the most profitable, reliable, and time-tested trading strategies developed by our mentor and core trading team. Every filtering condition was refined on live market data to cut out noise and highlight high-conviction setups.",
+          "The indicator has operated live across financial markets for over 6 years, maintaining positive performance across shifting market regimes. While it delivers clear entry signals and key reaction zones, execution remains 100% manual — the trader stays in complete control of every order, capital allocation, and risk.",
+        ],
+        features: [
+          "Combines the community's most profitable and reliable strategies",
+          "Over 6 years of profitable live-market track record",
+          "Pure manual execution with full trader control over every trade",
+          "Clear signals tailored for Forex, Gold XAU/USD, and Crypto",
+        ],
+        ctaLabel: "Ask About the Indicator (@EminForexTrainingLife)",
+      },
+      bot: {
+        name: "VitaNext AI TradeBot",
+        tag: "24/7 AUTOMATION • COPY TRADING",
+        storyParagraphs: [
+          "VitaNext AI TradeBot is an intelligent trading advisor built directly on top of ForexTraining Life Indicator to fully automate the trading workflow. The algorithm executes indicator signals with precision — free from emotions, delays, or hesitation.",
+          "The bot automatically opens trades based on indicator signals, immediately places Stop-Loss and Take-Profit orders, trades 24/7 in the market, smoothly trails Stop-Loss to breakeven as price develops, and locks in gains at Take-Profit. Powering our copy-trading infrastructure, it scales to any deposit size and is well suited even for beginners.",
+        ],
+        features: [
+          "Built on ForexTraining Life Indicator — end-to-end trade automation",
+          "Opens trades from signals with instant Stop-Loss & Take-Profit",
+          "Trades 24/7, shifts Stop-Loss to breakeven, and closes at TP",
+          "Powers our copy-trading technology and fits beginners smoothly",
+        ],
+        ctaLabel: "Connect Copy Trading (@kealem777)",
+      },
+      calculator: {
+        name: "TradeSize — Lot Calculator",
+        tag: "FREE TOOL • WEB APPLICATION",
+        description:
+          "Our dedicated position-size and risk calculator for Forex pairs, Gold XAU/USD, and Crypto. Instantly computes your exact trading lot based on account balance and Stop-Loss distance. Click anywhere on this card to launch the calculator.",
+        features: [
+          "Instant calculation of exact position size (lots)",
+          "Strict control over risk percentage per trade",
+          "Responsive layout optimized for mobile and desktop",
+        ],
+        ctaLabel: "Open TradeSize Calculator",
+      },
+    },
   },
 
   tr: {
@@ -972,6 +1122,7 @@ export const translations: Record<Language, TranslationSchema> = {
       education: "Eğitim",
       signals: "Sinyaller",
       copyTrading: "Kopya İşlem",
+      products: "Ürünlerimiz",
       marketReview: "Analizler",
       reviews: "Yorumlar",
       contacts: "İletişim",
@@ -988,7 +1139,7 @@ export const translations: Record<Language, TranslationSchema> = {
     hero: {
       badge: "Forex & Crypto Channel • Trading Community & Signals",
       academyLabel: "Forex & Crypto Channel • Trading Community & Signals",
-      welcomeLine: "Forex & Crypto Channel • Trader Topluluğu • 17+ Yıl",
+      welcomeLine: "Forex & Crypto Channel • Trader Topluluğu • 17+ Yıl Öğretmen Tecrübesi",
       animatedTitle: "ForexTraining Life",
       slogan: "Trading'e gönül veren insanların buluştuğu topluluk",
       subtitle:
@@ -998,7 +1149,7 @@ export const translations: Record<Language, TranslationSchema> = {
       ctaCopyTrading: "Kopya İşlem",
       highlights: [
         { label: "Piyasa Odağı", value: "XAU/USD • Forex • Kripto" },
-        { label: "Ekip Tecrübesi", value: "17+ Yıl • İndikatör 6+ Yıl" },
+        { label: "Öğretmen Tecrübesi", value: "17+ yıl öğretmen tecrübesi • İndikatör 6+" },
         { label: "Topluluk", value: "Eğitim • Sinyaller • Kopya İşlem" },
       ],
       quotesPanel: {
@@ -1034,9 +1185,9 @@ export const translations: Record<Language, TranslationSchema> = {
     },
     about: {
       badge: "TOPLULUĞUMUZ • HİKAYE VE METODOLOJİ",
-      title: "Topluluğumuzun Hikayesi: Zorlu Yollardan Sistematik Trading'e",
+      title: "ForexTraining Life Hikayesi: Öğretmenimizin Tecrübesinden Trading Ekosistemine",
       subtitle:
-        "Piyasalarda çetin ve dikenli bir yoldan geçen, tüm bilgi ve tecrübelerini topluluk eğitimi için birleştiren ve ortak emekle kopya işlem indikatörünü geliştiren aktif trader birliği.",
+        "2020 yılında öğretmenimizin uzun yıllara dayanan tecrübesiyle başlayan, öğrencilerini bir araya getiren ve modern bir eğitim, analiz ve kopya işlem ekosistemine dönüşen yolculuk.",
       methodTag: "ORTAK TECRÜBE",
       authorName: "ForexTraining Life Topluluğu",
       authorRole: "Aktif Trader Birliği • Eğitim • Kopya İşlem",
@@ -1055,12 +1206,18 @@ export const translations: Record<Language, TranslationSchema> = {
         },
       ],
       storyParagraphs: [
-        "ForexTraining Life'ın hikayesi, her biri finans piyasalarında uzun ve dikenli bir yoldan geçmiş aktif traderların güçlerini birleştirmesiyle başladı. Ekibimizdeki herkes ticaretin en zorlu sınavlarını bizzat yaşadı: yüksek volatilite, ağır düşüşler, psikolojik baskı ve gerçekten işe yarayan kuralların arayışı.",
-        "İlk zorluklarda pes etmek yerine yıllar içinde biriktirdiğimiz tüm bilgi, disiplin ve gerçek işlem tecrübesini tek bir sistemde topladık. Zamanla grafiklerdeki karmaşa net ve tekrarlanabilir bir metodolojiye dönüştü — böylece şeffaf bir topluluk eğitimi, sinyaller ve karşılıklı destek sunan ForexTraining Life doğdu.",
-        "Bu topluluğu kuran öğretmenimiz ve trading'de üstün başarıya ulaşarak bizimle çalışmaya devam eden öğrencilerimiz sayesinde güçlerimizi birleştirip 6 yılı aşkın süredir değişen piyasalara rağmen pozitif istatistikle çalışan özgün indikatörümüzü oluşturduk. Bu indikatör temelinde çalışan otomatik algoritmamız, H4 ve H1 zaman dilimlerinde 7/24 gün içi ve orta vadeli işlemler açar, Stop-Loss'u takip edip başabaşa çeker ve her depozito büyüklüğüne uyum sağlar.",
+        "ForexTraining Life'ın hikayesi, uzun yıllara dayanan piyasa tecrübesine sahip öğretmenimizin projenin temelini attığı 2020 yılında başladı. Onun oluşturduğu isim, marka ve vizyon, zamanla finans piyasalarında profesyonel gelişime odaklanan aynı düşüncedeki insanları bir araya getirdi.",
+        "Onun rehberliğinde trading eğitimi aldık, pratik bilgi edindik, piyasayı analiz etmeyi, risk yönetmeyi ve ticarette disiplinin, sistematik yaklaşımın ve sürekli gelişimin ne kadar hayati olduğunu öğrendik.",
+        "Zaman içinde öğrenciler arasında öğretmenimizin başlattığı işi sürdürmeye ve bir üst seviyeye taşımaya karar veren güçlü bir ekip oluştu. ForexTraining Life web sitesi ve topluluğu fikri böyle doğdu: yeni başlayan traderların piyasayı öğrenmesine yardımcı olmayı, pratik tecrübeyi paylaşmayı, destek sunmayı ve birlikte yeni profesyonel başarılara ulaşmayı hedefleyen bütüncül bir trading ekosistemi.",
+        "Bu projenin kurulmasında ve gelişiminde öğretmenimiz büyük bir rol oynadı. Onun bilgisi, tecrübesi ve uzun yıllara yayılan emeği, bugün geliştirmeye ve iyileştirmeye devam ettiğimiz sistemin temelini oluşturdu.",
+        "Ortak çalışmalarımızın en önemli odak noktalarından biri, onun özgün ticaret aracının — finans piyasalarında altı yılı aşkın süredir kullanılan özel indikatörün — geliştirilmesi ve otomasyonu oldu. Bu süreçte farklı piyasa koşullarından geçen indikatör, trading metodolojimizin temeline yerleşti.",
+        "Bu temel üzerine 7/24 çalışan otomatik bir trading algoritması geliştirildi. Algoritma, H1 ve H4 zaman dilimlerinde piyasayı analiz ederek hem gün içi (intraday) hem de orta vadeli işlemleri yönetir.",
+        "Algoritma, açık pozisyonların kapsamlı yönetimini sağlar: stop-loss'u takip etme (trailing stop), işlemleri başabaş noktasına çekme ve diğer pozisyon yönetim araçları. Kopya işlem (copy trading) teknolojisi sayesinde işlem kararları her katılımcının depozito büyüklüğüne uyum sağlayabilir.",
+        "Bugün ForexTraining Life sadece bir web sitesi veya trader topluluğu değil; öğrencilerin, öğretmenlerinin bilgi ve tecrübesi üzerine kurduğu bir ekosistemdir. Onun başlattığı yolu devam ettirmek, yeni nesil traderlara destek olmak, tecrübemizi paylaşmak ve modern ticaret araçlarını birlikte geliştirmek için birleştik.",
+        "ForexTraining Life, uzun yıllara dayanan pratik tecrübenin, mentorluğun ve ortak çalışmanın sonucudur. Tek bir öğretmenle başlayan, öğrencilerini birleştiren ve her yeni katılımcıyla büyümeye devam eden bir yolculuktur.",
       ],
       counters: [
-        { value: "17+", label: "Ekibin Toplam Tecrübesi", accent: "gold" },
+        { value: "17+", label: "Yıl Öğretmen Tecrübesi", accent: "gold" },
         { value: "6+ yıl", label: "İndikatör İstatistiği", accent: "green" },
         { value: "H4 & H1", label: "Gün İçi ve Orta Vade", accent: "green" },
         { value: "24/7", label: "İndikatör ve Kopya İşlem", accent: "gold" },
@@ -1087,15 +1244,17 @@ export const translations: Record<Language, TranslationSchema> = {
         tag: "TRADİNG EĞİTİMİ",
         title: "Sistematik Trading Eğitimi",
         description:
-          "Piyasa mekaniğini ve yapısını anlamaktan bağımsız grafik analizine ve risk yönetimine uzanan net eğitim rotası.",
+          "Program, trading dünyasına ilk adımlarını atan yeni başlayanlar kadar stratejisini sistematikleştirmek isteyen deneyimli profesyoneller için de uygundur. Adım adım ilerleyen eğitim rotası, piyasa yapısı ve CME opsiyon seviyelerinden bağımsız analiz ve disiplinli risk yönetimine kadar uzanır.",
         roadmapTitle: "Eğitim Yol Haritası",
         programTitle: "Program Modülleri:",
         modules: [
           "Piyasa yapısı analizi ve gerçek trendin belirlenmesi",
-          "Opsiyon bölgeleri ve arz/talep dengesi",
-          "Altın (XAU/USD), Forex majör pariteler ve WTI petrol stratejileri",
-          "Kripto para piyasası (BTC, ETH, altcoinler): spot ve vadeli işlemler",
-          "Profesyonel risk yönetimi ve işlem psikolojisi disiplini",
+          "CME opsiyon seviyeleri",
+          "Profesyonel risk yönetimi ve trading psikolojisi",
+          "Temel piyasa analizi ve ekonomik takvim okuma",
+          "Teknik analizde Smart Money yaklaşımı",
+          "Price Action: mum ve grafik formasyonları",
+          "Destek ve direnç seviyeleri, dinamik destek ve direnç",
         ],
         tracksTitle: "Program Kimler İçin Uygun",
         beginnerTrackTitle: "Yeni Başlayanlar İçin",
@@ -1198,11 +1357,13 @@ export const translations: Record<Language, TranslationSchema> = {
       badge: "TOPLULUK GERİ BİLDİRİMLERİ",
       title: "Trader ve Öğrenci Yorumları",
       subtitle:
-        "Öğrencilerimizin ve takipçilerimizin gerçek yazılı yorumları ile Telegram kanalımızdan orijinal işlem ve sohbet ekran görüntüleri. Video yorumlar ve hikayeler kademeli olarak eklenecektir.",
+        "İlgili içeriği ayrı bir pencerede açmak için aşağıdaki herhangi bir sekmeye tıklayın. Orijinal işlem ve Telegram ekran görüntüleri hazır; gerçek müşteri yorumları, video yorumlar ve öğrenci hikayeleri kademeli olarak eklenecektir.",
       comingSoonTag: "YAKINDA",
       publishedTag: "YAYINLANDI",
       clickToZoom: "Büyütmek için tıklayın",
       closePreview: "Kapat",
+      openWindow: "Aç",
+      textSoonNote: "Gerçek müşterilerimizin ve öğrencilerimizin yazılı yorumları toplanıyor ve kademeli olarak bu pencereye eklenecektir.",
       videoSoonNote: "Topluluk üyelerimizin video yorumları hazırlanıyor ve yakında bu sekmede yayınlanacaktır.",
       storySoonNote: "Öğrencilerimizin detaylı gelişim hikayeleri yayınlandıkça buraya eklenecektir.",
       cards: [
@@ -1211,7 +1372,7 @@ export const translations: Record<Language, TranslationSchema> = {
           tag: "YAZILI YORUMLAR",
           title: "Yazılı Üye Değerlendirmeleri",
           desc: "Eğitim öğrencilerimizin ve analiz kanalı takipçilerinin detaylı yazılı geri bildirimleri.",
-          meta: "4 gerçek yorum",
+          meta: "Kademeli eklenecek",
         },
         {
           kind: "screenshot",
@@ -1269,6 +1430,55 @@ export const translations: Record<Language, TranslationSchema> = {
       otherStep2Desc: "Veya «Ana ekrana ekle» — FTL Trading simgesi uygulamalarınız arasında görünecektir.",
       closeBtn: "Anlaşıldı",
     },
+    productsModal: {
+      badge: "ÜRÜNLERİMİZ • FTL EKOSİSTEMİ",
+      title: "ForexTraining Life İşlem Ürünleri",
+      subtitle:
+        "Manuel işlem, 7/24 otomatik kopya işlem ve hassas risk hesaplama için topluluğumuzun özgün çözümleri.",
+      closeLabel: "Kapat",
+      indicator: {
+        name: "ForexTraining Life Indicator",
+        tag: "6+ YIL POZİTİF • MANUEL KONTROL",
+        storyParagraphs: [
+          "ForexTraining Life Indicator, öğretmenimizin ve profesyonel ekibimizin en kârlı, güvenilir ve yıllarca test edilmiş stratejilerini tek çatı altında toplayan özgün göstergedir. Her filtreleme adımı piyasa gürültüsünü elemek ve güçlü senaryoları öne çıkarmak için canlı grafiklerde geliştirilmiştir.",
+          "İndikatör 6 yılı aşkın süredir finans piyasalarında pozitif performansla aktif olarak çalışmaktadır. Net giriş sinyalleri ve kritik tepki bölgeleri üretir; ancak işlemler tamamen manuel yönetimle açılır — her pozisyonda ve risk yönetiminde %100 kontrol trader'dadır.",
+        ],
+        features: [
+          "Topluluğun en kârlı ve güvenilir stratejilerini birleştirir",
+          "Canlı piyasada 6 yılı aşkın pozitif istatistik geçmişi",
+          "Tamamen manuel yönetim ve tüm işlemlerde tam kontrol",
+          "Forex, Altın XAU/USD ve Kripto için net sinyaller",
+        ],
+        ctaLabel: "İndikatör Hakkında Bilgi Al (@EminForexTrainingLife)",
+      },
+      bot: {
+        name: "VitaNext AI TradeBot",
+        tag: "7/24 OTOMASYON • KOPYA İŞLEM",
+        storyParagraphs: [
+          "VitaNext AI TradeBot, tüm işlem sürecini otomatikleştirmek için ForexTraining Life Indicator temelinde geliştirilmiş akıllı bir robot danışmandır. Algoritma indikatör sinyallerini duygudan ve gecikmeden uzak biçimde hassasiyetle uygular.",
+          "Danışman indikatör sinyallerine göre işlemleri otomatik açar, hemen Stop-Loss ve Take-Profit koyar, piyasada 7/24 kesintisiz işlem yapar, fiyat lehine ilerledikçe Stop-Loss'u başabaş noktasına çeker ve kârı Take-Profit'te kapatır. Kopya işlem altyapımızda kullanılır, her bakiye boyutuna uyum sağlar ve yeni başlayanlar için de son derece uygundur.",
+        ],
+        features: [
+          "ForexTraining Life Indicator tabanlı tam otomatik işlem altyapısı",
+          "Sinyallere göre işlem açar, anında Stop-Loss ve Take-Profit koyar",
+          "7/24 çalışır, Stop-Loss'u başabaşa taşır ve TP ile kapatır",
+          "Kopya işlem teknolojisinde kullanılır ve yeni başlayanlara uygundur",
+        ],
+        ctaLabel: "Kopya İşleme Bağlan (@kealem777)",
+      },
+      calculator: {
+        name: "TradeSize — Lot Hesaplayıcı",
+        tag: "ÜCRETSİZ ARAÇ • WEB UYGULAMASI",
+        description:
+          "Forex, Altın XAU/USD ve Kripto paralar için özel lot ve işlem riski hesaplama aracımız. Depozitonuz ve Stop-Loss mesafenize göre doğru pozisyon hacmini saniyeler içinde hesaplar. Hesaplayıcıyı açmak için karta tıklayın.",
+        features: [
+          "Tam pozisyon hacminin (lot) anlık hesaplanması",
+          "Hesap bakiyesine göre sıkı risk yüzdesi kontrolü",
+          "Mobil ve masaüstünde hızlı ve pratik kullanım",
+        ],
+        ctaLabel: "TradeSize Hesaplayıcıyı Aç",
+      },
+    },
   },
 
   es: {
@@ -1285,6 +1495,7 @@ export const translations: Record<Language, TranslationSchema> = {
       education: "Formación",
       signals: "Señales",
       copyTrading: "Copy Trading",
+      products: "Productos",
       marketReview: "Análisis",
       reviews: "Reseñas",
       contacts: "Contacto",
@@ -1301,7 +1512,7 @@ export const translations: Record<Language, TranslationSchema> = {
     hero: {
       badge: "Forex & Crypto Channel • Trading Community & Signals",
       academyLabel: "Forex & Crypto Channel • Trading Community & Signals",
-      welcomeLine: "Forex & Crypto Channel • Comunidad de traders • 17+ años",
+      welcomeLine: "Forex & Crypto Channel • Comunidad de traders • 17+ años de experiencia del maestro",
       animatedTitle: "ForexTraining Life",
       slogan: "Una comunidad de personas apasionadas por el trading",
       subtitle:
@@ -1311,7 +1522,7 @@ export const translations: Record<Language, TranslationSchema> = {
       ctaCopyTrading: "Copy Trading",
       highlights: [
         { label: "Enfoque de mercado", value: "XAU/USD • Forex • Cripto" },
-        { label: "Experiencia", value: "17+ años • Indicador 6+ años" },
+        { label: "Experiencia del maestro", value: "17+ años del maestro • Indicador 6+" },
         { label: "Comunidad", value: "Formación • Señales • Copy Trading" },
       ],
       quotesPanel: {
@@ -1347,9 +1558,9 @@ export const translations: Record<Language, TranslationSchema> = {
     },
     about: {
       badge: "NUESTRA COMUNIDAD • HISTORIA Y METODOLOGÍA",
-      title: "Historia de nuestra comunidad: de un camino difícil al trading sistemático",
+      title: "Historia de ForexTraining Life: de la experiencia de nuestro maestro a un ecosistema de trading",
       subtitle:
-        "Unión de traders en activo que superaron un camino lleno de obstáculos, reunieron todo su conocimiento y experiencia para formar a la comunidad y crearon juntos un indicador propio para copy trading.",
+        "Un camino que comenzó en 2020 con los años de experiencia de nuestro maestro, unió a sus alumnos y creció hasta convertirse en un ecosistema moderno de formación, análisis y copy trading.",
       methodTag: "EXPERIENCIA COLECTIVA",
       authorName: "Comunidad ForexTraining Life",
       authorRole: "Unión de Traders Profesionales • Formación • Copy Trading",
@@ -1368,12 +1579,18 @@ export const translations: Record<Language, TranslationSchema> = {
         },
       ],
       storyParagraphs: [
-        "La historia de ForexTraining Life nació de la unión de traders en activo que recorrieron un camino largo y espinoso en los mercados financieros. Cada miembro de nuestro equipo vivió en primera persona las pruebas más duras del trading: volatilidad extrema, rachas difíciles, presión psicológica y la búsqueda incansable de reglas realmente sólidas.",
-        "En lugar de rendirnos ante los tropiezos iniciales, reunimos todo nuestro conocimiento, disciplina y experiencia real en un único sistema. Poco a poco el caos de los gráficos se transformó en una metodología clara y reproducible — así surgió la comunidad ForexTraining Life para brindar formación honesta, señales y apoyo mutuo.",
-        "Gracias a nuestro maestro que organizó esta comunidad y a los alumnos que alcanzaron la excelencia en el trading y siguieron trabajando con nosotros, unimos esfuerzos para crear un indicador propio que opera desde hace más de 6 años con estadística positiva pese a los cambios del mercado. Sobre ese indicador opera nuestro algoritmo automático 24/7 en marcos H4 y H1, gestionando entradas intradía y swing, ajustando el Stop-Loss, protegiendo en breakeven y adaptándose a cualquier cuenta.",
+        "La historia de ForexTraining Life comenzó en 2020, cuando nuestro maestro —quien ya contaba con muchos años de experiencia en los mercados— sentó las bases del futuro proyecto al crear el nombre, la marca y una visión que con el tiempo reunió a personas afines interesadas en crecer profesionalmente en los mercados financieros.",
+        "Bajo su guía nos formamos en trading, adquirimos conocimientos prácticos, aprendimos a analizar el mercado, a gestionar el riesgo y a comprender cuán esenciales son la disciplina, el enfoque sistemático y la mejora continua.",
+        "Con el tiempo, entre sus alumnos se consolidó un equipo con los mismos valores que decidió continuar la labor iniciada por nuestro maestro y llevarla a un nuevo nivel. Así nació la idea del sitio web y la comunidad ForexTraining Life: un ecosistema integral de trading cuyo objetivo principal es ayudar a los traders principiantes a dominar el mercado, compartir experiencia práctica, brindar apoyo y avanzar juntos hacia nuevos logros profesionales.",
+        "Nuestro maestro desempeñó un papel fundamental en la creación y evolución de este proyecto. Su conocimiento, su experiencia y sus años de dedicación se convirtieron en los cimientos de todo lo que hoy desarrollamos y seguimos perfeccionando.",
+        "Uno de los pilares clave de nuestro trabajo conjunto fue apoyar el desarrollo y la automatización de su creación: un indicador propio que lleva más de seis años utilizándose en los mercados financieros. A lo largo de este tiempo ha superado distintos escenarios de mercado y se ha convertido en la base de nuestra metodología.",
+        "Sobre esa base se creó un algoritmo de trading automatizado que funciona 24/7. Analiza el mercado y gestiona operaciones en los marcos temporales H1 y H4, abarcando tanto la operativa intradía como la de medio plazo.",
+        "El algoritmo contempla una gestión integral de las posiciones abiertas: ajuste dinámico de stop-loss, paso de operaciones a breakeven y otras herramientas de acompañamiento. Gracias a la tecnología de copy trading, las decisiones operativas pueden adaptarse al tamaño del depósito de cada participante.",
+        "Hoy, ForexTraining Life no es solo un sitio web o una comunidad de traders. Es un ecosistema creado por alumnos a partir del conocimiento y la experiencia de su maestro. Nos unimos para continuar su legado, ayudar a nuevas generaciones de traders, compartir experiencia y desarrollar juntos herramientas modernas de trading.",
+        "ForexTraining Life es el resultado de muchos años de experiencia práctica, mentoría y trabajo en equipo. Es un camino que comenzó con un maestro, unió a sus alumnos y sigue creciendo junto a cada nuevo miembro.",
       ],
       counters: [
-        { value: "17+", label: "Años de experiencia conjunta", accent: "gold" },
+        { value: "17+", label: "Años de experiencia del maestro", accent: "gold" },
         { value: "6+ años", label: "Historial del indicador", accent: "green" },
         { value: "H4 & H1", label: "Intradía y Swing", accent: "green" },
         { value: "24/7", label: "Indicador y Copy Trading", accent: "gold" },
@@ -1400,15 +1617,17 @@ export const translations: Record<Language, TranslationSchema> = {
         tag: "FORMACIÓN EN TRADING",
         title: "Formación en Trading Sistemático",
         description:
-          "Recorrido ordenado desde la mecánica y estructura del mercado hasta el análisis independiente y la gestión del riesgo.",
+          "El programa está diseñado tanto para principiantes que dan sus primeros pasos en el trading como para profesionales con experiencia que buscan sistematizar su operativa. La ruta formativa te lleva paso a paso desde la estructura del mercado y los niveles de opciones CME hasta el análisis independiente y la gestión profesional del riesgo.",
         roadmapTitle: "Ruta del programa de formación",
         programTitle: "Módulos del programa:",
         modules: [
           "Análisis de la estructura del mercado e identificación de la tendencia real",
-          "Zonas de opciones y equilibrio entre oferta y demanda",
-          "Operativa en Oro (XAU/USD), pares mayores de Forex y petróleo WTI",
-          "Mercado de criptomonedas (BTC, ETH, altcoins): spot y futuros",
-          "Gestión profesional del riesgo y psicología de disciplina",
+          "Niveles de opciones CME",
+          "Gestión profesional del riesgo y psicología del trading",
+          "Análisis fundamental del mercado y lectura del calendario económico",
+          "Smart Money en el análisis técnico",
+          "Price Action: patrones de velas y patrones gráficos",
+          "Niveles de soporte y resistencia, y niveles dinámicos de soporte y resistencia",
         ],
         tracksTitle: "A quién va dirigido",
         beginnerTrackTitle: "Para principiantes",
@@ -1511,11 +1730,13 @@ export const translations: Record<Language, TranslationSchema> = {
       badge: "OPINIONES DE LA COMUNIDAD",
       title: "Reseñas de Traders y Alumnos",
       subtitle:
-        "Reseñas reales de nuestros alumnos y suscriptores junto con capturas originales de operaciones y mensajes de Telegram. Las video-reseñas e historias se irán añadiendo gradualmente.",
+        "Haz clic en cualquier pestaña para abrir una ventana dedicada con su contenido. Las capturas originales de operaciones y Telegram ya están disponibles; las reseñas reales de clientes, video-reseñas e historias se irán añadiendo gradualmente.",
       comingSoonTag: "PRONTO",
       publishedTag: "PUBLICADO",
       clickToZoom: "Haz clic para ampliar",
       closePreview: "Cerrar",
+      openWindow: "Abrir",
+      textSoonNote: "Las reseñas escritas reales de nuestros clientes y alumnos se están recopilando y se añadirán gradualmente en esta ventana.",
       videoSoonNote: "Los testimonios en video de nuestros miembros están en preparación y aparecerán aquí pronto.",
       storySoonNote: "Las historias completas de progreso de nuestros alumnos se publicarán aquí gradualmente.",
       cards: [
@@ -1524,7 +1745,7 @@ export const translations: Record<Language, TranslationSchema> = {
           tag: "RESEÑAS DE TEXTO",
           title: "Opiniones escritas de alumnos",
           desc: "Testimonios detallados de participantes del curso y suscriptores del canal.",
-          meta: "4 reseñas reales",
+          meta: "Próximamente",
         },
         {
           kind: "screenshot",
@@ -1581,6 +1802,55 @@ export const translations: Record<Language, TranslationSchema> = {
       otherStep2Title: "2. Selecciona «Instalar aplicación»",
       otherStep2Desc: "O «Añadir a la pantalla de inicio» — el icono de FTL Trading aparecerá entre tus apps.",
       closeBtn: "Entendido",
+    },
+    productsModal: {
+      badge: "PRODUCTOS • ECOSISTEMA FTL",
+      title: "Productos de Trading ForexTraining Life",
+      subtitle:
+        "Herramientas propias desarrolladas por la comunidad para operativa manual, copy trading automático 24/7 y cálculo preciso de riesgo.",
+      closeLabel: "Cerrar",
+      indicator: {
+        name: "ForexTraining Life Indicator",
+        tag: "6+ AÑOS EN POSITIVO • GESTIÓN MANUAL",
+        storyParagraphs: [
+          "ForexTraining Life Indicator es nuestra herramienta insignia propia que reúne las estrategias de trading más rentables, fiables y contrastadas de nuestro maestro y del equipo de traders. Cada filtro ha sido perfeccionado sobre cotizaciones reales para descartar el ruido del mercado y destacar escenarios de alta probabilidad.",
+          "El indicador lleva más de 6 años operando en mercados financieros reales con estadística positiva pese a los cambios del mercado. Genera señales claras de entrada y zonas clave de reacción, manteniendo una gestión 100% manual: el trader decide cada operación y conserva el control absoluto de su capital y su riesgo.",
+        ],
+        features: [
+          "Reúne las estrategias más rentables y fiables de la comunidad",
+          "Más de 6 años de trayectoria positiva en mercados reales",
+          "Gestión exclusivamente manual y control total del trader",
+          "Señales precisas para Forex, Oro XAU/USD y Cripto",
+        ],
+        ctaLabel: "Consultar por el Indicador (@EminForexTrainingLife)",
+      },
+      bot: {
+        name: "VitaNext AI TradeBot",
+        tag: "AUTOMATIZACIÓN 24/7 • COPY TRADING",
+        storyParagraphs: [
+          "VitaNext AI TradeBot es un asesor robot inteligente creado sobre la base de ForexTraining Life Indicator para automatizar por completo el proceso operativo. El algoritmo ejecuta con precisión las señales del indicador sin emociones, demoras ni errores humanos.",
+          "El bot abre operaciones por sí mismo según las señales del indicador, coloca de inmediato Stop-Loss y Take-Profit, opera 24/7 en el mercado, ajusta el Stop-Loss a breakeven conforme avanza el precio y cierra ganancias en Take-Profit. Impulsa nuestra tecnología de copy trading, se adapta a cualquier depósito y es ideal incluso para principiantes.",
+        ],
+        features: [
+          "Basado en ForexTraining Life Indicator con automatización total",
+          "Abre operaciones por señal con Stop-Loss y Take-Profit automáticos",
+          "Opera 24/7, mueve Stop-Loss a breakeven y cierra en TP",
+          "Integrado en nuestro copy trading y apto para principiantes",
+        ],
+        ctaLabel: "Conectar Copy Trading (@kealem777)",
+      },
+      calculator: {
+        name: "TradeSize — Calculadora de Lote",
+        tag: "HERRAMIENTA GRATUITA • WEB APP",
+        description:
+          "Calculadora propia de tamaño de lote y riesgo por operación para Forex, Oro XAU/USD y criptomonedas. Permite calcular al instante el volumen exacto según tu depósito y distancia de Stop-Loss. Haz clic en la tarjeta para abrir la calculadora.",
+        features: [
+          "Cálculo instantáneo del volumen exacto de posición (lotaje)",
+          "Control estricto del porcentaje de riesgo por operación",
+          "Diseño ágil para usar desde móvil u ordenador",
+        ],
+        ctaLabel: "Abrir Calculadora TradeSize",
+      },
     },
   },
 };

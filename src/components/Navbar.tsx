@@ -18,8 +18,10 @@ import {
   GraduationCap,
   Radio,
   Copy,
+  Package,
   MessageSquareQuote,
   Mail,
+  ArrowUpRight,
 } from "lucide-react";
 import { siteConfig, assetPath } from "@/config/siteConfig";
 import { NAV_ITEMS, NavItemConfig } from "@/config/navigation";
@@ -44,6 +46,8 @@ export function NavSectionIcon({
       return <Radio className={className} />;
     case "copy":
       return <Copy className={className} />;
+    case "products":
+      return <Package className={className} />;
     case "youtube":
       return <Youtube className={className} />;
     case "reviews":
@@ -53,7 +57,11 @@ export function NavSectionIcon({
   }
 }
 
-export default function Navbar() {
+export default function Navbar({
+  onOpenProducts,
+}: {
+  onOpenProducts?: () => void;
+}) {
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState("about");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -167,18 +175,66 @@ export default function Navbar() {
           <nav className="hidden xl:flex items-center gap-1 min-w-0">
             {navLinks.map((item) => {
               const isActive = scrolled && activeId === item.id;
+              const isSignals = item.key === "signals";
+              const isCopy = item.key === "copyTrading";
+              const isProducts = item.key === "products";
+
+              if (isSignals) {
+                return (
+                  <a
+                    key={item.id}
+                    href={item.href}
+                    className={`relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-[12.5px] font-bold transition-all ${
+                      isActive
+                        ? "border-[#00E676] bg-emerald-500/24 text-emerald-700 dark:text-[#00E676] shadow-[0_0_22px_rgba(0,230,118,0.4)]"
+                        : "border-emerald-500/55 bg-emerald-500/14 text-emerald-700 dark:text-[#00E676] shadow-[0_0_16px_rgba(0,230,118,0.24)] hover:bg-emerald-500/24 hover:shadow-[0_0_22px_rgba(0,230,118,0.38)]"
+                    }`}
+                  >
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 dark:bg-[#00E676] animate-pulse" />
+                    <span>{item.label}</span>
+                  </a>
+                );
+              }
+
+              if (isCopy) {
+                return (
+                  <a
+                    key={item.id}
+                    href={item.href}
+                    className={`relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-[12.5px] font-bold transition-all ${
+                      isActive
+                        ? "border-[#38BDF8] bg-sky-500/24 text-sky-700 dark:text-[#38BDF8] shadow-[0_0_22px_rgba(56,189,248,0.42)]"
+                        : "border-sky-500/55 bg-sky-500/14 text-sky-700 dark:text-[#38BDF8] shadow-[0_0_16px_rgba(56,189,248,0.26)] hover:bg-sky-500/24 hover:shadow-[0_0_22px_rgba(56,189,248,0.42)]"
+                    }`}
+                  >
+                    <span className="h-1.5 w-1.5 rounded-full bg-sky-500 dark:bg-[#38BDF8] animate-pulse" />
+                    <span>{item.label}</span>
+                  </a>
+                );
+              }
+
               return (
                 <a
                   key={item.id}
                   href={item.href}
-                  className={`relative whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[13px] font-semibold transition-colors ${
-                    isActive
+                  onClick={
+                    isProducts
+                      ? (e) => {
+                          e.preventDefault();
+                          onOpenProducts?.();
+                        }
+                      : undefined
+                  }
+                  className={`relative whitespace-nowrap rounded-lg px-2 py-1.5 text-[12.5px] font-semibold transition-colors ${
+                    isProducts
+                      ? "text-amber-700 hover:text-amber-800 dark:text-[#F5B041] dark:hover:text-[#FFD66B]"
+                      : isActive
                       ? "text-amber-700 dark:text-[#F5B041]"
                       : "text-slate-700 hover:text-amber-600 dark:text-slate-300 dark:hover:text-white"
                   }`}
                 >
                   {item.label}
-                  {isActive && (
+                  {isActive && !isProducts && (
                     <motion.span
                       layoutId="desktop-nav-active"
                       transition={{ type: "spring", stiffness: 380, damping: 32 }}
@@ -290,7 +346,7 @@ export default function Navbar() {
                   ? "noopener noreferrer"
                   : undefined
               }
-              title="Instagram ForexTraining Life"
+              title={`Instagram ${siteConfig.socials.instagram.handle}`}
               className="hidden lg:flex h-8 w-8 items-center justify-center rounded-lg border border-pink-500/35 bg-pink-500/10 text-pink-600 dark:text-pink-400 hover:bg-pink-500/20 transition"
               aria-label="Instagram"
             >
@@ -419,34 +475,65 @@ export default function Navbar() {
                 </div>
 
                 {/* Фиксированная структура пунктов меню: одинаковая высота (h-11), единые иконки (16px), одинаковые отступы */}
-                <nav className="mt-4 flex flex-col gap-1">
+                <nav className="mt-4 flex flex-col gap-1.5">
                   {navLinks.map((item) => {
                     const isActive = activeId === item.id;
+                    const isSignals = item.key === "signals";
+                    const isCopy = item.key === "copyTrading";
+                    const isProducts = item.key === "products";
+
                     return (
                       <a
                         key={item.id}
                         href={item.href}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className={`relative flex h-11 w-full items-center gap-3 rounded-xl px-3 text-sm font-semibold transition-colors ${
-                          isActive
+                        onClick={(e) => {
+                          setMobileMenuOpen(false);
+                          if (isProducts) {
+                            e.preventDefault();
+                            onOpenProducts?.();
+                          }
+                        }}
+                        className={`relative flex h-11 w-full items-center gap-3 rounded-xl px-3 text-sm font-semibold transition-all ${
+                          isSignals
+                            ? "border border-emerald-500/55 bg-emerald-500/14 text-emerald-700 dark:text-[#00E676] shadow-[0_0_16px_rgba(0,230,118,0.2)] hover:bg-emerald-500/22"
+                            : isCopy
+                            ? "border border-sky-500/55 bg-sky-500/14 text-sky-700 dark:text-[#38BDF8] shadow-[0_0_16px_rgba(56,189,248,0.22)] hover:bg-sky-500/22"
+                            : isProducts
+                            ? "border border-[#D4AF37]/40 bg-[#D4AF37]/10 text-amber-800 dark:text-[#F5B041] hover:bg-[#D4AF37]/18"
+                            : isActive
                             ? "bg-amber-500/12 dark:bg-[#D4AF37]/15 text-amber-700 dark:text-[#F5B041]"
                             : "text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5"
                         }`}
                       >
-                        <span
-                          className={`absolute left-0 top-2 bottom-2 w-1 rounded-r-full transition-opacity ${
-                            isActive ? "bg-[#D4AF37] opacity-100" : "opacity-0"
-                          }`}
-                        />
+                        {!isSignals && !isCopy && !isProducts && (
+                          <span
+                            className={`absolute left-0 top-2 bottom-2 w-1 rounded-r-full transition-opacity ${
+                              isActive ? "bg-[#D4AF37] opacity-100" : "opacity-0"
+                            }`}
+                          />
+                        )}
                         <NavSectionIcon
                           icon={item.icon}
                           className={`h-4 w-4 shrink-0 ${
-                            isActive
+                            isSignals
+                              ? "text-emerald-600 dark:text-[#00E676]"
+                              : isCopy
+                              ? "text-sky-600 dark:text-[#38BDF8]"
+                              : isProducts || isActive
                               ? "text-amber-600 dark:text-[#D4AF37]"
                               : "text-slate-400 dark:text-slate-500"
                           }`}
                         />
                         <span className="truncate flex-1">{item.label}</span>
+                        {isSignals && (
+                          <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-500 dark:bg-[#00E676] shadow-[0_0_8px_#00E676]" />
+                        )}
+                        {isCopy && (
+                          <span className="h-2 w-2 shrink-0 rounded-full bg-sky-500 dark:bg-[#38BDF8] shadow-[0_0_8px_#38BDF8]" />
+                        )}
+                        {isProducts && (
+                          <ArrowUpRight className="h-4 w-4 shrink-0 text-amber-600 dark:text-[#D4AF37]" />
+                        )}
                       </a>
                     );
                   })}
@@ -529,6 +616,8 @@ export default function Navbar() {
                   </a>
                   <a
                     href={siteConfig.socials.instagram.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     onClick={() => setMobileMenuOpen(false)}
                     className="flex h-10 items-center justify-center gap-1.5 rounded-xl border border-pink-500/35 bg-pink-500/10 text-xs font-bold text-pink-600 dark:text-pink-400"
                   >
