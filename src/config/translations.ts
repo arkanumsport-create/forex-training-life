@@ -266,7 +266,28 @@ export interface TranslationSchema {
       story: string;
       points: { title: string; desc: string }[];
       ctaLabel: string;
+      liveBtnLabel: string;
       disclaimer: string;
+      liveModal: {
+        badge: string;
+        title: string;
+        subtitle: string;
+        privacyNotice: string;
+        closeLabel: string;
+        connectBtnLabel: string;
+        statusLabel: string;
+        statusValue: string;
+        timeframeLabel: string;
+        timeframeValue: string;
+        protectionLabel: string;
+        protectionValue: string;
+        depositLabel: string;
+        depositValue: string;
+        pairsTitle: string;
+        pairsNote: string;
+        pendingWidgetTitle: string;
+        pendingWidgetDesc: string;
+      };
     };
   };
   reviews: {
@@ -598,8 +619,32 @@ export const translations: Record<Language, TranslationSchema> = {
           },
         ],
         ctaLabel: "Подключиться к копи-трейдингу",
+        liveBtnLabel: "Торговля в реальном времени",
         disclaimer:
           "Торговля на финансовых рынках сопряжена с рисками. Подробности подключения к копи-трейдингу и статистику индикатора уточняйте в Telegram @kealem777.",
+        liveModal: {
+          badge: "МОНИТОРИНГ 24/7 • ПРИВАТНАЯ СТАТИСТИКА",
+          title: "Торговля алгоритма в реальном времени",
+          subtitle:
+            "Автоматический робот-советник на базе авторского индикатора (6+ лет в рынке): интрадей и среднесрок на таймфреймах H4 и H1.",
+          privacyNotice:
+            "Режим конфиденциальности: размер депозита, баланс, суммы в валюте, объём лотов и технические параметры счёта полностью скрыты.",
+          closeLabel: "Закрыть окно статистики",
+          connectBtnLabel: "Подключиться в Telegram",
+          statusLabel: "Режим работы",
+          statusValue: "Активен • 24/7",
+          timeframeLabel: "Таймфреймы",
+          timeframeValue: "H4 и H1",
+          protectionLabel: "Сопровождение",
+          protectionValue: "Trailing SL + Безубыток",
+          depositLabel: "Адаптация объёма",
+          depositValue: "Под любой депозит",
+          pairsTitle: "Отслеживаемые рынки и инструменты",
+          pairsNote: "Только базовые пары (без лотов и сумм)",
+          pendingWidgetTitle: "Живая процентная статистика подключается",
+          pendingWidgetDesc:
+            "В этом окне отображается мониторинг алгоритма исключительно в процентах доходности и просадки без раскрытия депозита, лотов и типа счёта. Полную статистику и условия подключения можно запросить напрямую в Telegram @kealem777.",
+        },
       },
     },
     reviews: {
@@ -976,8 +1021,32 @@ export const translations: Record<Language, TranslationSchema> = {
           },
         ],
         ctaLabel: "Join Copy Trading",
+        liveBtnLabel: "Live Trading Stats",
         disclaimer:
           "Trading involves financial risk; past performance does not guarantee future results. Contact us on Telegram @kealem777 for copy-trading connection details.",
+        liveModal: {
+          badge: "24/7 MONITOR • PRIVACY PROTECTED",
+          title: "Real-Time Algorithmic Trading",
+          subtitle:
+            "Automated advisor powered by our proprietary indicator (6+ years live): intraday and medium-term swing execution on H4 and H1.",
+          privacyNotice:
+            "Privacy mode active: deposit size, account balance, currency amounts, lot sizes, and internal account metadata are completely hidden.",
+          closeLabel: "Close live statistics window",
+          connectBtnLabel: "Connect via Telegram",
+          statusLabel: "Execution Mode",
+          statusValue: "Active • 24/7",
+          timeframeLabel: "Timeframes",
+          timeframeValue: "H4 & H1",
+          protectionLabel: "Risk Protection",
+          protectionValue: "Trailing SL + Breakeven",
+          depositLabel: "Position Scaling",
+          depositValue: "Any Deposit Size",
+          pairsTitle: "Tracked Markets & Instruments",
+          pairsNote: "Tickers only (no lots or amounts)",
+          pendingWidgetTitle: "Percentage-Only Live Feed Pending Sync",
+          pendingWidgetDesc:
+            "This panel displays percentage-only performance and drawdown without exposing deposit amounts, lot sizes, or account type. Request full onboarding details and live stats directly via Telegram @kealem777.",
+        },
       },
     },
     reviews: {
@@ -1354,8 +1423,32 @@ export const translations: Record<Language, TranslationSchema> = {
           },
         ],
         ctaLabel: "Kopya İşleme Katıl",
+        liveBtnLabel: "Canlı İşlem İstatistikleri",
         disclaimer:
           "Finansal piyasalarda işlem yapmak risk içerir; geçmiş sonuçlar gelecekteki getiriyi garanti etmez. Kopya işlem bağlantısı için Telegram: @kealem777.",
+        liveModal: {
+          badge: "7/24 İZLEME • GİZLİLİK KORUMALI",
+          title: "Gerçek Zamanlı Algoritmik İşlem",
+          subtitle:
+            "Özgün indikatörümüz (6+ yıl) üzerine kurulu otomatik danışman: H4 ve H1 zaman dilimlerinde gün içi ve orta vadeli işlemler.",
+          privacyNotice:
+            "Gizlilik modu aktif: depozito tutarı, bakiye, para birimi tutarları, lot hacimleri ve teknik hesap türü tamamen gizlidir.",
+          closeLabel: "Canlı istatistik penceresini kapat",
+          connectBtnLabel: "Telegram ile Bağlan",
+          statusLabel: "Çalışma Modu",
+          statusValue: "Aktif • 7/24",
+          timeframeLabel: "Zaman Dilimleri",
+          timeframeValue: "H4 ve H1",
+          protectionLabel: "Pozisyon Koruma",
+          protectionValue: "Trailing SL + Başabaş",
+          depositLabel: "Hacim Uyumu",
+          depositValue: "Her Bakiyeye Uygun",
+          pairsTitle: "İzlenen Piyasalar ve Pariteler",
+          pairsNote: "Sadece pariteler (lot ve tutar gizli)",
+          pendingWidgetTitle: "Yüzdesel Canlı İstatistik Senkronizasyonu",
+          pendingWidgetDesc:
+            "Bu pencerede depozito, lot ve hesap türü gösterilmeden yalnızca yüzdesel performans ve düşüş oranları paylaşılır. Bağlantı ve güncel istatistik detayları için Telegram @kealem777 üzerinden yazabilirsiniz.",
+        },
       },
     },
     reviews: {
@@ -1732,8 +1825,32 @@ export const translations: Record<Language, TranslationSchema> = {
           },
         ],
         ctaLabel: "Conectar Copy Trading",
+        liveBtnLabel: "Trading en tiempo real",
         disclaimer:
           "Operar en mercados financieros implica riesgo; resultados pasados no garantizan rentabilidad futura. Consulta la conexión por Telegram: @kealem777.",
+        liveModal: {
+          badge: "MONITOREO 24/7 • PRIVACIDAD PROTEGIDA",
+          title: "Trading Algorítmico en Tiempo Real",
+          subtitle:
+            "Robot asesor basado en nuestro indicador propio (6+ años en mercado): ejecución intradía y swing en H4 y H1.",
+          privacyNotice:
+            "Modo privacidad activo: el tamaño del depósito, saldo, importes monetarios, lotaje y detalles técnicos de la cuenta están completamente ocultos.",
+          closeLabel: "Cerrar ventana de estadísticas",
+          connectBtnLabel: "Conectar por Telegram",
+          statusLabel: "Estado",
+          statusValue: "Activo • 24/7",
+          timeframeLabel: "Temporalidades",
+          timeframeValue: "H4 y H1",
+          protectionLabel: "Protección",
+          protectionValue: "Trailing SL + Breakeven",
+          depositLabel: "Escalado",
+          depositValue: "Cualquier depósito",
+          pairsTitle: "Mercados e Instrumentos Monitoreados",
+          pairsNote: "Solo pares (sin lotes ni importes)",
+          pendingWidgetTitle: "Estadística porcentual en sincronización",
+          pendingWidgetDesc:
+            "Este panel muestra únicamente métricas en porcentaje sin revelar depósito, lotes ni tipo de cuenta. Para obtener la estadística completa y conectar tu cuenta, escríbenos por Telegram @kealem777.",
+        },
       },
     },
     reviews: {

@@ -84,3 +84,8 @@
   - **Custom Domain (`public/CNAME`, `siteConfig.ts`, `manifest.json`)**: добавлен `CNAME` (`forextraininglife.pro`), сайт собран без префикса подкорня (`NEXT_PUBLIC_BASE_PATH=""`), `siteConfig.url` и манифест PWA переведены на `https://forextraininglife.pro`.
   - **Поисковая оптимизация (`robots.txt`, `sitemap.xml`, `layout.tsx`)**: прописаны правила для `Googlebot`, `Yandex` (`Clean-param`), `Bingbot`, `DuckDuckBot`, `Applebot`, `TelegramBot`, карта сайта `sitemap.xml` с мультиязычными тегами `hreflang`, `canonical`, `keywords`, `OpenGraph`, `Twitter Card` и микроразметка `JSON-LD` (`Organization` + `WebSite`).
   - **Кэш PWA**: `public/sw.js` обновлён до `ftl-trading-pwa-v19`.
+
+- [x] **Этап 22. Реальные отзывы из Instagram (`v20`) и кнопка «Торговля в реальном времени» (`v21`)**
+  - **Отзывы (`v20`)**: во вкладку текстовых отзывов добавлены 9 реальных отзывов из Instagram Highlights (`ig-review-01..09.jpg`).
+  - **Копи-трейдинг (`SignalsSection.tsx`, `CopyTradingLiveModal.tsx`, `translations.ts`, `siteConfig.ts`)**: под кнопкой «Подключиться к копи-трейдингу (@kealem777)» добавлена зелёная кнопка **«Торговля в реальном времени»** и модальное окно мониторинга 24/7 (`H4 & H1`) с полным скрытием депозита, сумм в `$`, лотов и типа счёта, а также поддержкой `copyTradingWidgetUrl`.
+  - **Кэш PWA**: `public/sw.js` обновлён до `ftl-trading-pwa-v21`.

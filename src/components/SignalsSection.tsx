@@ -15,17 +15,20 @@ import {
   Clock,
   Wallet,
   Lock,
+  Activity,
 } from "lucide-react";
 import { siteConfig, assetPath } from "@/config/siteConfig";
 import { useAppSettings } from "@/context/AppSettingsContext";
 import { getT } from "@/config/translations";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import { AnimatedMetricValue } from "@/components/AnimatedCounter";
+import CopyTradingLiveModal from "@/components/CopyTradingLiveModal";
 
 export default function SignalsSection() {
   const { lang } = useAppSettings();
   const t = getT(lang);
   const [side, setSide] = useState<"buy" | "sell">("buy");
+  const [isLiveModalOpen, setIsLiveModalOpen] = useState(false);
 
   const buySample = siteConfig.services.signals.sampleSignal;
   const sellSample = t.services.signals.sellSample;
@@ -311,18 +314,29 @@ export default function SignalsSection() {
                 </p>
               </div>
 
-              {/* Telegram @kealem777 для подключения копитрейдинга */}
-              <a
-                href={copyTradingHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl border border-sky-500/50 bg-sky-500/15 px-5 text-xs sm:text-sm font-bold text-sky-700 dark:text-[#38BDF8] hover:bg-sky-500 hover:text-[#07090E] transition"
-              >
-                <Send className="h-4 w-4 shrink-0" />
-                <span>
-                  {t.services.copyTrading.ctaLabel} ({siteConfig.socials.telegramCopyTrading.handle})
-                </span>
-              </a>
+              {/* Кнопки действий: Telegram @kealem777 сверху и зелёная кнопка «Торговля в реальном времени» под ней */}
+              <div className="flex flex-col sm:flex-row lg:flex-col shrink-0 gap-2.5 lg:w-80">
+                <a
+                  href={copyTradingHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl border border-sky-500/50 bg-sky-500/15 px-5 text-xs sm:text-sm font-bold text-sky-700 dark:text-[#38BDF8] hover:bg-sky-500 hover:text-[#07090E] transition"
+                >
+                  <Send className="h-4 w-4 shrink-0" />
+                  <span>
+                    {t.services.copyTrading.ctaLabel} ({siteConfig.socials.telegramCopyTrading.handle})
+                  </span>
+                </a>
+
+                <button
+                  type="button"
+                  onClick={() => setIsLiveModalOpen(true)}
+                  className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#00E676] to-[#10B981] px-5 text-xs sm:text-sm font-bold text-[#07090E] shadow-[0_10px_28px_rgba(0,230,118,0.22)] hover:brightness-105 transition cursor-pointer"
+                >
+                  <Activity className="h-4 w-4 shrink-0" />
+                  <span>{t.services.copyTrading.liveBtnLabel}</span>
+                </button>
+              </div>
             </div>
 
             <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -352,6 +366,12 @@ export default function SignalsSection() {
           </div>
         </RevealOnScroll>
       </div>
+
+      <CopyTradingLiveModal
+        isOpen={isLiveModalOpen}
+        onClose={() => setIsLiveModalOpen(false)}
+        connectHref={copyTradingHref}
+      />
     </div>
   );
 }

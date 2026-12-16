@@ -52,6 +52,8 @@ export const siteConfig = {
     },
     // Дополнительная внешняя ссылка на копитрейдинг
     copyTradingExternalUrl: "https://t.me/kealem777",
+    // URL публичного виджета статистики (подключается после верификации без отображения депозита, лотов и типа счёта)
+    copyTradingWidgetUrl: "",
     youtube: {
       label: "YouTube",
       handle: "@forextraininglife",
