@@ -24,6 +24,7 @@ D:\Projects\forex-training-life\
 │   ├── manifest.json                # Манифест PWA (ForexTraining Life / FTL Trading)
 │   ├── sw.js                        # Service Worker для кэширования и офлайн-доступа
 │   ├── logo.png                     # Официальный логотип с YouTube-канала
+│   ├── reviews/                     # Реальные отзывы (text/) и скриншоты сделок/Telegram (screenshots/)
 │   └── icons/
 │       ├── icon-192x192.png         # Иконка PWA 192x192
 │       ├── icon-512x512.png         # Иконка PWA 512x512
@@ -31,6 +32,7 @@ D:\Projects\forex-training-life\
 └── src/
     ├── config/
     │   ├── navigation.ts            # Единая структура разделов и иконок для Header, Sidebar и Footer
+    │   ├── reviewsData.ts           # Данные 4 текстовых отзывов и 6 скриншотов сделок/Telegram
     │   ├── siteConfig.ts            # Единый конфиг: тексты, ссылки, тарифы, видео, showAuthorPhoto: false
     │   └── translations.ts          # Локализация на 4 языка (RU, EN, TR, ES) и базовый список 10 инструментов
     ├── context/

@@ -38,14 +38,14 @@ export default function HeroAnimated({
               initial={prefersReduced ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="inline-flex max-w-full items-center gap-2.5 rounded-full border border-[#D4AF37]/40 bg-white/90 dark:bg-[#0F141F]/90 pl-1.5 pr-3.5 py-1 backdrop-blur-md shadow-sm"
+              className="inline-flex max-w-full items-center gap-2.5 rounded-2xl sm:rounded-full border border-[#D4AF37]/40 bg-white/90 dark:bg-[#0F141F]/90 pl-1.5 pr-3.5 py-1.5 backdrop-blur-md shadow-sm"
             >
               <img
                 src={assetPath("/logo.png")}
                 alt="ForexTraining Life"
                 className="h-6 w-6 rounded-full border border-[#D4AF37]/60 object-cover shrink-0"
               />
-              <span className="font-mono text-[10px] sm:text-[11px] font-bold tracking-[0.14em] text-amber-700 dark:text-[#D4AF37] truncate uppercase">
+              <span className="font-mono text-[11px] sm:text-xs font-semibold leading-snug text-amber-700 dark:text-[#D4AF37]">
                 {t.hero.academyLabel}
               </span>
             </motion.div>

@@ -78,7 +78,7 @@ export const siteConfig = {
 
   // Блок 2: Первый экран (Hero Section)
   hero: {
-    badge: "FOREX & CRYPTO КАНАЛ • 17+ ЛЕТ ОПЫТА",
+    badge: "Forex & Crypto Channel • Trading Community & Signals",
     animatedTitle: "Добро пожаловать на наш сайт ForexTraining Life",
     subtitle:
       "Канал и сообщество неравнодушных к трейдингу людей: торговля на рынках Forex и Криптовалют, системный анализ рыночной структуры и опционов, обучение, ежедневные прогнозы и копи-трейдинг.",

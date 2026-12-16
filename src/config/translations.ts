@@ -282,6 +282,11 @@ export interface TranslationSchema {
     title: string;
     subtitle: string;
     comingSoonTag: string;
+    publishedTag: string;
+    clickToZoom: string;
+    closePreview: string;
+    videoSoonNote: string;
+    storySoonNote: string;
     cards: {
       kind: "text" | "screenshot" | "video" | "story";
       tag: string;
@@ -330,13 +335,13 @@ export const translations: Record<Language, TranslationSchema> = {
   ru: {
     intro: {
       brandName: "ForexTraining Life",
-      academyLabel: "FOREX & CRYPTO КАНАЛ",
+      academyLabel: "Forex & Crypto Channel • Trading Community & Signals",
       slogan: "Торгуй и зарабатывай вместе с нами",
       skip: "Пропустить",
       enterSite: "Перейти на сайт",
     },
     nav: {
-      subtitle: "Forex & Crypto канал",
+      subtitle: "Forex & Crypto Channel",
       about: "О проекте",
       education: "Обучение",
       signals: "Сигналы",
@@ -355,9 +360,9 @@ export const translations: Record<Language, TranslationSchema> = {
       backToTop: "Наверх",
     },
     hero: {
-      badge: "17+ ЛЕТ В РЫНКЕ • XAU/USD • FOREX • CRYPTO",
-      academyLabel: "FOREX & CRYPTO КАНАЛ",
-      welcomeLine: "Канал и сообщество трейдеров • 17+ лет опыта",
+      badge: "Forex & Crypto Channel • Trading Community & Signals",
+      academyLabel: "Forex & Crypto Channel • Trading Community & Signals",
+      welcomeLine: "Forex & Crypto Channel • Сообщество трейдеров • 17+ лет опыта",
       animatedTitle: "ForexTraining Life",
       slogan: "Сообщество людей, неравнодушных к трейдингу",
       subtitle:
@@ -567,36 +572,41 @@ export const translations: Record<Language, TranslationSchema> = {
       badge: "ОТЗЫВЫ И КЕЙСЫ СООБЩЕСТВА",
       title: "Отзывы трейдеров и учеников",
       subtitle:
-        "Раздел спроектирован под четыре формата реальной обратной связи. Мы принципиально не публикуем выдуманные отзывы — первые проверенные материалы появятся здесь по мере поступления.",
-      comingSoonTag: "СЛОТ ГОТОВ • СКОРО",
+        "Реальные текстовые отзывы наших учеников и подписчиков, а также оригинальные скриншоты сделок и переписок из Telegram-канала. Видеоотзывы и подробные истории будут добавляться постепенно.",
+      comingSoonTag: "СКОРО",
+      publishedTag: "ОПУБЛИКОВАНО",
+      clickToZoom: "Нажмите для увеличения",
+      closePreview: "Закрыть",
+      videoSoonNote: "Видеоотзывы участников сейчас монтируются и будут постепенно добавлены в эту вкладку.",
+      storySoonNote: "Развёрнутые кейсы и истории пути наших учеников будут добавляться сюда по мере публикации.",
       cards: [
         {
           kind: "text",
           tag: "ТЕКСТОВЫЕ ОТЗЫВЫ",
           title: "Текстовые отклики участников",
           desc: "Подробные письменные отзывы выпускников программы обучения и подписчиков аналитического канала.",
-          meta: "Формат: текст + профиль",
+          meta: "4 реальных отзыва",
         },
         {
           kind: "screenshot",
           tag: "СКРИНШОТЫ",
           title: "Скриншоты разборов и переписок",
-          desc: "Оригинальные скриншоты отзывов из Telegram-сообщества и графических разборов домашних заданий.",
-          meta: "Формат: медиа-превью",
+          desc: "Оригинальные скриншоты торговых ордеров, разборов и сообщений из Telegram-сообщества.",
+          meta: "6 скриншотов",
         },
         {
           kind: "video",
           tag: "ВИДЕООТЗЫВЫ",
           title: "Видеоотзывы трейдеров",
           desc: "Живые видеокомментарии участников о процессе обучения, дисциплине и применении методологии на практике.",
-          meta: "Формат: видео-карточка",
+          meta: "Добавим постепенно",
         },
         {
           kind: "story",
           tag: "ИСТОРИИ УЧЕНИКОВ",
           title: "Истории пути в трейдинге",
           desc: "Развёрнутые истории развития учеников: от устранения хаотичных входов до системного риск-менеджмента.",
-          meta: "Формат: кейс ученика",
+          meta: "Добавим постепенно",
         },
       ],
       ctaTitle: "Уже учитесь или торгуете с ForexTraining Life?",
@@ -638,7 +648,7 @@ export const translations: Record<Language, TranslationSchema> = {
   en: {
     intro: {
       brandName: "ForexTraining Life",
-      academyLabel: "FOREX & CRYPTO CHANNEL",
+      academyLabel: "Forex & Crypto Channel • Trading Community & Signals",
       slogan: "Trade and earn together with us",
       skip: "Skip",
       enterSite: "Enter Website",
@@ -663,9 +673,9 @@ export const translations: Record<Language, TranslationSchema> = {
       backToTop: "Top",
     },
     hero: {
-      badge: "17+ YEARS IN MARKETS • XAU/USD • FOREX • CRYPTO",
-      academyLabel: "FOREX & CRYPTO CHANNEL",
-      welcomeLine: "Forex & Crypto trading channel & community",
+      badge: "Forex & Crypto Channel • Trading Community & Signals",
+      academyLabel: "Forex & Crypto Channel • Trading Community & Signals",
+      welcomeLine: "Forex & Crypto Channel • Trading Community • 17+ Years",
       animatedTitle: "ForexTraining Life",
       slogan: "A community of people who truly care about trading",
       subtitle:
@@ -875,36 +885,41 @@ export const translations: Record<Language, TranslationSchema> = {
       badge: "COMMUNITY FEEDBACK",
       title: "Trader & Student Reviews",
       subtitle:
-        "Designed for four authentic feedback formats. We never publish fabricated testimonials — verified entries will appear here as they arrive.",
-      comingSoonTag: "SLOT READY • SOON",
+        "Real written reviews from our students and channel subscribers alongside original trade and Telegram screenshots. Video reviews and detailed student stories are being added gradually.",
+      comingSoonTag: "SOON",
+      publishedTag: "VERIFIED",
+      clickToZoom: "Click to enlarge",
+      closePreview: "Close",
+      videoSoonNote: "Video testimonials from our community members are currently being prepared and will appear here soon.",
+      storySoonNote: "Detailed trader progress stories will be added here gradually as they are published.",
       cards: [
         {
           kind: "text",
           tag: "TEXT REVIEWS",
           title: "Written Trader Feedback",
           desc: "Detailed written impressions from course students and subscribers of our trading channel.",
-          meta: "Format: text + profile",
+          meta: "4 real reviews",
         },
         {
           kind: "screenshot",
           tag: "SCREENSHOTS",
           title: "Chart & Chat Screenshots",
-          desc: "Original screenshots of Telegram community feedback and homework chart reviews.",
-          meta: "Format: media preview",
+          desc: "Original screenshots of trade setups, breakdowns, and Telegram community updates.",
+          meta: "6 screenshots",
         },
         {
           kind: "video",
           tag: "VIDEO REVIEWS",
           title: "Video Testimonials",
           desc: "Authentic video feedback from traders sharing their learning experience and risk discipline.",
-          meta: "Format: video card",
+          meta: "Adding gradually",
         },
         {
           kind: "story",
           tag: "STUDENT STORIES",
           title: "Student Progress Stories",
           desc: "In-depth journeys from eliminating chaotic entries to building a systematic trading process.",
-          meta: "Format: student case",
+          meta: "Adding gradually",
         },
       ],
       ctaTitle: "Already studying or trading with ForexTraining Life?",
@@ -946,13 +961,13 @@ export const translations: Record<Language, TranslationSchema> = {
   tr: {
     intro: {
       brandName: "ForexTraining Life",
-      academyLabel: "FOREX VE KRİPTO KANALI",
+      academyLabel: "Forex & Crypto Channel • Trading Community & Signals",
       slogan: "Bizimle birlikte işlem yapın ve kazanın",
       skip: "Geç",
       enterSite: "Siteye Gir",
     },
     nav: {
-      subtitle: "Forex ve Kripto Kanalı",
+      subtitle: "Forex & Crypto Channel",
       about: "Proje",
       education: "Eğitim",
       signals: "Sinyaller",
@@ -971,9 +986,9 @@ export const translations: Record<Language, TranslationSchema> = {
       backToTop: "Yukarı",
     },
     hero: {
-      badge: "17+ YIL DENEYİM • XAU/USD • FOREX • KRİPTO",
-      academyLabel: "FOREX VE KRİPTO KANALI",
-      welcomeLine: "Forex ve Kripto trading kanalı ve topluluğu",
+      badge: "Forex & Crypto Channel • Trading Community & Signals",
+      academyLabel: "Forex & Crypto Channel • Trading Community & Signals",
+      welcomeLine: "Forex & Crypto Channel • Trader Topluluğu • 17+ Yıl",
       animatedTitle: "ForexTraining Life",
       slogan: "Trading'e gönül veren insanların buluştuğu topluluk",
       subtitle:
@@ -1183,36 +1198,41 @@ export const translations: Record<Language, TranslationSchema> = {
       badge: "TOPLULUK GERİ BİLDİRİMLERİ",
       title: "Trader ve Öğrenci Yorumları",
       subtitle:
-        "Dört gerçek geri bildirim formatı için tasarlandı. Kesinlikle sahte yorum yayınlamıyoruz — doğrulanan içerikler geldikçe burada yer alacaktır.",
-      comingSoonTag: "ALAN HAZIR • YAKINDA",
+        "Öğrencilerimizin ve takipçilerimizin gerçek yazılı yorumları ile Telegram kanalımızdan orijinal işlem ve sohbet ekran görüntüleri. Video yorumlar ve hikayeler kademeli olarak eklenecektir.",
+      comingSoonTag: "YAKINDA",
+      publishedTag: "YAYINLANDI",
+      clickToZoom: "Büyütmek için tıklayın",
+      closePreview: "Kapat",
+      videoSoonNote: "Topluluk üyelerimizin video yorumları hazırlanıyor ve yakında bu sekmede yayınlanacaktır.",
+      storySoonNote: "Öğrencilerimizin detaylı gelişim hikayeleri yayınlandıkça buraya eklenecektir.",
       cards: [
         {
           kind: "text",
           tag: "YAZILI YORUMLAR",
           title: "Yazılı Üye Değerlendirmeleri",
           desc: "Eğitim öğrencilerimizin ve analiz kanalı takipçilerinin detaylı yazılı geri bildirimleri.",
-          meta: "Format: metin + profil",
+          meta: "4 gerçek yorum",
         },
         {
           kind: "screenshot",
           tag: "EKRAN GÖRÜNTÜLERİ",
           title: "Grafik ve Sohbet Görüntüleri",
-          desc: "Telegram topluluğundan orijinal mesaj ekran görüntüleri ve ödev grafik incelemeleri.",
-          meta: "Format: medya önizleme",
+          desc: "Telegram topluluğundan orijinal işlem emirleri, analizler ve sohbet ekran görüntüleri.",
+          meta: "6 ekran görüntüsü",
         },
         {
           kind: "video",
           tag: "VİDEO YORUMLAR",
           title: "Video Geri Bildirimler",
           desc: "Eğitim sürecini ve risk disiplinini paylaşan traderların gerçek video yorumları.",
-          meta: "Format: video kartı",
+          meta: "Kademeli eklenecek",
         },
         {
           kind: "story",
           tag: "ÖĞRENCİ HİKAYELERİ",
           title: "Öğrenci Gelişim Hikayeleri",
           desc: "Rastgele işlemlerden sistematik risk yönetimine uzanan öğrenci deneyim hikayeleri.",
-          meta: "Format: öğrenci vakası",
+          meta: "Kademeli eklenecek",
         },
       ],
       ctaTitle: "ForexTraining Life ile eğitim alıyor veya işlem yapıyor musunuz?",
@@ -1254,13 +1274,13 @@ export const translations: Record<Language, TranslationSchema> = {
   es: {
     intro: {
       brandName: "ForexTraining Life",
-      academyLabel: "CANAL DE FOREX Y CRIPTO",
+      academyLabel: "Forex & Crypto Channel • Trading Community & Signals",
       slogan: "Opera y gana junto con nosotros",
       skip: "Saltar",
       enterSite: "Entrar al sitio",
     },
     nav: {
-      subtitle: "Canal de Forex y Cripto",
+      subtitle: "Forex & Crypto Channel",
       about: "Proyecto",
       education: "Formación",
       signals: "Señales",
@@ -1279,9 +1299,9 @@ export const translations: Record<Language, TranslationSchema> = {
       backToTop: "Arriba",
     },
     hero: {
-      badge: "17+ AÑOS EN MERCADOS • XAU/USD • FOREX • CRIPTO",
-      academyLabel: "CANAL DE FOREX Y CRIPTO",
-      welcomeLine: "Canal y comunidad de traders de Forex y Cripto",
+      badge: "Forex & Crypto Channel • Trading Community & Signals",
+      academyLabel: "Forex & Crypto Channel • Trading Community & Signals",
+      welcomeLine: "Forex & Crypto Channel • Comunidad de traders • 17+ años",
       animatedTitle: "ForexTraining Life",
       slogan: "Una comunidad de personas apasionadas por el trading",
       subtitle:
@@ -1491,36 +1511,41 @@ export const translations: Record<Language, TranslationSchema> = {
       badge: "OPINIONES DE LA COMUNIDAD",
       title: "Reseñas de Traders y Alumnos",
       subtitle:
-        "Diseñado para cuatro formatos reales de feedback. Nunca publicamos reseñas inventadas — aquí aparecerán solo testimonios verificados.",
-      comingSoonTag: "ESPACIO LISTO • PRONTO",
+        "Reseñas reales de nuestros alumnos y suscriptores junto con capturas originales de operaciones y mensajes de Telegram. Las video-reseñas e historias se irán añadiendo gradualmente.",
+      comingSoonTag: "PRONTO",
+      publishedTag: "PUBLICADO",
+      clickToZoom: "Haz clic para ampliar",
+      closePreview: "Cerrar",
+      videoSoonNote: "Los testimonios en video de nuestros miembros están en preparación y aparecerán aquí pronto.",
+      storySoonNote: "Las historias completas de progreso de nuestros alumnos se publicarán aquí gradualmente.",
       cards: [
         {
           kind: "text",
           tag: "RESEÑAS DE TEXTO",
           title: "Opiniones escritas de alumnos",
           desc: "Testimonios detallados de participantes del curso y suscriptores del canal.",
-          meta: "Formato: texto + perfil",
+          meta: "4 reseñas reales",
         },
         {
           kind: "screenshot",
           tag: "CAPTURAS",
           title: "Capturas de gráficos y chat",
-          desc: "Capturas reales de comentarios en Telegram y revisiones de tareas sobre gráficos.",
-          meta: "Formato: vista previa",
+          desc: "Capturas reales de órdenes de trading, análisis y conversaciones en Telegram.",
+          meta: "6 capturas",
         },
         {
           kind: "video",
           tag: "VIDEO-RESEÑAS",
           title: "Testimonios en video",
           desc: "Comentarios reales en video sobre el aprendizaje, disciplina y práctica.",
-          meta: "Formato: tarjeta de video",
+          meta: "Próximamente",
         },
         {
           kind: "story",
           tag: "HISTORIAS DE ALUMNOS",
           title: "Historias de evolución",
           desc: "Recorridos reales de alumnos: desde evitar entradas impulsivas hasta operar con gestión de riesgo.",
-          meta: "Formato: caso de alumno",
+          meta: "Próximamente",
         },
       ],
       ctaTitle: "¿Ya operas o te formas con ForexTraining Life?",
