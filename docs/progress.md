@@ -74,3 +74,8 @@
     - Калькулятор лота `TradeSize` получил логотип `/logos/tradesize-logo.webp` и подпись с двумя мини-логотипами: *«Разработка VitaNeX Digital Studio специально для ForexTraining Life»*.
     - Внизу модального окна «Наши продукты» добавлена строка *«Разработка VitaNeX Digital Studio»* с мини-логотипом `/logos/vitanex-studio.jpg`.
   - **Кэш PWA**: `public/sw.js` обновлён до `ftl-trading-pwa-v17`.
+
+- [x] **Этап 20. 3D-эмблема AI-робота VitaNext AI TradeBot и уточнение опыта учителя (`v18`)**
+  - **Hero (`translations.ts`)**: карточка «Опыт учителя» на всех 4 языках обновлена на *«17+ лет реальной торговли. Индикатор 6+ лет»*.
+  - **Окно «Наши продукты» (`ProductsModal.tsx`, `public/logos/`)**: сгенерирована и подключена 3D-эмблема лица AI-робота для `VitaNext AI TradeBot`.
+  - **Кэш PWA**: `public/sw.js` обновлён до `ftl-trading-pwa-v18`.

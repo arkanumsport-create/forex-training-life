@@ -18,58 +18,6 @@ interface ProductsModalProps {
   onClose: () => void;
 }
 
-function RobotCircleEmblem() {
-  return (
-    <div className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-[#38BDF8]/75 bg-gradient-to-br from-[#38BDF8]/25 via-sky-500/10 to-[#0B0E14] shadow-[0_0_26px_rgba(56,189,248,0.4)]">
-      <svg
-        viewBox="0 0 48 48"
-        fill="none"
-        className="h-9 w-9"
-        aria-hidden="true"
-      >
-        <path
-          d="M24 7V13"
-          stroke="#38BDF8"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-        />
-        <circle cx="24" cy="6.5" r="2.3" fill="#00E676" />
-        <rect x="8.5" y="21" width="3.5" height="9" rx="1.5" fill="#38BDF8" />
-        <rect x="36" y="21" width="3.5" height="9" rx="1.5" fill="#38BDF8" />
-        <rect
-          x="12.5"
-          y="13.5"
-          width="23"
-          height="22"
-          rx="6"
-          fill="#0F172A"
-          stroke="#38BDF8"
-          strokeWidth="2.2"
-        />
-        <rect
-          x="16"
-          y="19"
-          width="16"
-          height="7"
-          rx="3"
-          fill="#070B12"
-          stroke="#38BDF8"
-          strokeOpacity="0.45"
-          strokeWidth="1.2"
-        />
-        <circle cx="20.2" cy="22.5" r="2" fill="#00E676" />
-        <circle cx="27.8" cy="22.5" r="2" fill="#38BDF8" />
-        <path
-          d="M18.5 30.5H29.5"
-          stroke="#D4AF37"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-        />
-      </svg>
-    </div>
-  );
-}
-
 export default function ProductsModal({ open, onClose }: ProductsModalProps) {
   const { lang } = useAppSettings();
   const t = getT(lang);
@@ -199,11 +147,17 @@ export default function ProductsModal({ open, onClose }: ProductsModalProps) {
                   </a>
                 </div>
 
-                {/* Продукт 2: VitaNext AI TradeBot */}
+                {/* Продукт 2: VitaNext AI TradeBot с 3D-эмблемой AI-робота */}
                 <div className="flex flex-col justify-between rounded-2xl border border-[#38BDF8]/35 bg-slate-50/90 dark:bg-[#0F141F]/90 p-5 sm:p-6 shadow-xl">
                   <div>
                     <div className="flex items-start gap-4">
-                      <RobotCircleEmblem />
+                      <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full border-2 border-[#38BDF8]/75 bg-[#0B0E14] shadow-[0_0_26px_rgba(56,189,248,0.4)]">
+                        <img
+                          src={assetPath("/logos/vitanext-ai-bot.jpg")}
+                          alt={t.productsModal.bot.name}
+                          className="h-full w-full object-cover"
+                        />
+                      </div>
                       <div className="min-w-0">
                         <span className="inline-block rounded-md border border-[#38BDF8]/35 bg-[#38BDF8]/12 px-2.5 py-0.5 font-mono text-[10px] font-bold text-sky-700 dark:text-[#38BDF8]">
                           {t.productsModal.bot.tag}

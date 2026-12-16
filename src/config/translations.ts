@@ -407,7 +407,7 @@ export const translations: Record<Language, TranslationSchema> = {
       ctaCopyTrading: "Копи-трейдинг",
       highlights: [
         { label: "Фокус рынка", value: "XAU/USD • Forex • Crypto" },
-        { label: "Опыт учителя", value: "17+ лет опыта учителя • Индикатор 6+" },
+        { label: "Опыт учителя", value: "17+ лет реальной торговли. Индикатор 6+ лет" },
         { label: "Сообщество", value: "Обучение • Сигналы • Копи-трейдинг" },
       ],
       quotesPanel: {
@@ -785,7 +785,7 @@ export const translations: Record<Language, TranslationSchema> = {
       ctaCopyTrading: "Copy Trading",
       highlights: [
         { label: "Market Focus", value: "XAU/USD • Forex • Crypto" },
-        { label: "Mentor's Experience", value: "17+ yrs mentor experience • Indicator 6+" },
+        { label: "Mentor's Experience", value: "17+ yrs live trading. Indicator 6+ yrs" },
         { label: "Community", value: "Education • Signals • Copy Trading" },
       ],
       quotesPanel: {
@@ -1163,7 +1163,7 @@ export const translations: Record<Language, TranslationSchema> = {
       ctaCopyTrading: "Kopya İşlem",
       highlights: [
         { label: "Piyasa Odağı", value: "XAU/USD • Forex • Kripto" },
-        { label: "Öğretmen Tecrübesi", value: "17+ yıl öğretmen tecrübesi • İndikatör 6+" },
+        { label: "Öğretmen Tecrübesi", value: "17+ yıl gerçek işlem. İndikatör 6+ yıl" },
         { label: "Topluluk", value: "Eğitim • Sinyaller • Kopya İşlem" },
       ],
       quotesPanel: {
@@ -1541,7 +1541,7 @@ export const translations: Record<Language, TranslationSchema> = {
       ctaCopyTrading: "Copy Trading",
       highlights: [
         { label: "Enfoque de mercado", value: "XAU/USD • Forex • Cripto" },
-        { label: "Experiencia del maestro", value: "17+ años del maestro • Indicador 6+" },
+        { label: "Experiencia del maestro", value: "17+ años de trading real. Indicador 6+ años" },
         { label: "Comunidad", value: "Formación • Señales • Copy Trading" },
       ],
       quotesPanel: {
