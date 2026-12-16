@@ -79,3 +79,8 @@
   - **Hero (`translations.ts`)**: карточка «Опыт учителя» на всех 4 языках обновлена на *«17+ лет реальной торговли. Индикатор 6+ лет»*.
   - **Окно «Наши продукты» (`ProductsModal.tsx`, `public/logos/`)**: сгенерирована и подключена 3D-эмблема лица AI-робота для `VitaNext AI TradeBot`.
   - **Кэш PWA**: `public/sw.js` обновлён до `ftl-trading-pwa-v18`.
+
+- [x] **Этап 21. Привязка домена `forextraininglife.pro` и полное SEO для Google / Яндекс / Bing (`v19`)**
+  - **Custom Domain (`public/CNAME`, `siteConfig.ts`, `manifest.json`)**: добавлен `CNAME` (`forextraininglife.pro`), сайт собран без префикса подкорня (`NEXT_PUBLIC_BASE_PATH=""`), `siteConfig.url` и манифест PWA переведены на `https://forextraininglife.pro`.
+  - **Поисковая оптимизация (`robots.txt`, `sitemap.xml`, `layout.tsx`)**: прописаны правила для `Googlebot`, `Yandex` (`Clean-param`), `Bingbot`, `DuckDuckBot`, `Applebot`, `TelegramBot`, карта сайта `sitemap.xml` с мультиязычными тегами `hreflang`, `canonical`, `keywords`, `OpenGraph`, `Twitter Card` и микроразметка `JSON-LD` (`Organization` + `WebSite`).
+  - **Кэш PWA**: `public/sw.js` обновлён до `ftl-trading-pwa-v19`.

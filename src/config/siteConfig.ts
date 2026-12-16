@@ -22,7 +22,7 @@ export const siteConfig = {
   tagline: "Forex & Crypto Channel • Trading Community & Signals",
   description:
     "Профессиональный трейдинг на рынках Forex и Криптовалют. Системный анализ рынка, работа с золотом XAU/USD, обучение осознанной торговле и ежедневные торговые сигналы.",
-  url: "https://arkanumsport-create.github.io/forex-training-life",
+  url: "https://forextraininglife.pro",
 
   // Флаги управления блоками (легкое включение/отключение без правки кода)
   features: {

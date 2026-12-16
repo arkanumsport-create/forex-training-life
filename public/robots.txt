@@ -1,3 +1,27 @@
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+
+User-agent: Yandex
+Allow: /
+Disallow: /api/
+Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&fbclid&gclid&yclid&bqrl /
+
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /api/
+
+User-agent: Applebot
+Allow: /
+Disallow: /api/
+
+User-agent: TelegramBot
+Allow: /
+
 User-agent: *
 Allow: /
 Disallow: /api/
@@ -23,3 +47,6 @@ Disallow: /
 
 User-agent: BLEXBot
 Disallow: /
+
+Host: https://forextraininglife.pro
+Sitemap: https://forextraininglife.pro/sitemap.xml

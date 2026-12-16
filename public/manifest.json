@@ -1,9 +1,10 @@
 {
+  "id": "https://forextraininglife.pro/",
   "name": "ForexTraining Life",
   "short_name": "FTL Trading",
   "description": "ForexTraining Life — Профессиональный трейдинг на рынках Forex и Криптовалют, обучение, обзоры рынка и сигналы.",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#07090E",
@@ -12,19 +13,19 @@
   "categories": ["finance", "education", "business"],
   "icons": [
     {
-      "src": "icons/icon-192x192.png",
+      "src": "/icons/icon-192x192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "icons/icon-512x512.png",
+      "src": "/icons/icon-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "icons/apple-touch-icon.png",
+      "src": "/icons/apple-touch-icon.png",
       "sizes": "180x180",
       "type": "image/png",
       "purpose": "any"
