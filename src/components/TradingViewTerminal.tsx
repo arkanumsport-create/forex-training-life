@@ -148,7 +148,7 @@ export default function TradingViewTerminal({
               </a>
             </div>
 
-            {/* Переключатель инструментов (5 Forex + 5 Crypto) */}
+            {/* Переключатель инструментов (5 Forex + 5 Crypto + 6 US Stocks) */}
             <div className="mt-4 flex flex-wrap items-center gap-2">
               <span className="mr-1 text-xs font-semibold text-slate-500 dark:text-slate-400">
                 {t.liveCharts.selectPairLabel}

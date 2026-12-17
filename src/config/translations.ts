@@ -4,7 +4,7 @@ export interface MarketQuote {
   symbol: string;
   tvSymbol: string;
   label: string;
-  category: "forex" | "crypto";
+  category: "forex" | "crypto" | "stocks";
   price: string;
   change: string;
   isPositive: boolean;
@@ -12,7 +12,7 @@ export interface MarketQuote {
   isGold?: boolean;
 }
 
-// 10 инструментов: 5 Forex/Gold + 5 Crypto со ссылками на TradingView
+// 16 инструментов: 5 Forex/Gold + 5 Crypto + 6 US Stocks со ссылками на TradingView
 export const MARKET_QUOTES: MarketQuote[] = [
   {
     symbol: "XAU/USD",
@@ -115,6 +115,66 @@ export const MARKET_QUOTES: MarketQuote[] = [
     isPositive: false,
     tvUrl: "https://www.tradingview.com/chart/?symbol=BINANCE:BNBUSDT",
   },
+  {
+    symbol: "AAPL",
+    tvSymbol: "NASDAQ:AAPL",
+    label: "Apple Inc.",
+    category: "stocks",
+    price: "228.50",
+    change: "+1.15%",
+    isPositive: true,
+    tvUrl: "https://www.tradingview.com/chart/?symbol=NASDAQ:AAPL",
+  },
+  {
+    symbol: "NVDA",
+    tvSymbol: "NASDAQ:NVDA",
+    label: "NVIDIA Corp.",
+    category: "stocks",
+    price: "138.90",
+    change: "+2.40%",
+    isPositive: true,
+    tvUrl: "https://www.tradingview.com/chart/?symbol=NASDAQ:NVDA",
+  },
+  {
+    symbol: "IBM",
+    tvSymbol: "NYSE:IBM",
+    label: "IBM Corp.",
+    category: "stocks",
+    price: "224.30",
+    change: "+0.65%",
+    isPositive: true,
+    tvUrl: "https://www.tradingview.com/chart/?symbol=NYSE:IBM",
+  },
+  {
+    symbol: "AMZN",
+    tvSymbol: "NASDAQ:AMZN",
+    label: "Amazon.com",
+    category: "stocks",
+    price: "212.40",
+    change: "+1.08%",
+    isPositive: true,
+    tvUrl: "https://www.tradingview.com/chart/?symbol=NASDAQ:AMZN",
+  },
+  {
+    symbol: "AMD",
+    tvSymbol: "NASDAQ:AMD",
+    label: "AMD Inc.",
+    category: "stocks",
+    price: "142.10",
+    change: "-0.42%",
+    isPositive: false,
+    tvUrl: "https://www.tradingview.com/chart/?symbol=NASDAQ:AMD",
+  },
+  {
+    symbol: "INTC",
+    tvSymbol: "NASDAQ:INTC",
+    label: "Intel Corp.",
+    category: "stocks",
+    price: "24.85",
+    change: "+0.82%",
+    isPositive: true,
+    tvUrl: "https://www.tradingview.com/chart/?symbol=NASDAQ:INTC",
+  },
 ];
 
 export interface TranslationSchema {
@@ -163,6 +223,9 @@ export interface TranslationSchema {
       tabAll: string;
       tabForex: string;
       tabCrypto: string;
+      tabStocks: string;
+      calendarBtn: string;
+      calculatorBtn: string;
       viewChart: string;
       openTradingView: string;
       footerNote: string;
@@ -175,6 +238,20 @@ export interface TranslationSchema {
       overviewForex: string;
       overviewCrypto: string;
       advancingLabel: string;
+      calendarModal: {
+        badge: string;
+        title: string;
+        subtitle: string;
+        refreshBtn: string;
+        updatedPrefix: string;
+        autoRefreshNote: string;
+        filterAll: string;
+        filterHigh: string;
+        filterMedium: string;
+        filterLow: string;
+        closeBtn: string;
+        legendNote: string;
+      };
     };
   };
   liveCharts: {
@@ -421,11 +498,14 @@ export const translations: Record<Language, TranslationSchema> = {
       ],
       quotesPanel: {
         title: "Рыночные котировки",
-        subtitle: "5 Forex инструментов + 5 Криптовалют • TradingView",
+        subtitle: "5 Forex • 5 Крипто • 6 Акций США • TradingView",
         liveBadge: "TRADINGVIEW",
-        tabAll: "Все (10)",
+        tabAll: "Все (16)",
         tabForex: "Forex (5)",
         tabCrypto: "Crypto (5)",
+        tabStocks: "Акции (6)",
+        calendarBtn: "Календарь",
+        calculatorBtn: "Калькулятор лота",
         viewChart: "График",
         openTradingView: "Открыть в TradingView",
         footerNote:
@@ -439,6 +519,20 @@ export const translations: Record<Language, TranslationSchema> = {
         overviewForex: "Forex + Золото",
         overviewCrypto: "Crypto рынок",
         advancingLabel: "в росте",
+        calendarModal: {
+          badge: "РЕАЛЬНОЕ ВРЕМЯ • ЭКОНОМИЧЕСКИЙ КАЛЕНДАРЬ",
+          title: "Экономический календарь и новости рынка",
+          subtitle: "Ключевые макроэкономические события в реальном времени прямо внутри сайта без сторонних переходов.",
+          refreshBtn: "Обновить",
+          updatedPrefix: "Обновлено:",
+          autoRefreshNote: "Автообновление каждые 5 мин",
+          filterAll: "Все новости",
+          filterHigh: "Высокая важность",
+          filterMedium: "Средняя важность",
+          filterLow: "Слабая важность",
+          closeBtn: "Закрыть",
+          legendNote: "3 бычка — сильное влияние • 2 бычка — среднее влияние • 1 бычок — слабое влияние",
+        },
       },
     },
     liveCharts: {
@@ -809,11 +903,14 @@ export const translations: Record<Language, TranslationSchema> = {
       ],
       quotesPanel: {
         title: "Market Quotes",
-        subtitle: "5 Major Forex Pairs + 5 Cryptocurrencies • TradingView",
+        subtitle: "5 Forex • 5 Crypto • 6 US Stocks • TradingView",
         liveBadge: "TRADINGVIEW",
-        tabAll: "All (10)",
+        tabAll: "All (16)",
         tabForex: "Forex (5)",
         tabCrypto: "Crypto (5)",
+        tabStocks: "Stocks (6)",
+        calendarBtn: "Calendar",
+        calculatorBtn: "Lot Calculator",
         viewChart: "Chart",
         openTradingView: "Open in TradingView",
         footerNote:
@@ -827,6 +924,20 @@ export const translations: Record<Language, TranslationSchema> = {
         overviewForex: "Forex + Gold",
         overviewCrypto: "Crypto Market",
         advancingLabel: "advancing",
+        calendarModal: {
+          badge: "REAL-TIME • ECONOMIC CALENDAR",
+          title: "Economic Calendar & Market Events",
+          subtitle: "Live macroeconomic releases and volatility triggers directly on-site without external redirects.",
+          refreshBtn: "Refresh",
+          updatedPrefix: "Updated:",
+          autoRefreshNote: "Auto-refresh every 5 min",
+          filterAll: "All Events",
+          filterHigh: "High Impact",
+          filterMedium: "Medium Impact",
+          filterLow: "Low Impact",
+          closeBtn: "Close",
+          legendNote: "3 Bulls — high impact • 2 Bulls — medium impact • 1 Bull — low impact",
+        },
       },
     },
     liveCharts: {
@@ -1197,11 +1308,14 @@ export const translations: Record<Language, TranslationSchema> = {
       ],
       quotesPanel: {
         title: "Piyasa Kurları",
-        subtitle: "5 Ana Forex Paritesi + 5 Kripto Para • TradingView",
+        subtitle: "5 Forex • 5 Kripto • 6 ABD Hissesi • TradingView",
         liveBadge: "TRADINGVIEW",
-        tabAll: "Tümü (10)",
+        tabAll: "Tümü (16)",
         tabForex: "Forex (5)",
         tabCrypto: "Kripto (5)",
+        tabStocks: "Hisseler (6)",
+        calendarBtn: "Takvim",
+        calculatorBtn: "Lot Hesaplayıcı",
         viewChart: "Grafik",
         openTradingView: "TradingView'da Aç",
         footerNote:
@@ -1215,6 +1329,20 @@ export const translations: Record<Language, TranslationSchema> = {
         overviewForex: "Forex + Altın",
         overviewCrypto: "Kripto Piyasası",
         advancingLabel: "yükselişte",
+        calendarModal: {
+          badge: "GERÇEK ZAMANLI • EKONOMİK TAKVİM",
+          title: "Ekonomik Takvim ve Piyasa Haberleri",
+          subtitle: "Dış sitelere yönlendirme olmadan anlık makroekonomik gelişmeler doğrudan sitede.",
+          refreshBtn: "Yenile",
+          updatedPrefix: "Güncelleme:",
+          autoRefreshNote: "5 dakikada bir otomatik yenileme",
+          filterAll: "Tüm Haberler",
+          filterHigh: "Yüksek Önem",
+          filterMedium: "Orta Önem",
+          filterLow: "Düşük Önem",
+          closeBtn: "Kapat",
+          legendNote: "3 Boğa — yüksek etki • 2 Boğa — orta etki • 1 Boğa — düşük etki",
+        },
       },
     },
     liveCharts: {
@@ -1585,11 +1713,14 @@ export const translations: Record<Language, TranslationSchema> = {
       ],
       quotesPanel: {
         title: "Cotizaciones del Mercado",
-        subtitle: "5 Pares Forex + 5 Criptomonedas • TradingView",
+        subtitle: "5 Forex • 5 Cripto • 6 Acciones EE. UU. • TradingView",
         liveBadge: "TRADINGVIEW",
-        tabAll: "Todos (10)",
+        tabAll: "Todos (16)",
         tabForex: "Forex (5)",
         tabCrypto: "Cripto (5)",
+        tabStocks: "Acciones (6)",
+        calendarBtn: "Calendario",
+        calculatorBtn: "Calculadora de Lote",
         viewChart: "Gráfico",
         openTradingView: "Abrir en TradingView",
         footerNote:
@@ -1603,6 +1734,20 @@ export const translations: Record<Language, TranslationSchema> = {
         overviewForex: "Forex + Oro",
         overviewCrypto: "Mercado Cripto",
         advancingLabel: "al alza",
+        calendarModal: {
+          badge: "TIEMPO REAL • CALENDARIO ECONÓMICO",
+          title: "Calendario Económico en Tiempo Real",
+          subtitle: "Eventos macroeconómicos clave directamente en el sitio sin redirecciones externas.",
+          refreshBtn: "Actualizar",
+          updatedPrefix: "Actualizado:",
+          autoRefreshNote: "Actualización automática cada 5 min",
+          filterAll: "Todos",
+          filterHigh: "Alta importancia",
+          filterMedium: "Importancia media",
+          filterLow: "Baja importancia",
+          closeBtn: "Cerrar",
+          legendNote: "3 Toros — impacto alto • 2 Toros — impacto medio • 1 Toro — impacto bajo",
+        },
       },
     },
     liveCharts: {
