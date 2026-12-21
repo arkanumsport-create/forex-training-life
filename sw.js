@@ -1,4 +1,4 @@
-const CACHE_NAME = "ftl-trading-pwa-v23";
+const CACHE_NAME = "ftl-trading-pwa-v24";
 const RELATIVE_ASSETS = [
   "./",
   "manifest.json",
@@ -6,7 +6,8 @@ const RELATIVE_ASSETS = [
   "favicon.png",
   "icons/icon-192x192.png",
   "icons/icon-512x512.png",
-  "icons/apple-touch-icon.png"
+  "icons/apple-touch-icon.png",
+  "icons/bull-head.png"
 ];
 
 self.addEventListener("install", (event) => {
