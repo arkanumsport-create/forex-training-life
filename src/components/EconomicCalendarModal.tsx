@@ -1,12 +1,40 @@
 "use client";
 
-import React, { useEffect, useRef, useState, useCallback } from "react";
+import React, { useEffect, useRef, useState, useCallback, useMemo } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { CalendarDays, RefreshCw, X, Activity } from "lucide-react";
-import { useAppSettings } from "@/context/AppSettingsContext";
+import {
+  CalendarDays,
+  RefreshCw,
+  X,
+  Activity,
+  ExternalLink,
+  Newspaper,
+  LayoutGrid,
+} from "lucide-react";
+import { assetPath } from "@/config/siteConfig";
+import { useAppSettings, type Language } from "@/context/AppSettingsContext";
 import { getT } from "@/config/translations";
 
 type ImpactLevel = "all" | "high" | "medium" | "low";
+type CalendarTabMode = "events" | "widget";
+
+interface RawCalendarEvent {
+  id: string;
+  eventId?: string;
+  time: string;
+  countryCode?: string;
+  currency?: string;
+  name: string;
+  importance?: string;
+  unit?: string | null;
+  multiplier?: string | null;
+  digits?: number | null;
+  actual?: number | null;
+  forecast?: number | null;
+  previous?: number | null;
+  sourceUrl?: string | null;
+}
 
 const IMPACT_MAP: Record<ImpactLevel, string> = {
   all: "-1,0,1",
@@ -15,33 +43,87 @@ const IMPACT_MAP: Record<ImpactLevel, string> = {
   low: "-1",
 };
 
-function BullIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
+const CALENDAR_API_URL =
+  "https://biquote.io/api/calendar?countries=US,EU,GB,JP,CH,CA,AU,NZ,CN";
+
+const LOCALE_MAP: Record<Language, string> = {
+  ru: "ru-RU",
+  en: "en-US",
+  tr: "tr-TR",
+  es: "es-ES",
+};
+
+function BullIcon({ className = "h-4 w-4" }: { className?: string }) {
+  const src = assetPath("/icons/bull-head.png");
   return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="currentColor"
+    <span
       aria-hidden="true"
-      className={className}
-    >
-      <path d="M4.2 4.5C3.5 6.4 4.1 8.5 5.6 9.8L6.6 10.7C6.2 11.7 6 12.8 6 14c0 3.3 2.7 6 6 6s6-2.7 6-6c0-1.2-.2-2.3-.6-3.3l1-.9c1.5-1.3 2.1-3.4 1.4-5.3-.2-.5-.8-.5-1.1-.1-.7 1-1.7 1.8-3 2.1-.9-.3-1.8-.5-2.7-.5h-2c-.9 0-1.8.2-2.7.5-1.3-.3-2.3-1.1-3-2.1-.3-.4-.9-.4-1.1.1ZM9.5 13a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Zm5 0a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Zm-4 4.2c.5-.4 1-.6 1.5-.6s1 .2 1.5.6a.7.7 0 0 1-.4 1.2h-2.2a.7.7 0 0 1-.4-1.2Z" />
-    </svg>
+      className={`inline-block shrink-0 bg-current ${className}`}
+      style={{
+        WebkitMaskImage: `url(${src})`,
+        maskImage: `url(${src})`,
+        WebkitMaskRepeat: "no-repeat",
+        maskRepeat: "no-repeat",
+        WebkitMaskPosition: "center",
+        maskPosition: "center",
+        WebkitMaskSize: "contain",
+        maskSize: "contain",
+      }}
+    />
   );
 }
 
 function BullRating({
   count,
   colorClass,
+  sizeClass = "h-4 w-4",
 }: {
   count: 1 | 2 | 3;
   colorClass: string;
+  sizeClass?: string;
 }) {
   return (
     <span className={`inline-flex items-center gap-0.5 ${colorClass}`}>
       {Array.from({ length: count }).map((_, idx) => (
-        <BullIcon key={idx} className="h-3.5 w-3.5 shrink-0" />
+        <BullIcon key={idx} className={`${sizeClass} shrink-0`} />
       ))}
     </span>
   );
+}
+
+function normalizeImportance(imp?: string): "high" | "medium" | "low" {
+  if (imp === "high") return "high";
+  if (imp === "medium") return "medium";
+  return "low";
+}
+
+function formatMetric(
+  value: number | null | undefined,
+  unit?: string | null,
+  multiplier?: string | null,
+  digits?: number | null
+): string {
+  if (value === null || value === undefined || Number.isNaN(value)) return "—";
+
+  const decimals =
+    typeof digits === "number" && digits >= 0 && digits <= 4
+      ? digits
+      : Number.isInteger(value)
+      ? 0
+      : 2;
+
+  let formatted = value.toFixed(decimals);
+  if (multiplier === "thousands") formatted += "K";
+  else if (multiplier === "millions") formatted += "M";
+  else if (multiplier === "billions") formatted += "B";
+
+  if (unit === "percent") formatted += "%";
+  return formatted;
+}
+
+function buildNewsSearchUrl(ev: RawCalendarEvent, lang: Language): string {
+  const q = `${ev.currency || ev.countryCode || ""} ${ev.name}`.trim();
+  return `https://www.google.com/search?q=${encodeURIComponent(q)}&tbm=nws&hl=${lang}`;
 }
 
 export default function EconomicCalendarModal({
@@ -55,11 +137,22 @@ export default function EconomicCalendarModal({
   const t = getT(lang);
   const cm = t.hero.quotesPanel.calendarModal;
 
+  const [mounted, setMounted] = useState(false);
+  const [viewMode, setViewMode] = useState<CalendarTabMode>("events");
   const [impact, setImpact] = useState<ImpactLevel>("all");
+  const [currencyFilter, setCurrencyFilter] = useState<string>("ALL");
   const [refreshTick, setRefreshTick] = useState(0);
   const [lastUpdated, setLastUpdated] = useState<string>("");
 
-  const containerRef = useRef<HTMLDivElement | null>(null);
+  const [events, setEvents] = useState<RawCalendarEvent[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [fetchError, setFetchError] = useState(false);
+
+  const widgetContainerRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const formatNow = useCallback(() => {
     try {
@@ -78,6 +171,7 @@ export default function EconomicCalendarModal({
     setLastUpdated(formatNow());
   }, [formatNow]);
 
+  // Автообновление каждые 5 минут пока окно открыто
   useEffect(() => {
     if (!isOpen) return;
     setLastUpdated(formatNow());
@@ -88,6 +182,47 @@ export default function EconomicCalendarModal({
     return () => window.clearInterval(timer);
   }, [isOpen, formatNow]);
 
+  // Загрузка живых событий с кликабельными ссылками (с мягким переходом на виджет при сбое)
+  useEffect(() => {
+    if (!isOpen) return;
+    let cancelled = false;
+    const controller = new AbortController();
+
+    async function loadEvents() {
+      setIsLoading(true);
+      setFetchError(false);
+      try {
+        const res = await fetch(CALENDAR_API_URL, {
+          signal: controller.signal,
+          cache: "no-store",
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const raw = (await res.json()) as RawCalendarEvent[];
+        if (!cancelled && Array.isArray(raw)) {
+          const sorted = [...raw].sort(
+            (a, b) => new Date(a.time).getTime() - new Date(b.time).getTime()
+          );
+          setEvents(sorted);
+        }
+      } catch {
+        if (!cancelled && !controller.signal.aborted) {
+          setFetchError(true);
+        }
+      } finally {
+        if (!cancelled) {
+          setIsLoading(false);
+        }
+      }
+    }
+
+    loadEvents();
+    return () => {
+      cancelled = true;
+      controller.abort();
+    };
+  }, [isOpen, refreshTick]);
+
+  // Блокировка скролла и закрытие по Escape
   useEffect(() => {
     if (!isOpen) {
       document.body.style.overflow = "";
@@ -105,9 +240,10 @@ export default function EconomicCalendarModal({
     };
   }, [isOpen, onClose]);
 
+  // Виджет TradingView (по желанию во 2-й вкладке или как резерв)
   useEffect(() => {
-    if (!isOpen) return;
-    const container = containerRef.current;
+    if (!isOpen || (viewMode !== "widget" && !fetchError)) return;
+    const container = widgetContainerRef.current;
     if (!container) return;
 
     container.innerHTML = "";
@@ -136,9 +272,52 @@ export default function EconomicCalendarModal({
     return () => {
       container.innerHTML = "";
     };
-  }, [isOpen, theme, lang, impact, refreshTick]);
+  }, [isOpen, viewMode, fetchError, theme, lang, impact, refreshTick]);
 
-  return (
+  const currencies = useMemo(() => {
+    const set = new Set<string>();
+    events.forEach((ev) => {
+      if (ev.currency) set.add(ev.currency);
+    });
+    return ["ALL", ...Array.from(set)];
+  }, [events]);
+
+  const filteredEvents = useMemo(() => {
+    return events.filter((ev) => {
+      const imp = normalizeImportance(ev.importance);
+      if (impact !== "all" && imp !== impact) return false;
+      if (currencyFilter !== "ALL" && ev.currency !== currencyFilter) return false;
+      return true;
+    });
+  }, [events, impact, currencyFilter]);
+
+  const groupedEvents = useMemo(() => {
+    const groups: { dateLabel: string; items: RawCalendarEvent[] }[] = [];
+    const map = new Map<string, RawCalendarEvent[]>();
+
+    filteredEvents.forEach((ev) => {
+      const dt = new Date(ev.time);
+      const label = Number.isNaN(dt.getTime())
+        ? ev.time
+        : dt.toLocaleDateString(LOCALE_MAP[lang], {
+            weekday: "short",
+            day: "numeric",
+            month: "long",
+          });
+      if (!map.has(label)) {
+        const list: RawCalendarEvent[] = [];
+        map.set(label, list);
+        groups.push({ dateLabel: label, items: list });
+      }
+      map.get(label)!.push(ev);
+    });
+
+    return groups;
+  }, [filteredEvents, lang]);
+
+  if (!mounted) return null;
+
+  const modalContent = (
     <AnimatePresence>
       {isOpen && (
         <motion.div
@@ -147,9 +326,9 @@ export default function EconomicCalendarModal({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
           onClick={onClose}
-          className="fixed inset-0 z-[155] flex items-center justify-center bg-black/80 backdrop-blur-md p-2.5 sm:p-6"
+          className="fixed inset-0 z-[200] flex items-start sm:items-center justify-center bg-black/80 backdrop-blur-md px-2.5 sm:px-6 pb-4"
           style={{
-            paddingTop: "max(16px, env(safe-area-inset-top))",
+            paddingTop: "max(84px, calc(env(safe-area-inset-top) + 74px))",
             paddingBottom: "max(16px, env(safe-area-inset-bottom))",
             paddingLeft: "max(12px, env(safe-area-inset-left))",
             paddingRight: "max(12px, env(safe-area-inset-right))",
@@ -164,7 +343,7 @@ export default function EconomicCalendarModal({
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative flex h-[88dvh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-slate-200 dark:border-white/15 bg-white dark:bg-[#0B0E14] text-slate-900 dark:text-slate-100 shadow-2xl"
+            className="relative flex h-[calc(100dvh-106px)] sm:h-[82dvh] max-h-[780px] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-slate-200 dark:border-white/15 bg-white dark:bg-[#0B0E14] text-slate-900 dark:text-slate-100 shadow-2xl"
           >
             {/* Шапка календаря */}
             <div className="border-b border-slate-200 dark:border-white/10 px-4 py-3.5 sm:px-6 sm:py-4">
@@ -198,7 +377,11 @@ export default function EconomicCalendarModal({
                     onClick={triggerRefresh}
                     className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-amber-500/40 bg-amber-500/12 px-3 text-xs font-bold text-amber-800 dark:text-[#F5B041] hover:bg-[#F59E0B] hover:text-white transition cursor-pointer"
                   >
-                    <RefreshCw className="h-3.5 w-3.5 shrink-0" />
+                    <RefreshCw
+                      className={`h-3.5 w-3.5 shrink-0 ${
+                        isLoading ? "animate-spin" : ""
+                      }`}
+                    />
                     <span className="hidden sm:inline">{cm.refreshBtn}</span>
                   </button>
 
@@ -217,7 +400,7 @@ export default function EconomicCalendarModal({
                 {cm.subtitle}
               </p>
 
-              {/* Фильтр важности: 3 бычка / 2 бычка / 1 бычок */}
+              {/* Фильтры важности (с новой головой быка) + переключение режима */}
               <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                   <button
@@ -281,26 +464,236 @@ export default function EconomicCalendarModal({
                   </button>
                 </div>
 
-                {lastUpdated && (
-                  <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
-                    {cm.updatedPrefix} {lastUpdated} • {cm.autoRefreshNote}
-                  </span>
-                )}
+                <div className="flex flex-wrap items-center gap-2">
+                  {!fetchError && (
+                    <div className="inline-flex rounded-xl border border-slate-200 dark:border-white/12 bg-slate-100 dark:bg-[#141A26] p-0.5">
+                      <button
+                        type="button"
+                        onClick={() => setViewMode("events")}
+                        className={`inline-flex h-7 items-center gap-1 rounded-lg px-2.5 text-[11px] font-bold transition cursor-pointer ${
+                          viewMode === "events"
+                            ? "bg-white dark:bg-[#0B0E14] text-slate-900 dark:text-white shadow-sm"
+                            : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                        }`}
+                      >
+                        <Newspaper className="h-3 w-3" />
+                        <span>{cm.viewFeedTab}</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setViewMode("widget")}
+                        className={`inline-flex h-7 items-center gap-1 rounded-lg px-2.5 text-[11px] font-bold transition cursor-pointer ${
+                          viewMode === "widget"
+                            ? "bg-white dark:bg-[#0B0E14] text-slate-900 dark:text-white shadow-sm"
+                            : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                        }`}
+                      >
+                        <LayoutGrid className="h-3 w-3" />
+                        <span>{cm.viewWidgetTab}</span>
+                      </button>
+                    </div>
+                  )}
+
+                  {lastUpdated && (
+                    <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                      {cm.updatedPrefix} {lastUpdated}
+                    </span>
+                  )}
+                </div>
               </div>
+
+              {/* Быстрый фильтр по валютам в ленте новостей */}
+              {viewMode === "events" && !fetchError && currencies.length > 2 && (
+                <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+                  {currencies.map((cur) => (
+                    <button
+                      key={cur}
+                      type="button"
+                      onClick={() => setCurrencyFilter(cur)}
+                      className={`rounded-lg px-2 py-0.5 font-mono text-[11px] font-bold transition cursor-pointer border ${
+                        currencyFilter === cur
+                          ? "border-amber-500 bg-amber-500/18 text-amber-800 dark:text-[#F5B041]"
+                          : "border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#111622] text-slate-600 dark:text-slate-300 hover:border-amber-400/60"
+                      }`}
+                    >
+                      {cur}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
 
-            {/* Область реального экономического календаря (без внешних переходов) */}
-            <div className="relative flex-1 overflow-hidden p-3 sm:p-4 bg-slate-50 dark:bg-[#07090E]">
-              <div className="h-full w-full overflow-hidden rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#131722]">
-                <div
-                  ref={containerRef}
-                  className="tradingview-widget-container w-full"
-                  style={{ height: "calc(100% + 36px)" }}
-                />
-              </div>
+            {/* Основная область календаря */}
+            <div className="relative flex-1 overflow-y-auto p-3 sm:p-4 bg-slate-50 dark:bg-[#07090E]">
+              {viewMode === "widget" || fetchError ? (
+                <div className="h-full min-h-[420px] w-full overflow-hidden rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#131722]">
+                  <div
+                    ref={widgetContainerRef}
+                    className="tradingview-widget-container w-full"
+                    style={{ height: "calc(100% + 36px)" }}
+                  />
+                </div>
+              ) : isLoading && events.length === 0 ? (
+                <div className="flex h-full min-h-[280px] items-center justify-center text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                  {cm.loadingText}
+                </div>
+              ) : groupedEvents.length === 0 ? (
+                <div className="flex h-full min-h-[280px] items-center justify-center text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                  {cm.emptyText}
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  {groupedEvents.map((group) => (
+                    <div
+                      key={group.dateLabel}
+                      className="overflow-hidden rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111622] shadow-sm"
+                    >
+                      <div className="border-b border-slate-200 dark:border-white/10 bg-slate-100/80 dark:bg-[#161D2D] px-4 py-2 font-heading text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">
+                        {group.dateLabel}
+                      </div>
+
+                      <div className="overflow-x-auto">
+                        <table className="w-full text-left text-xs">
+                          <thead className="border-b border-slate-200/80 dark:border-white/8 text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                            <tr>
+                              <th className="py-2 pl-4 pr-2 whitespace-nowrap">{cm.colTime}</th>
+                              <th className="py-2 px-2 whitespace-nowrap">{cm.colCurrency}</th>
+                              <th className="py-2 px-2 whitespace-nowrap">{cm.colImpact}</th>
+                              <th className="py-2 px-2">{cm.colEvent}</th>
+                              <th className="py-2 px-2 text-right whitespace-nowrap">{cm.colActual}</th>
+                              <th className="py-2 px-2 text-right whitespace-nowrap">{cm.colForecast}</th>
+                              <th className="py-2 pl-2 pr-4 text-right whitespace-nowrap">{cm.colPrevious}</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-slate-200/70 dark:divide-white/8">
+                            {group.items.map((ev) => {
+                              const imp = normalizeImportance(ev.importance);
+                              const bullCount: 1 | 2 | 3 =
+                                imp === "high" ? 3 : imp === "medium" ? 2 : 1;
+                              const bullColor =
+                                imp === "high"
+                                  ? "text-rose-600 dark:text-[#FF3D57]"
+                                  : imp === "medium"
+                                  ? "text-amber-600 dark:text-[#F5B041]"
+                                  : "text-slate-500 dark:text-slate-300";
+
+                              const dt = new Date(ev.time);
+                              const timeStr = Number.isNaN(dt.getTime())
+                                ? "—"
+                                : dt.toLocaleTimeString(LOCALE_MAP[lang], {
+                                    hour: "2-digit",
+                                    minute: "2-digit",
+                                  });
+
+                              const actualStr = formatMetric(
+                                ev.actual,
+                                ev.unit,
+                                ev.multiplier,
+                                ev.digits
+                              );
+                              const forecastStr = formatMetric(
+                                ev.forecast,
+                                ev.unit,
+                                ev.multiplier,
+                                ev.digits
+                              );
+                              const prevStr = formatMetric(
+                                ev.previous,
+                                ev.unit,
+                                ev.multiplier,
+                                ev.digits
+                              );
+
+                              const newsUrl = buildNewsSearchUrl(ev, lang);
+
+                              const actualBetter =
+                                ev.actual !== null &&
+                                ev.actual !== undefined &&
+                                ev.forecast !== null &&
+                                ev.forecast !== undefined &&
+                                ev.actual > ev.forecast;
+                              const actualWorse =
+                                ev.actual !== null &&
+                                ev.actual !== undefined &&
+                                ev.forecast !== null &&
+                                ev.forecast !== undefined &&
+                                ev.actual < ev.forecast;
+
+                              return (
+                                <tr
+                                  key={ev.id}
+                                  className="hover:bg-slate-50/90 dark:hover:bg-white/[0.04] transition-colors"
+                                >
+                                  <td className="py-2.5 pl-4 pr-2 font-mono text-[11px] font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                                    {timeStr}
+                                  </td>
+                                  <td className="py-2.5 px-2 whitespace-nowrap">
+                                    <span className="inline-flex rounded-md border border-slate-200 dark:border-white/12 bg-slate-100 dark:bg-white/6 px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-800 dark:text-slate-200">
+                                      {ev.currency || ev.countryCode || "FX"}
+                                    </span>
+                                  </td>
+                                  <td className="py-2.5 px-2 whitespace-nowrap">
+                                    <BullRating
+                                      count={bullCount}
+                                      colorClass={bullColor}
+                                      sizeClass="h-3.5 w-3.5 sm:h-4 sm:w-4"
+                                    />
+                                  </td>
+                                  <td className="py-2.5 px-2 min-w-[200px]">
+                                    <div className="flex flex-wrap items-center gap-1.5">
+                                      <a
+                                        href={newsUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="group inline-flex items-center gap-1 font-semibold text-slate-900 dark:text-white hover:text-amber-700 dark:hover:text-[#F5B041] hover:underline transition-colors"
+                                      >
+                                        <span>{ev.name}</span>
+                                        <ExternalLink className="h-3 w-3 shrink-0 opacity-65 group-hover:opacity-100" />
+                                      </a>
+
+                                      {ev.sourceUrl && (
+                                        <a
+                                          href={ev.sourceUrl}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          className="inline-flex items-center gap-1 rounded-md border border-sky-500/30 bg-sky-500/10 px-1.5 py-0.5 text-[10px] font-bold text-sky-700 dark:text-[#38BDF8] hover:bg-sky-500/20 transition"
+                                        >
+                                          <span>{cm.openSourceLabel}</span>
+                                          <ExternalLink className="h-2.5 w-2.5" />
+                                        </a>
+                                      )}
+                                    </div>
+                                  </td>
+                                  <td
+                                    className={`py-2.5 px-2 text-right font-mono font-bold whitespace-nowrap ${
+                                      actualBetter
+                                        ? "text-emerald-600 dark:text-[#00E676]"
+                                        : actualWorse
+                                        ? "text-rose-600 dark:text-[#FF3D57]"
+                                        : "text-slate-900 dark:text-white"
+                                    }`}
+                                  >
+                                    {actualStr}
+                                  </td>
+                                  <td className="py-2.5 px-2 text-right font-mono text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                                    {forecastStr}
+                                  </td>
+                                  <td className="py-2.5 pl-2 pr-4 text-right font-mono text-slate-500 dark:text-slate-400 whitespace-nowrap">
+                                    {prevStr}
+                                  </td>
+                                </tr>
+                              );
+                            })}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
 
-            {/* Легенда бычков внизу */}
+            {/* Легенда быков внизу */}
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 dark:border-white/10 px-4 py-2.5 sm:px-6 text-[11px] text-slate-600 dark:text-slate-300 bg-white dark:bg-[#0B0E14]">
               <div className="flex flex-wrap items-center gap-3">
                 <span className="inline-flex items-center gap-1.5 font-semibold">
@@ -334,4 +727,6 @@ export default function EconomicCalendarModal({
       )}
     </AnimatePresence>
   );
+
+  return createPortal(modalContent, document.body);
 }

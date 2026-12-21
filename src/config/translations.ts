@@ -251,6 +251,19 @@ export interface TranslationSchema {
         filterLow: string;
         closeBtn: string;
         legendNote: string;
+        viewFeedTab: string;
+        viewWidgetTab: string;
+        colTime: string;
+        colCurrency: string;
+        colImpact: string;
+        colEvent: string;
+        colActual: string;
+        colForecast: string;
+        colPrevious: string;
+        openNewsLabel: string;
+        openSourceLabel: string;
+        loadingText: string;
+        emptyText: string;
       };
     };
   };
@@ -522,7 +535,7 @@ export const translations: Record<Language, TranslationSchema> = {
         calendarModal: {
           badge: "РЕАЛЬНОЕ ВРЕМЯ • ЭКОНОМИЧЕСКИЙ КАЛЕНДАРЬ",
           title: "Экономический календарь и новости рынка",
-          subtitle: "Ключевые макроэкономические события в реальном времени прямо внутри сайта без сторонних переходов.",
+          subtitle: "Ключевые макроэкономические события в реальном времени — нажмите на любую новость, чтобы открыть подробности и источник.",
           refreshBtn: "Обновить",
           updatedPrefix: "Обновлено:",
           autoRefreshNote: "Автообновление каждые 5 мин",
@@ -531,7 +544,20 @@ export const translations: Record<Language, TranslationSchema> = {
           filterMedium: "Средняя важность",
           filterLow: "Слабая важность",
           closeBtn: "Закрыть",
-          legendNote: "3 бычка — сильное влияние • 2 бычка — среднее влияние • 1 бычок — слабое влияние",
+          legendNote: "3 быка — сильное влияние • 2 быка — среднее влияние • 1 бык — слабое влияние",
+          viewFeedTab: "Новости и ссылки",
+          viewWidgetTab: "TradingView Виджет",
+          colTime: "Время",
+          colCurrency: "Валюта",
+          colImpact: "Важность",
+          colEvent: "Событие / Новость",
+          colActual: "Факт",
+          colForecast: "Прогноз",
+          colPrevious: "Пред.",
+          openNewsLabel: "Новости",
+          openSourceLabel: "Источник",
+          loadingText: "Загрузка событий экономического календаря...",
+          emptyText: "По выбранному фильтру пока нет событий на эту неделю.",
         },
       },
     },
@@ -927,7 +953,7 @@ export const translations: Record<Language, TranslationSchema> = {
         calendarModal: {
           badge: "REAL-TIME • ECONOMIC CALENDAR",
           title: "Economic Calendar & Market Events",
-          subtitle: "Live macroeconomic releases and volatility triggers directly on-site without external redirects.",
+          subtitle: "Live macroeconomic releases and volatility triggers — click any event to open details and news coverage.",
           refreshBtn: "Refresh",
           updatedPrefix: "Updated:",
           autoRefreshNote: "Auto-refresh every 5 min",
@@ -937,6 +963,19 @@ export const translations: Record<Language, TranslationSchema> = {
           filterLow: "Low Impact",
           closeBtn: "Close",
           legendNote: "3 Bulls — high impact • 2 Bulls — medium impact • 1 Bull — low impact",
+          viewFeedTab: "Events & Links",
+          viewWidgetTab: "TradingView Widget",
+          colTime: "Time",
+          colCurrency: "Currency",
+          colImpact: "Impact",
+          colEvent: "Event / News",
+          colActual: "Actual",
+          colForecast: "Forecast",
+          colPrevious: "Prev.",
+          openNewsLabel: "News",
+          openSourceLabel: "Source",
+          loadingText: "Loading live economic calendar events...",
+          emptyText: "No scheduled events match this filter.",
         },
       },
     },
@@ -1332,7 +1371,7 @@ export const translations: Record<Language, TranslationSchema> = {
         calendarModal: {
           badge: "GERÇEK ZAMANLI • EKONOMİK TAKVİM",
           title: "Ekonomik Takvim ve Piyasa Haberleri",
-          subtitle: "Dış sitelere yönlendirme olmadan anlık makroekonomik gelişmeler doğrudan sitede.",
+          subtitle: "Anlık makroekonomik gelişmeler — detaylar ve kaynak haberler için herhangi bir habere tıklayın.",
           refreshBtn: "Yenile",
           updatedPrefix: "Güncelleme:",
           autoRefreshNote: "5 dakikada bir otomatik yenileme",
@@ -1342,6 +1381,19 @@ export const translations: Record<Language, TranslationSchema> = {
           filterLow: "Düşük Önem",
           closeBtn: "Kapat",
           legendNote: "3 Boğa — yüksek etki • 2 Boğa — orta etki • 1 Boğa — düşük etki",
+          viewFeedTab: "Haberler ve Linkler",
+          viewWidgetTab: "TradingView Aracı",
+          colTime: "Saat",
+          colCurrency: "Para Birimi",
+          colImpact: "Önem",
+          colEvent: "Olay / Haber",
+          colActual: "Açıklanan",
+          colForecast: "Beklenti",
+          colPrevious: "Önceki",
+          openNewsLabel: "Haberler",
+          openSourceLabel: "Kaynak",
+          loadingText: "Ekonomik takvim verileri yükleniyor...",
+          emptyText: "Seçili filtreye uygun etkinlik bulunamadı.",
         },
       },
     },
@@ -1737,7 +1789,7 @@ export const translations: Record<Language, TranslationSchema> = {
         calendarModal: {
           badge: "TIEMPO REAL • CALENDARIO ECONÓMICO",
           title: "Calendario Económico en Tiempo Real",
-          subtitle: "Eventos macroeconómicos clave directamente en el sitio sin redirecciones externas.",
+          subtitle: "Eventos macroeconómicos clave — haz clic en cualquier noticia para abrir detalles y fuente oficial.",
           refreshBtn: "Actualizar",
           updatedPrefix: "Actualizado:",
           autoRefreshNote: "Actualización automática cada 5 min",
@@ -1747,6 +1799,19 @@ export const translations: Record<Language, TranslationSchema> = {
           filterLow: "Baja importancia",
           closeBtn: "Cerrar",
           legendNote: "3 Toros — impacto alto • 2 Toros — impacto medio • 1 Toro — impacto bajo",
+          viewFeedTab: "Eventos y Enlaces",
+          viewWidgetTab: "Widget TradingView",
+          colTime: "Hora",
+          colCurrency: "Divisa",
+          colImpact: "Impacto",
+          colEvent: "Evento / Noticia",
+          colActual: "Actual",
+          colForecast: "Previsión",
+          colPrevious: "Anterior",
+          openNewsLabel: "Noticias",
+          openSourceLabel: "Fuente",
+          loadingText: "Cargando eventos del calendario económico...",
+          emptyText: "No hay eventos para el filtro seleccionado.",
         },
       },
     },

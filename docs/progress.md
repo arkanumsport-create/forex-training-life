@@ -89,3 +89,11 @@
   - **Отзывы (`v20`)**: во вкладку текстовых отзывов добавлены 9 реальных отзывов из Instagram Highlights (`ig-review-01..09.jpg`).
   - **Копи-трейдинг (`SignalsSection.tsx`, `CopyTradingLiveModal.tsx`, `translations.ts`, `siteConfig.ts`)**: под кнопкой «Подключиться к копи-трейдингу (@kealem777)» добавлена зелёная кнопка **«Торговля в реальном времени»** и чистое модальное окно («Скоро появится официальная статистика») с поддержкой `copyTradingWidgetUrl`.
   - **Кэш PWA**: `public/sw.js` обновлён до `ftl-trading-pwa-v22`.
+
+- [x] **Этап 23. Экономический календарь (`v23–v24`): иконка быка, кликабельные новости и отступ от шапки**
+  - **`v23`**: добавлен [EconomicCalendarModal.tsx](file:///D:/Projects/forex-training-life/src/components/EconomicCalendarModal.tsx), вкладка калькулятора лота и 6 акций США в [MarketQuotesPanel.tsx](file:///D:/Projects/forex-training-life/src/components/MarketQuotesPanel.tsx).
+  - **`v24` (`EconomicCalendarModal.tsx`, `public/icons/bull-head.png`, `translations.ts`)**:
+    - заменена иконка важности на очищенный силуэт головы быка (`public/icons/bull-head.png`) в фильтрах, таблице событий и легенде (3/2/1 бык);
+    - окно календаря вынесено в `createPortal(..., document.body)` (`z-[200]`) и сдвинуто ниже с верхним отступом, чтобы никогда не уходило под верхнюю панель навигации;
+    - подключена живая лента событий (`biquote.io/api/calendar`) с кликабельными ссылками на источник/новости для каждой строки + резервная вкладка TradingView-виджета.
+  - **Кэш PWA**: `public/sw.js` обновлён до `ftl-trading-pwa-v24`.
