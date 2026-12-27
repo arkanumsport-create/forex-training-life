@@ -52,8 +52,8 @@ export const siteConfig = {
     },
     // Дополнительная внешняя ссылка на копитрейдинг
     copyTradingExternalUrl: "https://t.me/kealem777",
-    // URL публичного виджета статистики (подключается после верификации без отображения депозита, лотов и типа счёта)
-    copyTradingWidgetUrl: "",
+    // URL публичного виджета статистики (официальный график Verified by Myfxbook без отображения типа счёта, брокера и номера)
+    copyTradingWidgetUrl: "https://widgets.myfxbook.com/widgets/12387123/large.jpg",
     youtube: {
       label: "YouTube",
       handle: "@forextraininglife",

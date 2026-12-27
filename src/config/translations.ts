@@ -363,6 +363,15 @@ export interface TranslationSchema {
         title: string;
         closeLabel: string;
         connectBtnLabel: string;
+        widgetCardTitle: string;
+        widgetSubtitle: string;
+        verifiedTrackLabel: string;
+        verifiedPrivLabel: string;
+        refreshLabel: string;
+        expandLabel: string;
+        autoSyncNote: string;
+        pairsLabel: string;
+        highlights: string[];
         comingSoonTitle: string;
         comingSoonDesc: string;
       };
@@ -731,10 +740,25 @@ export const translations: Record<Language, TranslationSchema> = {
         disclaimer:
           "Торговля на финансовых рынках сопряжена с рисками. Подробности подключения к копи-трейдингу и статистику индикатора уточняйте в Telegram @kealem777.",
         liveModal: {
-          badge: "АЛГОРИТМ 24/7 • H4 & H1",
+          badge: "MYFXBOOK VERIFIED • 24/7 H1",
           title: "Торговля в реальном времени",
           closeLabel: "Закрыть",
           connectBtnLabel: "Подключиться в Telegram",
+          widgetCardTitle: "VitaNex AItradeBot v5.05",
+          widgetSubtitle:
+            "Независимый верифицированный мониторинг доходности, просадки и кривой эквити в реальном времени.",
+          verifiedTrackLabel: "История подтверждена",
+          verifiedPrivLabel: "Торговые права подтверждены",
+          refreshLabel: "Обновить",
+          expandLabel: "Открыть мониторинг",
+          autoSyncNote:
+            "Данные синхронизируются автоматически с торговым сервером и подтверждены независимым аудитом Myfxbook.",
+          pairsLabel: "Активные инструменты (13 пар • H1)",
+          highlights: [
+            "50% + БУ + Трал SL",
+            "Take Profit 1:2",
+            "Дневная защита +3% / пауза 12ч",
+          ],
           comingSoonTitle: "Скоро появится официальная статистика",
           comingSoonDesc:
             "Здесь будет отображаться мониторинг торговли алгоритма в реальном времени.",
@@ -1149,10 +1173,25 @@ export const translations: Record<Language, TranslationSchema> = {
         disclaimer:
           "Trading involves financial risk; past performance does not guarantee future results. Contact us on Telegram @kealem777 for copy-trading connection details.",
         liveModal: {
-          badge: "24/7 ALGORITHM • H4 & H1",
+          badge: "MYFXBOOK VERIFIED • 24/7 H1",
           title: "Live Trading Stats",
           closeLabel: "Close",
           connectBtnLabel: "Connect via Telegram",
+          widgetCardTitle: "VitaNex AItradeBot v5.05",
+          widgetSubtitle:
+            "Independent verified live monitoring of gain, drawdown, and equity curve in real time.",
+          verifiedTrackLabel: "Track Record Verified",
+          verifiedPrivLabel: "Trading Privileges Verified",
+          refreshLabel: "Refresh",
+          expandLabel: "Open Live Monitor",
+          autoSyncNote:
+            "Data syncs automatically with the trading server and is verified by independent Myfxbook audit.",
+          pairsLabel: "Active Instruments (13 Pairs • H1)",
+          highlights: [
+            "50% + BE + Trailing SL",
+            "Take Profit 1:2",
+            "Daily +3% Guard / 12h Pause",
+          ],
           comingSoonTitle: "Official Statistics Coming Soon",
           comingSoonDesc:
             "Real-time trading performance of the algorithm will appear here soon.",
@@ -1567,10 +1606,25 @@ export const translations: Record<Language, TranslationSchema> = {
         disclaimer:
           "Finansal piyasalarda işlem yapmak risk içerir; geçmiş sonuçlar gelecekteki getiriyi garanti etmez. Kopya işlem bağlantısı için Telegram: @kealem777.",
         liveModal: {
-          badge: "7/24 ALGORİTMA • H4 & H1",
+          badge: "MYFXBOOK DOĞRULANDI • 7/24 H1",
           title: "Canlı İşlem İstatistikleri",
           closeLabel: "Kapat",
           connectBtnLabel: "Telegram ile Bağlan",
+          widgetCardTitle: "VitaNex AItradeBot v5.05",
+          widgetSubtitle:
+            "Getiri, düşüş (drawdown) ve özkaynak eğrisinin gerçek zamanlı bağımsız doğrulanmış takibi.",
+          verifiedTrackLabel: "Geçmiş Doğrulandı",
+          verifiedPrivLabel: "İşlem Yetkisi Doğrulandı",
+          refreshLabel: "Yenile",
+          expandLabel: "Canlı Monitörü Aç",
+          autoSyncNote:
+            "Veriler işlem sunucusuyla otomatik senkronize edilir ve bağımsız Myfxbook denetimiyle doğrulanır.",
+          pairsLabel: "Aktif Enstrümanlar (13 Parite • H1)",
+          highlights: [
+            "%50 + Başabaş + Trailing SL",
+            "Take Profit 1:2",
+            "Günlük +%3 Koruma / 12sa Mola",
+          ],
           comingSoonTitle: "Resmi İstatistikler Çok Yakında",
           comingSoonDesc:
             "Algoritmanın gerçek zamanlı işlem performansı yakında burada görüntülenecektir.",
@@ -1985,10 +2039,25 @@ export const translations: Record<Language, TranslationSchema> = {
         disclaimer:
           "Operar en mercados financieros implica riesgo; resultados pasados no garantizan rentabilidad futura. Consulta la conexión por Telegram: @kealem777.",
         liveModal: {
-          badge: "ALGORITMO 24/7 • H4 Y H1",
+          badge: "MYFXBOOK VERIFICADO • 24/7 H1",
           title: "Trading en tiempo real",
           closeLabel: "Cerrar",
           connectBtnLabel: "Conectar por Telegram",
+          widgetCardTitle: "VitaNex AItradeBot v5.05",
+          widgetSubtitle:
+            "Monitoreo independiente verificado de rentabilidad, drawdown y curva de equidad en tiempo real.",
+          verifiedTrackLabel: "Historial Verificado",
+          verifiedPrivLabel: "Privilegios Verificados",
+          refreshLabel: "Actualizar",
+          expandLabel: "Abrir Monitor en Vivo",
+          autoSyncNote:
+            "Los datos se sincronizan automáticamente con el servidor y están verificados por auditoría independiente de Myfxbook.",
+          pairsLabel: "Instrumentos Activos (13 Pares • H1)",
+          highlights: [
+            "50% + BE + Trailing SL",
+            "Take Profit 1:2",
+            "Protección Diaria +3% / Pausa 12h",
+          ],
           comingSoonTitle: "Estadísticas Oficiales Próximamente",
           comingSoonDesc:
             "El seguimiento en tiempo real de la operativa del algoritmo aparecerá aquí pronto.",

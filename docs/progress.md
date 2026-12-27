@@ -97,3 +97,9 @@
     - окно календаря вынесено в `createPortal(..., document.body)` (`z-[200]`) и сдвинуто ниже с верхним отступом, чтобы никогда не уходило под верхнюю панель навигации;
     - подключена живая лента событий (`biquote.io/api/calendar`) с кликабельными ссылками на источник/новости для каждой строки + резервная вкладка TradingView-виджета.
   - **Кэш PWA**: `public/sw.js` обновлён до `ftl-trading-pwa-v24`.
+
+- [x] **Этап 24. Живой верифицированный виджет статистики Myfxbook в разделе «Копи-трейдинг» (`v25`)**
+  - Подключён официальный виджет `Verified by Myfxbook` (`VitaNex AItradeBot v5.05`, счёт `#12387123`, `widgets.myfxbook.com/widgets/12387123/large.jpg`) в `src/config/siteConfig.ts` — отображаются только `Gain`, `Drawdown`, `Daily`, `Monthly`, кривая `Gain/Equity`, время обновления и печать `Verified by Myfxbook` (**без** слова «Демо», брокера, номера счёта и внешних ссылок на `myfxbook.com`).
+  - Обновлён [CopyTradingLiveModal.tsx](file:///D:/Projects/forex-training-life/src/components/CopyTradingLiveModal.tsx): рендер через `createPortal(..., document.body)` (`z-[200]`), кнопка ручного обновления с cache-bust, две плашки верификации, 3 ключевых правила стратегии и чипы 13 активных пар `H1`.
+  - В [SignalsSection.tsx](file:///D:/Projects/forex-training-life/src/components/SignalsSection.tsx) (`#copy-trading`) встроен живой баннер мониторинга с превью графика и кнопкой открытия полного окна; добавлены переводы на 4 языка (`RU`, `EN`, `TR`, `ES`).
+  - **Кэш PWA**: `public/sw.js` обновлён до `ftl-trading-pwa-v25`.
