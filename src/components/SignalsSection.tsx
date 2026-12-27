@@ -30,18 +30,15 @@ export default function SignalsSection() {
   const t = getT(lang);
   const [side, setSide] = useState<"buy" | "sell">("buy");
   const [isLiveModalOpen, setIsLiveModalOpen] = useState(false);
-  const [previewNonce, setPreviewNonce] = useState<string>("live");
+  const [previewKey, setPreviewKey] = useState<number>(0);
   const [isPreviewRefreshing, setIsPreviewRefreshing] = useState(false);
 
   const widgetUrl = siteConfig.socials.copyTradingWidgetUrl?.trim() || "";
   const liveModalT = t.services.copyTrading.liveModal;
-  const previewSrc = widgetUrl
-    ? `${widgetUrl}${widgetUrl.includes("?") ? "&" : "?"}t=${previewNonce}`
-    : "";
 
   const handlePreviewRefresh = () => {
     setIsPreviewRefreshing(true);
-    setPreviewNonce(String(Date.now()));
+    setPreviewKey((k) => k + 1);
     window.setTimeout(() => setIsPreviewRefreshing(false), 650);
   };
 
@@ -446,7 +443,8 @@ export default function SignalsSection() {
                       >
                         <div className="overflow-hidden rounded-lg bg-white">
                           <img
-                            src={previewSrc}
+                            key={previewKey}
+                            src={widgetUrl}
                             alt={`${liveModalT.widgetCardTitle} — Verified by Myfxbook`}
                             loading="lazy"
                             referrerPolicy="no-referrer"

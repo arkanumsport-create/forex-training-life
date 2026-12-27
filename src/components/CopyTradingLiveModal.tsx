@@ -49,9 +49,10 @@ export default function CopyTradingLiveModal({
   const widgetUrl = siteConfig.socials.copyTradingWidgetUrl?.trim() || "";
 
   const [mounted, setMounted] = useState(false);
-  const [refreshNonce, setRefreshNonce] = useState<number>(0);
+  const [refreshKey, setRefreshKey] = useState<number>(0);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [imgLoaded, setImgLoaded] = useState(false);
+  const [imgError, setImgError] = useState(false);
 
   useEffect(() => {
     setMounted(true);
@@ -63,8 +64,9 @@ export default function CopyTradingLiveModal({
       return;
     }
 
-    setRefreshNonce(Date.now());
+    setRefreshKey((k) => k + 1);
     setImgLoaded(false);
+    setImgError(false);
     document.body.style.overflow = "hidden";
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -79,13 +81,10 @@ export default function CopyTradingLiveModal({
   const handleRefresh = () => {
     setIsRefreshing(true);
     setImgLoaded(false);
-    setRefreshNonce(Date.now());
+    setImgError(false);
+    setRefreshKey((k) => k + 1);
     window.setTimeout(() => setIsRefreshing(false), 650);
   };
-
-  const liveImgSrc = widgetUrl
-    ? `${widgetUrl}${widgetUrl.includes("?") ? "&" : "?"}t=${refreshNonce || "live"}`
-    : "";
 
   if (!mounted) return null;
 
@@ -188,22 +187,46 @@ export default function CopyTradingLiveModal({
                   <div className="relative overflow-hidden rounded-2xl border border-emerald-500/30 bg-[#07090E] p-3 sm:p-4 shadow-[0_14px_40px_rgba(0,230,118,0.12)]">
                     <div className="pointer-events-none absolute -top-16 left-1/2 h-32 w-2/3 -translate-x-1/2 rounded-full bg-emerald-500/15 blur-3xl" />
                     <div className="relative overflow-hidden rounded-xl border border-white/10 bg-white">
-                      {!imgLoaded && (
+                      {!imgLoaded && !imgError && (
                         <div className="flex min-h-[210px] w-full items-center justify-center bg-[#0F141F] text-xs font-mono text-emerald-400">
                           <RefreshCw className="mr-2 h-4 w-4 animate-spin" />
                           <span>{modal.refreshLabel}...</span>
                         </div>
                       )}
-                      <img
-                        src={liveImgSrc}
-                        alt={`${modal.widgetCardTitle} — Verified by Myfxbook`}
-                        referrerPolicy="no-referrer"
-                        onLoad={() => setImgLoaded(true)}
-                        onError={() => setImgLoaded(true)}
-                        className={`block w-full h-auto select-none transition-opacity duration-300 ${
-                          imgLoaded ? "opacity-100" : "h-0 opacity-0"
-                        }`}
-                      />
+                      {imgError ? (
+                        <div className="flex min-h-[210px] w-full flex-col items-center justify-center gap-3 bg-[#0F141F] px-6 py-8 text-center">
+                          <Activity className="h-7 w-7 text-emerald-400/80" />
+                          <p className="max-w-sm text-xs sm:text-sm text-slate-300">
+                            {modal.autoSyncNote}
+                          </p>
+                          <button
+                            type="button"
+                            onClick={handleRefresh}
+                            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3.5 text-xs font-semibold text-[#00E676] hover:bg-emerald-500/25 transition cursor-pointer"
+                          >
+                            <RefreshCw className="h-3.5 w-3.5" />
+                            <span>{modal.refreshLabel}</span>
+                          </button>
+                        </div>
+                      ) : (
+                        <img
+                          key={refreshKey}
+                          src={widgetUrl}
+                          alt={`${modal.widgetCardTitle} — Verified by Myfxbook`}
+                          referrerPolicy="no-referrer"
+                          onLoad={() => {
+                            setImgLoaded(true);
+                            setImgError(false);
+                          }}
+                          onError={() => {
+                            setImgLoaded(true);
+                            setImgError(true);
+                          }}
+                          className={`block w-full h-auto select-none transition-opacity duration-300 ${
+                            imgLoaded ? "opacity-100" : "h-0 opacity-0"
+                          }`}
+                        />
+                      )}
                     </div>
                   </div>
 
