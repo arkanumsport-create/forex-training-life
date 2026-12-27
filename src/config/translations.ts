@@ -369,6 +369,9 @@ export interface TranslationSchema {
         verifiedPrivLabel: string;
         refreshLabel: string;
         expandLabel: string;
+        tabGain: string;
+        tabProfit: string;
+        tabSummary: string;
         autoSyncNote: string;
         pairsLabel: string;
         highlights: string[];
@@ -751,6 +754,9 @@ export const translations: Record<Language, TranslationSchema> = {
           verifiedPrivLabel: "Торговые права подтверждены",
           refreshLabel: "Обновить",
           expandLabel: "Открыть мониторинг",
+          tabGain: "Доходность %",
+          tabProfit: "Прибыль $",
+          tabSummary: "Сводка",
           autoSyncNote:
             "Данные синхронизируются автоматически с торговым сервером и подтверждены независимым аудитом Myfxbook.",
           pairsLabel: "Активные инструменты (13 пар • H1)",
@@ -1184,6 +1190,9 @@ export const translations: Record<Language, TranslationSchema> = {
           verifiedPrivLabel: "Trading Privileges Verified",
           refreshLabel: "Refresh",
           expandLabel: "Open Live Monitor",
+          tabGain: "Gain %",
+          tabProfit: "Profit $",
+          tabSummary: "Summary",
           autoSyncNote:
             "Data syncs automatically with the trading server and is verified by independent Myfxbook audit.",
           pairsLabel: "Active Instruments (13 Pairs • H1)",
@@ -1617,6 +1626,9 @@ export const translations: Record<Language, TranslationSchema> = {
           verifiedPrivLabel: "İşlem Yetkisi Doğrulandı",
           refreshLabel: "Yenile",
           expandLabel: "Canlı Monitörü Aç",
+          tabGain: "Getiri %",
+          tabProfit: "Kâr $",
+          tabSummary: "Özet",
           autoSyncNote:
             "Veriler işlem sunucusuyla otomatik senkronize edilir ve bağımsız Myfxbook denetimiyle doğrulanır.",
           pairsLabel: "Aktif Enstrümanlar (13 Parite • H1)",
@@ -2050,6 +2062,9 @@ export const translations: Record<Language, TranslationSchema> = {
           verifiedPrivLabel: "Privilegios Verificados",
           refreshLabel: "Actualizar",
           expandLabel: "Abrir Monitor en Vivo",
+          tabGain: "Rentabilidad %",
+          tabProfit: "Beneficio $",
+          tabSummary: "Resumen",
           autoSyncNote:
             "Los datos se sincronizan automáticamente con el servidor y están verificados por auditoría independiente de Myfxbook.",
           pairsLabel: "Instrumentos Activos (13 Pares • H1)",

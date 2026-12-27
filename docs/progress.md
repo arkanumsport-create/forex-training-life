@@ -103,3 +103,11 @@
   - Обновлён [CopyTradingLiveModal.tsx](file:///D:/Projects/forex-training-life/src/components/CopyTradingLiveModal.tsx): рендер через `createPortal(..., document.body)` (`z-[200]`), кнопка ручного обновления с cache-bust, две плашки верификации, 3 ключевых правила стратегии и чипы 13 активных пар `H1`.
   - В [SignalsSection.tsx](file:///D:/Projects/forex-training-life/src/components/SignalsSection.tsx) (`#copy-trading`) встроен живой баннер мониторинга с превью графика и кнопкой открытия полного окна; добавлены переводы на 4 языка (`RU`, `EN`, `TR`, `ES`).
   - **Кэш PWA**: `public/sw.js` обновлён до `ftl-trading-pwa-v25`.
+
+- [x] **Этап 25. Фикс 404 виджета и редизайн мониторинга в тёмной теме (`v25.1–v26`)**
+  - **`v25.1`**: убран параметр `?t=...` со ссылки `widgets.myfxbook.com/widgets/12387123/large.jpg` (вызывал HTTP 404), добавлен fallback с кнопкой обновления в [CopyTradingLiveModal.tsx](file:///D:/Projects/forex-training-life/src/components/CopyTradingLiveModal.tsx), кэш `ftl-trading-pwa-v26`.
+  - **`v26`**:
+    - убрана встроенная карточка-баннер мониторинга из `#copy-trading` в [SignalsSection.tsx](file:///D:/Projects/forex-training-life/src/components/SignalsSection.tsx) — оставлена только зелёная кнопка «Торговля в реальном времени» под кнопкой Telegram `@kealem777`;
+    - добавлен `copyTradingAccountId` (`12387123`) в [siteConfig.ts](file:///D:/Projects/forex-training-life/src/config/siteConfig.ts) и локализация вкладок `tabGain` / `tabProfit` / `tabSummary` на 4 языках (`RU`, `EN`, `TR`, `ES`) в [translations.ts](file:///D:/Projects/forex-training-life/src/config/translations.ts);
+    - [CopyTradingLiveModal.tsx](file:///D:/Projects/forex-training-life/src/components/CopyTradingLiveModal.tsx) обновлён на чёткий тёмный терминальный виджет Myfxbook (`custom-widget` `760×340` с белым текстом на тёмно-синем фоне, без фильтров) и 3 вкладки («Доходность %», «Прибыль $», «Сводка» с аккуратным обрезанием серой шапки и тёмным стилем);
+    - кэш PWA обновлён до `ftl-trading-pwa-v27`.

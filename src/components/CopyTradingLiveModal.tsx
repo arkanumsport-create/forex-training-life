@@ -22,6 +22,8 @@ interface CopyTradingLiveModalProps {
   connectHref: string;
 }
 
+type ChartTab = "gain" | "profit" | "summary";
+
 const ACTIVE_PAIRS = [
   "XAUUSD",
   "BTCUSD",
@@ -47,8 +49,12 @@ export default function CopyTradingLiveModal({
   const t = getT(lang);
   const modal = t.services.copyTrading.liveModal;
   const widgetUrl = siteConfig.socials.copyTradingWidgetUrl?.trim() || "";
+  const accountId = siteConfig.socials.copyTradingAccountId?.trim() || "";
+  const hasWidget = Boolean(accountId || widgetUrl);
 
   const [mounted, setMounted] = useState(false);
+  const [activeTab, setActiveTab] = useState<ChartTab>(accountId ? "gain" : "summary");
+  const [refreshNonce, setRefreshNonce] = useState<number>(0);
   const [refreshKey, setRefreshKey] = useState<number>(0);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [imgLoaded, setImgLoaded] = useState(false);
@@ -64,6 +70,7 @@ export default function CopyTradingLiveModal({
       return;
     }
 
+    setRefreshNonce(Date.now());
     setRefreshKey((k) => k + 1);
     setImgLoaded(false);
     setImgError(false);
@@ -82,9 +89,41 @@ export default function CopyTradingLiveModal({
     setIsRefreshing(true);
     setImgLoaded(false);
     setImgError(false);
+    setRefreshNonce(Date.now());
     setRefreshKey((k) => k + 1);
     window.setTimeout(() => setIsRefreshing(false), 650);
   };
+
+  const handleTabChange = (tab: ChartTab) => {
+    if (tab === activeTab) return;
+    setImgLoaded(false);
+    setImgError(false);
+    setActiveTab(tab);
+    setRefreshKey((k) => k + 1);
+  };
+
+  const getChartSrc = (): string => {
+    const nonce = refreshNonce || 1;
+    if (activeTab === "gain" && accountId) {
+      return `https://widgets.myfxbook.com/custom-widget?id=${accountId}&type=2&color=black&bart=1&linet=0&bgColor=182338&gridColor=3b4d6b&lineColor=00e676&barColor=38bdf8&fontColor=ffffff&title=VitaNex%20AItradeBot%20v5.05&titles=20&chartbgc=0d1422&width=760&height=340&_t=${nonce}`;
+    }
+    if (activeTab === "profit" && accountId) {
+      return `https://widgets.myfxbook.com/custom-widget?id=${accountId}&type=2&color=black&bart=1&linet=2&bgColor=182338&gridColor=3b4d6b&lineColor=00e676&barColor=38bdf8&fontColor=ffffff&title=VitaNex%20AItradeBot%20v5.05&titles=20&chartbgc=0d1422&width=760&height=340&_t=${nonce}`;
+    }
+    // ВАЖНО: для large.jpg НЕ добавлять query string (?t=...), иначе Myfxbook отдаёт 404
+    return widgetUrl;
+  };
+
+  const activeSrc = getChartSrc();
+  const availableTabs: { id: ChartTab; label: string }[] = [
+    ...(accountId
+      ? [
+          { id: "gain" as const, label: modal.tabGain },
+          { id: "profit" as const, label: modal.tabProfit },
+        ]
+      : []),
+    ...(widgetUrl ? [{ id: "summary" as const, label: modal.tabSummary }] : []),
+  ];
 
   if (!mounted) return null;
 
@@ -135,7 +174,7 @@ export default function CopyTradingLiveModal({
               </div>
 
               <div className="flex items-center gap-2 shrink-0">
-                {widgetUrl && (
+                {hasWidget && (
                   <button
                     type="button"
                     onClick={handleRefresh}
@@ -163,7 +202,7 @@ export default function CopyTradingLiveModal({
 
             {/* Содержимое окна */}
             <div className="flex-1 overflow-y-auto p-5 sm:p-7 space-y-5">
-              {widgetUrl ? (
+              {hasWidget ? (
                 <>
                   {/* Статус независимой верификации */}
                   <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-500/25 bg-emerald-500/5 px-4 py-3">
@@ -183,18 +222,50 @@ export default function CopyTradingLiveModal({
                     </div>
                   </div>
 
-                  {/* Официальный верифицированный график (без внешних ссылок на тип счёта) */}
-                  <div className="relative overflow-hidden rounded-2xl border border-emerald-500/30 bg-[#07090E] p-3 sm:p-4 shadow-[0_14px_40px_rgba(0,230,118,0.12)]">
-                    <div className="pointer-events-none absolute -top-16 left-1/2 h-32 w-2/3 -translate-x-1/2 rounded-full bg-emerald-500/15 blur-3xl" />
-                    <div className="relative overflow-hidden rounded-xl border border-white/10 bg-white">
+                  {/* Тёмный высокочёткий терминальный виджет Myfxbook (без внешних ссылок на тип счёта) */}
+                  <div className="relative overflow-hidden rounded-2xl border border-emerald-500/35 bg-[#0B1120] p-3.5 sm:p-4 shadow-[0_18px_48px_rgba(0,230,118,0.14)]">
+                    <div className="pointer-events-none absolute -top-20 left-1/2 h-36 w-2/3 -translate-x-1/2 rounded-full bg-emerald-500/15 blur-3xl" />
+
+                    {/* Панель переключения режимов графика */}
+                    <div className="relative mb-3 flex flex-wrap items-center justify-between gap-2.5">
+                      <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 font-mono text-[10px] font-bold tracking-wider text-[#00E676]">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#00E676] animate-pulse" />
+                        <span>LIVE • MYFXBOOK</span>
+                      </span>
+
+                      {availableTabs.length > 1 && (
+                        <div className="flex flex-wrap items-center gap-1 rounded-xl border border-white/10 bg-[#111827] p-1">
+                          {availableTabs.map((tab) => {
+                            const isActive = activeTab === tab.id;
+                            return (
+                              <button
+                                key={tab.id}
+                                type="button"
+                                onClick={() => handleTabChange(tab.id)}
+                                className={`rounded-lg px-2.5 py-1 text-[11px] transition cursor-pointer ${
+                                  isActive
+                                    ? "bg-[#00E676] font-bold text-[#07090E] shadow-sm"
+                                    : "font-medium text-slate-300 hover:bg-white/5 hover:text-white"
+                                }`}
+                              >
+                                {tab.label}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Область графика */}
+                    <div className="relative overflow-hidden rounded-xl border border-white/10 bg-[#182338]">
                       {!imgLoaded && !imgError && (
-                        <div className="flex min-h-[210px] w-full items-center justify-center bg-[#0F141F] text-xs font-mono text-emerald-400">
+                        <div className="flex min-h-[260px] w-full items-center justify-center bg-[#111827] text-xs font-mono text-emerald-400">
                           <RefreshCw className="mr-2 h-4 w-4 animate-spin" />
                           <span>{modal.refreshLabel}...</span>
                         </div>
                       )}
                       {imgError ? (
-                        <div className="flex min-h-[210px] w-full flex-col items-center justify-center gap-3 bg-[#0F141F] px-6 py-8 text-center">
+                        <div className="flex min-h-[260px] w-full flex-col items-center justify-center gap-3 bg-[#111827] px-6 py-8 text-center">
                           <Activity className="h-7 w-7 text-emerald-400/80" />
                           <p className="max-w-sm text-xs sm:text-sm text-slate-300">
                             {modal.autoSyncNote}
@@ -208,10 +279,36 @@ export default function CopyTradingLiveModal({
                             <span>{modal.refreshLabel}</span>
                           </button>
                         </div>
+                      ) : activeTab === "summary" ? (
+                        <div
+                          className={`${
+                            imgLoaded ? "bg-[#111827] px-3 py-4 sm:px-5 sm:py-5" : "h-0 overflow-hidden"
+                          }`}
+                        >
+                          <div className="mx-auto max-w-[540px] overflow-hidden rounded-xl border border-white/10 bg-[#121926] shadow-lg">
+                            <img
+                              key={`${activeTab}-${refreshKey}`}
+                              src={activeSrc}
+                              alt={`${modal.widgetCardTitle} — Verified by Myfxbook`}
+                              referrerPolicy="no-referrer"
+                              onLoad={() => {
+                                setImgLoaded(true);
+                                setImgError(false);
+                              }}
+                              onError={() => {
+                                setImgLoaded(true);
+                                setImgError(true);
+                              }}
+                              className={`-mt-[10.8%] block w-full h-auto select-none transition-opacity duration-300 [filter:invert(0.92)_hue-rotate(180deg)_contrast(1.15)_brightness(1.12)] ${
+                                imgLoaded ? "opacity-100" : "opacity-0"
+                              }`}
+                            />
+                          </div>
+                        </div>
                       ) : (
                         <img
-                          key={refreshKey}
-                          src={widgetUrl}
+                          key={`${activeTab}-${refreshKey}`}
+                          src={activeSrc}
                           alt={`${modal.widgetCardTitle} — Verified by Myfxbook`}
                           referrerPolicy="no-referrer"
                           onLoad={() => {
