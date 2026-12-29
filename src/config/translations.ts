@@ -373,6 +373,20 @@ export interface TranslationSchema {
         tabProfit: string;
         tabSummary: string;
         autoSyncNote: string;
+        kpiGain: string;
+        kpiMonthly: string;
+        kpiDrawdown: string;
+        kpiTrades: string;
+        winRateLabel: string;
+        openPosLabel: string;
+        updatedLabel: string;
+        noTradesYet: string;
+        waitingNote: string;
+        loadErrorNote: string;
+        colPair: string;
+        colSide: string;
+        colProfit: string;
+        colDate: string;
         pairsLabel: string;
         highlights: string[];
         comingSoonTitle: string;
@@ -743,22 +757,37 @@ export const translations: Record<Language, TranslationSchema> = {
         disclaimer:
           "Торговля на финансовых рынках сопряжена с рисками. Подробности подключения к копи-трейдингу и статистику индикатора уточняйте в Telegram @kealem777.",
         liveModal: {
-          badge: "MYFXBOOK VERIFIED • 24/7 H1",
+          badge: "LIVE MONITOR • 24/7 H1",
           title: "Торговля в реальном времени",
           closeLabel: "Закрыть",
           connectBtnLabel: "Подключиться в Telegram",
           widgetCardTitle: "VitaNex AItradeBot v5.05",
           widgetSubtitle:
-            "Независимый верифицированный мониторинг доходности, просадки и кривой эквити в реальном времени.",
-          verifiedTrackLabel: "История подтверждена",
-          verifiedPrivLabel: "Торговые права подтверждены",
+            "Прямой мониторинг доходности, просадки, кривой эквити и закрытых сделок в реальном времени.",
+          verifiedTrackLabel: "Прямой поток с терминала",
+          verifiedPrivLabel: "Автообновление каждые 5 мин",
           refreshLabel: "Обновить",
           expandLabel: "Открыть мониторинг",
           tabGain: "Доходность %",
           tabProfit: "Прибыль $",
-          tabSummary: "Сводка",
+          tabSummary: "Сделки",
           autoSyncNote:
-            "Данные синхронизируются автоматически с торговым сервером и подтверждены независимым аудитом Myfxbook.",
+            "Данные выгружаются автоматически напрямую с торгового сервера каждые 5 минут.",
+          kpiGain: "Доходность",
+          kpiMonthly: "За месяц",
+          kpiDrawdown: "Макс. просадка",
+          kpiTrades: "Сделки",
+          winRateLabel: "Винрейт",
+          openPosLabel: "В работе",
+          updatedLabel: "Обновлено",
+          noTradesYet: "Ожидание закрытых сделок",
+          waitingNote:
+            "Монитор подключён и обновляется каждые 5 минут. Первые сделки появятся здесь сразу после закрытия.",
+          loadErrorNote: "Не удалось загрузить поток статистики. Попробуйте обновить.",
+          colPair: "Пара",
+          colSide: "Тип",
+          colProfit: "Результат",
+          colDate: "Закрыта",
           pairsLabel: "Активные инструменты (10 пар • H1)",
           highlights: [
             "50% + БУ + Трал SL",
@@ -1179,22 +1208,37 @@ export const translations: Record<Language, TranslationSchema> = {
         disclaimer:
           "Trading involves financial risk; past performance does not guarantee future results. Contact us on Telegram @kealem777 for copy-trading connection details.",
         liveModal: {
-          badge: "MYFXBOOK VERIFIED • 24/7 H1",
+          badge: "LIVE MONITOR • 24/7 H1",
           title: "Live Trading Stats",
           closeLabel: "Close",
           connectBtnLabel: "Connect via Telegram",
           widgetCardTitle: "VitaNex AItradeBot v5.05",
           widgetSubtitle:
-            "Independent verified live monitoring of gain, drawdown, and equity curve in real time.",
-          verifiedTrackLabel: "Track Record Verified",
-          verifiedPrivLabel: "Trading Privileges Verified",
+            "Direct real-time monitoring of gain, drawdown, equity curve, and closed trades.",
+          verifiedTrackLabel: "Direct Terminal Feed",
+          verifiedPrivLabel: "Auto-Sync Every 5 Min",
           refreshLabel: "Refresh",
           expandLabel: "Open Live Monitor",
           tabGain: "Gain %",
           tabProfit: "Profit $",
-          tabSummary: "Summary",
+          tabSummary: "Trades",
           autoSyncNote:
-            "Data syncs automatically with the trading server and is verified by independent Myfxbook audit.",
+            "Data streams automatically directly from the trading server every 5 minutes.",
+          kpiGain: "Total Gain",
+          kpiMonthly: "Monthly",
+          kpiDrawdown: "Max Drawdown",
+          kpiTrades: "Trades",
+          winRateLabel: "Winrate",
+          openPosLabel: "Open",
+          updatedLabel: "Updated",
+          noTradesYet: "Waiting for closed trades",
+          waitingNote:
+            "Monitor is live and syncing every 5 minutes. Closed trades will appear here automatically.",
+          loadErrorNote: "Could not load live stats feed. Please try refreshing.",
+          colPair: "Pair",
+          colSide: "Side",
+          colProfit: "Result",
+          colDate: "Closed",
           pairsLabel: "Active Instruments (10 Pairs • H1)",
           highlights: [
             "50% + BE + Trailing SL",
@@ -1615,22 +1659,37 @@ export const translations: Record<Language, TranslationSchema> = {
         disclaimer:
           "Finansal piyasalarda işlem yapmak risk içerir; geçmiş sonuçlar gelecekteki getiriyi garanti etmez. Kopya işlem bağlantısı için Telegram: @kealem777.",
         liveModal: {
-          badge: "MYFXBOOK DOĞRULANDI • 7/24 H1",
+          badge: "CANLI İZLEME • 7/24 H1",
           title: "Canlı İşlem İstatistikleri",
           closeLabel: "Kapat",
           connectBtnLabel: "Telegram ile Bağlan",
           widgetCardTitle: "VitaNex AItradeBot v5.05",
           widgetSubtitle:
-            "Getiri, düşüş (drawdown) ve özkaynak eğrisinin gerçek zamanlı bağımsız doğrulanmış takibi.",
-          verifiedTrackLabel: "Geçmiş Doğrulandı",
-          verifiedPrivLabel: "İşlem Yetkisi Doğrulandı",
+            "Getiri, düşüş, özkaynak eğrisi ve kapanan işlemlerin gerçek zamanlı doğrudan takibi.",
+          verifiedTrackLabel: "Doğrudan Terminal Akışı",
+          verifiedPrivLabel: "Her 5 Dk Otomatik Senkron",
           refreshLabel: "Yenile",
           expandLabel: "Canlı Monitörü Aç",
           tabGain: "Getiri %",
           tabProfit: "Kâr $",
-          tabSummary: "Özet",
+          tabSummary: "İşlemler",
           autoSyncNote:
-            "Veriler işlem sunucusuyla otomatik senkronize edilir ve bağımsız Myfxbook denetimiyle doğrulanır.",
+            "Veriler her 5 dakikada bir doğrudan işlem sunucusundan otomatik olarak aktarılır.",
+          kpiGain: "Getiri",
+          kpiMonthly: "Aylık",
+          kpiDrawdown: "Maks. Düşüş",
+          kpiTrades: "İşlemler",
+          winRateLabel: "Kazanma",
+          openPosLabel: "Açık",
+          updatedLabel: "Güncellendi",
+          noTradesYet: "Kapanan işlem bekleniyor",
+          waitingNote:
+            "Monitör aktif ve her 5 dakikada bir güncelleniyor. Kapanan işlemler burada otomatik görünür.",
+          loadErrorNote: "İstatistik akışı yüklenemedi. Yenilemeyi deneyin.",
+          colPair: "Parite",
+          colSide: "Yön",
+          colProfit: "Sonuç",
+          colDate: "Kapanış",
           pairsLabel: "Aktif Enstrümanlar (10 Parite • H1)",
           highlights: [
             "%50 + Başabaş + Trailing SL",
@@ -2051,22 +2110,37 @@ export const translations: Record<Language, TranslationSchema> = {
         disclaimer:
           "Operar en mercados financieros implica riesgo; resultados pasados no garantizan rentabilidad futura. Consulta la conexión por Telegram: @kealem777.",
         liveModal: {
-          badge: "MYFXBOOK VERIFICADO • 24/7 H1",
+          badge: "LIVE MONITOR • 24/7 H1",
           title: "Trading en tiempo real",
           closeLabel: "Cerrar",
           connectBtnLabel: "Conectar por Telegram",
           widgetCardTitle: "VitaNex AItradeBot v5.05",
           widgetSubtitle:
-            "Monitoreo independiente verificado de rentabilidad, drawdown y curva de equidad en tiempo real.",
-          verifiedTrackLabel: "Historial Verificado",
-          verifiedPrivLabel: "Privilegios Verificados",
+            "Monitoreo directo en tiempo real de rentabilidad, drawdown, curva de equidad y operaciones cerradas.",
+          verifiedTrackLabel: "Flujo Directo del Terminal",
+          verifiedPrivLabel: "Sincronización Cada 5 Min",
           refreshLabel: "Actualizar",
           expandLabel: "Abrir Monitor en Vivo",
           tabGain: "Rentabilidad %",
           tabProfit: "Beneficio $",
-          tabSummary: "Resumen",
+          tabSummary: "Operaciones",
           autoSyncNote:
-            "Los datos se sincronizan automáticamente con el servidor y están verificados por auditoría independiente de Myfxbook.",
+            "Los datos se envían automáticamente directamente desde el servidor cada 5 minutos.",
+          kpiGain: "Rentabilidad",
+          kpiMonthly: "Mensual",
+          kpiDrawdown: "Drawdown máx.",
+          kpiTrades: "Operaciones",
+          winRateLabel: "Acierto",
+          openPosLabel: "Abiertas",
+          updatedLabel: "Actualizado",
+          noTradesYet: "Esperando operaciones cerradas",
+          waitingNote:
+            "El monitor está activo y se actualiza cada 5 minutos. Las operaciones cerradas aparecerán aquí automáticamente.",
+          loadErrorNote: "No se pudo cargar el flujo de estadísticas. Intenta actualizar.",
+          colPair: "Par",
+          colSide: "Tipo",
+          colProfit: "Resultado",
+          colDate: "Cerrada",
           pairsLabel: "Instrumentos Activos (10 Pares • H1)",
           highlights: [
             "50% + BE + Trailing SL",

@@ -52,10 +52,12 @@ export const siteConfig = {
     },
     // Дополнительная внешняя ссылка на копитрейдинг
     copyTradingExternalUrl: "https://t.me/kealem777",
-    // URL публичного виджета статистики (официальный график Verified by Myfxbook без отображения типа счёта, брокера и номера)
-    copyTradingWidgetUrl: "https://widgets.myfxbook.com/widgets/12390454/large.jpg",
-    // ID счёта Myfxbook для высокочёткого тёмного графика (custom-widget, без отображения типа счёта/брокера)
-    copyTradingAccountId: "12390454",
+    // Независимый публичный JSON-поток статистики (выгружается с VPS каждые 5 мин без брокера, номера счёта и слова Demo)
+    copyTradingStatsUrl:
+      "https://raw.githubusercontent.com/arkanumsport-create/vitanex-live-stats/main/stats.json",
+    // Запасные поля Myfxbook (не используются при наличии copyTradingStatsUrl)
+    copyTradingWidgetUrl: "",
+    copyTradingAccountId: "",
     youtube: {
       label: "YouTube",
       handle: "@forextraininglife",

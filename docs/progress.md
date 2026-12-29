@@ -117,3 +117,9 @@
   - В [CopyTradingLiveModal.tsx](file:///D:/Projects/forex-training-life/src/components/CopyTradingLiveModal.tsx) список активных инструментов обновлён до 10 рабочих пар (убраны `EURJPY`, `CHFJPY`, `AUDJPY`).
   - В [translations.ts](file:///D:/Projects/forex-training-life/src/config/translations.ts) подпись `pairsLabel` обновлена на `10` пар во всех 4 локалях (`RU`, `EN`, `TR`, `ES`).
   - Кэш PWA обновлён до `ftl-trading-pwa-v28`.
+
+- [x] **Этап 27. Собственный независимый живой график статистики (`v28`)**
+  - Создан публичный репозиторий-лента `arkanumsport-create/vitanex-live-stats` с одним файлом `stats.json` (обновляется каждые 5 мин напрямую с VPS через `VitaNex_StatsPublisher v1.00` + `VitaNex_Stats_Sync`, без слова «Демо», брокера, номера счёта и ограничений Myfxbook).
+  - В [siteConfig.ts](file:///D:/Projects/forex-training-life/src/config/siteConfig.ts) добавлен `copyTradingStatsUrl`.
+  - [CopyTradingLiveModal.tsx](file:///D:/Projects/forex-training-life/src/components/CopyTradingLiveModal.tsx) полностью переписан на интерактивный тёмный терминал с 4 карточками KPI (`Доходность`, `За месяц`, `Макс. просадка`, `Сделки`), SVG-графиками с hover-тултипом (`Доходность %`, `Прибыль $`) и таблицей закрытых сделок (`Сделки`).
+  - В [translations.ts](file:///D:/Projects/forex-training-life/src/config/translations.ts) обновлены все 4 локали (`RU`, `EN`, `TR`, `ES`); кэш PWA обновлён до `ftl-trading-pwa-v29`.
