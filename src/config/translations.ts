@@ -759,7 +759,7 @@ export const translations: Record<Language, TranslationSchema> = {
           tabSummary: "Сводка",
           autoSyncNote:
             "Данные синхронизируются автоматически с торговым сервером и подтверждены независимым аудитом Myfxbook.",
-          pairsLabel: "Активные инструменты (13 пар • H1)",
+          pairsLabel: "Активные инструменты (10 пар • H1)",
           highlights: [
             "50% + БУ + Трал SL",
             "Take Profit 1:2",
@@ -1195,7 +1195,7 @@ export const translations: Record<Language, TranslationSchema> = {
           tabSummary: "Summary",
           autoSyncNote:
             "Data syncs automatically with the trading server and is verified by independent Myfxbook audit.",
-          pairsLabel: "Active Instruments (13 Pairs • H1)",
+          pairsLabel: "Active Instruments (10 Pairs • H1)",
           highlights: [
             "50% + BE + Trailing SL",
             "Take Profit 1:2",
@@ -1631,7 +1631,7 @@ export const translations: Record<Language, TranslationSchema> = {
           tabSummary: "Özet",
           autoSyncNote:
             "Veriler işlem sunucusuyla otomatik senkronize edilir ve bağımsız Myfxbook denetimiyle doğrulanır.",
-          pairsLabel: "Aktif Enstrümanlar (13 Parite • H1)",
+          pairsLabel: "Aktif Enstrümanlar (10 Parite • H1)",
           highlights: [
             "%50 + Başabaş + Trailing SL",
             "Take Profit 1:2",
@@ -2067,7 +2067,7 @@ export const translations: Record<Language, TranslationSchema> = {
           tabSummary: "Resumen",
           autoSyncNote:
             "Los datos se sincronizan automáticamente con el servidor y están verificados por auditoría independiente de Myfxbook.",
-          pairsLabel: "Instrumentos Activos (13 Pares • H1)",
+          pairsLabel: "Instrumentos Activos (10 Pares • H1)",
           highlights: [
             "50% + BE + Trailing SL",
             "Take Profit 1:2",

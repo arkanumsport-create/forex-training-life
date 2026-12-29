@@ -111,3 +111,9 @@
     - добавлен `copyTradingAccountId` (`12387123`) в [siteConfig.ts](file:///D:/Projects/forex-training-life/src/config/siteConfig.ts) и локализация вкладок `tabGain` / `tabProfit` / `tabSummary` на 4 языках (`RU`, `EN`, `TR`, `ES`) в [translations.ts](file:///D:/Projects/forex-training-life/src/config/translations.ts);
     - [CopyTradingLiveModal.tsx](file:///D:/Projects/forex-training-life/src/components/CopyTradingLiveModal.tsx) обновлён на чёткий тёмный терминальный виджет Myfxbook (`custom-widget` `760×340` с белым текстом на тёмно-синем фоне, без фильтров) и 3 вкладки («Доходность %», «Прибыль $», «Сводка» с аккуратным обрезанием серой шапки и тёмным стилем);
     - кэш PWA обновлён до `ftl-trading-pwa-v27`.
+
+- [x] **Этап 26. Перенос виджета Myfxbook на новый счёт Forex4you и актуализация 10 пар (`v27`)**
+  - В [siteConfig.ts](file:///D:/Projects/forex-training-life/src/config/siteConfig.ts) `copyTradingAccountId` и `copyTradingWidgetUrl` переключены с `12387123` на **`12390454`** (`VitaNex AItradeBot v5.05`, Myfxbook EA).
+  - В [CopyTradingLiveModal.tsx](file:///D:/Projects/forex-training-life/src/components/CopyTradingLiveModal.tsx) список активных инструментов обновлён до 10 рабочих пар (убраны `EURJPY`, `CHFJPY`, `AUDJPY`).
+  - В [translations.ts](file:///D:/Projects/forex-training-life/src/config/translations.ts) подпись `pairsLabel` обновлена на `10` пар во всех 4 локалях (`RU`, `EN`, `TR`, `ES`).
+  - Кэш PWA обновлён до `ftl-trading-pwa-v28`.

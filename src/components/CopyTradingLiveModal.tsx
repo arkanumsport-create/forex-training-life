@@ -35,9 +35,6 @@ const ACTIVE_PAIRS = [
   "USDCAD",
   "AUDUSD",
   "NZDUSD",
-  "EURJPY",
-  "CHFJPY",
-  "AUDJPY",
 ];
 
 export default function CopyTradingLiveModal({
