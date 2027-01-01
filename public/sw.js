@@ -1,4 +1,4 @@
-const CACHE_NAME = "ftl-trading-pwa-v29";
+const CACHE_NAME = "ftl-trading-pwa-v30";
 const RELATIVE_ASSETS = [
   "./",
   "manifest.json",
@@ -42,6 +42,9 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(request.url);
 
+  // Внешние домены (TradingView, GitHub Raw, YouTube, rss2json, biquote.io) никогда не перехватываем
+  if (url.origin !== self.location.origin) return;
+
   // Для API YouTube всегда используем Network-First
   if (url.pathname.endsWith("/api/youtube")) {
     event.respondWith(
@@ -52,6 +55,22 @@ self.addEventListener("fetch", (event) => {
           return response;
         })
         .catch(() => caches.match(request))
+    );
+    return;
+  }
+
+  // Для HTML-навигации используем Network-First, чтобы всегда отдавать свежую версию сайта/PWA
+  if (request.mode === "navigate" || request.destination === "document") {
+    event.respondWith(
+      fetch(request)
+        .then((networkResponse) => {
+          if (networkResponse && networkResponse.status === 200) {
+            const clone = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+          }
+          return networkResponse;
+        })
+        .catch(() => caches.match(request).then((res) => res || caches.match("./")))
     );
     return;
   }

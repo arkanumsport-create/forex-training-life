@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { LineChart, ExternalLink, Activity } from "lucide-react";
 import { useAppSettings } from "@/context/AppSettingsContext";
 import { getT, MARKET_QUOTES } from "@/config/translations";
@@ -20,6 +20,29 @@ export default function TradingViewTerminal({
 
   const tickerContainerRef = useRef<HTMLDivElement | null>(null);
   const chartContainerRef = useRef<HTMLDivElement | null>(null);
+  const hiddenAtRef = useRef<number | null>(null);
+  const [refreshKey, setRefreshKey] = useState(0);
+
+  useEffect(() => {
+    const onOnline = () => setRefreshKey((k) => k + 1);
+    const onVisibility = () => {
+      if (document.hidden) {
+        hiddenAtRef.current = Date.now();
+      } else if (
+        hiddenAtRef.current !== null &&
+        Date.now() - hiddenAtRef.current >= 120_000
+      ) {
+        hiddenAtRef.current = null;
+        setRefreshKey((k) => k + 1);
+      }
+    };
+    window.addEventListener("online", onOnline);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      window.removeEventListener("online", onOnline);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, []);
 
   const activeQuote =
     MARKET_QUOTES.find((q) => q.tvSymbol === selectedSymbol) || MARKET_QUOTES[0];
@@ -55,7 +78,7 @@ export default function TradingViewTerminal({
     return () => {
       container.innerHTML = "";
     };
-  }, [theme, lang]);
+  }, [theme, lang, refreshKey]);
 
   // 2. Интерактивный живой график TradingView Advanced Chart в реальном времени
   useEffect(() => {
@@ -93,7 +116,7 @@ export default function TradingViewTerminal({
     return () => {
       container.innerHTML = "";
     };
-  }, [activeQuote.tvSymbol, theme, lang]);
+  }, [activeQuote.tvSymbol, theme, lang, refreshKey]);
 
   return (
     <section

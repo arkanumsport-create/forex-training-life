@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState, useCallback } from "react";
+import React, { useEffect, useState, useCallback, useMemo, useRef } from "react";
 import { Youtube, Play, ExternalLink, RefreshCw, Calendar, Eye } from "lucide-react";
 import { siteConfig, YouTubeVideoItem, assetPath } from "@/config/siteConfig";
 import { useAppSettings, Language } from "@/context/AppSettingsContext";
@@ -97,7 +97,27 @@ function enhanceVideoTitle(
   return { title: clean, badge: analyticsLabels[lang] };
 }
 
-function parseYouTubeXml(xmlText: string, lang: Language): YouTubeVideoItem[] {
+function fetchWithTimeout(
+  url: string,
+  timeoutMs = 5000
+): Promise<Response> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  return fetch(url, { cache: "no-store", signal: controller.signal }).finally(
+    () => clearTimeout(timer)
+  );
+}
+
+function extractYouTubeId(guid?: string, link?: string): string {
+  const rx = /(?:v=|\/shorts\/|youtu\.be\/|video:)([A-Za-z0-9_-]{11})/;
+  const fromLink = link?.match(rx)?.[1];
+  if (fromLink) return fromLink;
+  const fromGuid = guid?.match(rx)?.[1];
+  if (fromGuid) return fromGuid;
+  return "";
+}
+
+function parseYouTubeXml(xmlText: string): YouTubeVideoItem[] {
   const entries = xmlText.split("<entry>").slice(1);
   const parsed: YouTubeVideoItem[] = [];
 
@@ -115,15 +135,13 @@ function parseYouTubeXml(xmlText: string, lang: Language): YouTubeVideoItem[] {
         .replace(/&gt;/g, ">")
         .replace(/&quot;/g, '"')
         .replace(/&#39;/g, "'");
-      const { title, badge } = enhanceVideoTitle(rawTitle, lang);
       parsed.push({
         id,
-        title,
+        title: rawTitle,
         publishedAt: pubMatch ? pubMatch[1].trim() : new Date().toISOString(),
         thumbnail: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
         url: `https://www.youtube.com/watch?v=${id}`,
         views: viewsMatch ? viewsMatch[1] : undefined,
-        badge,
       });
     }
     if (parsed.length >= 4) break;
@@ -136,92 +154,141 @@ export default function WeeklyReviews() {
   const { lang } = useAppSettings();
   const t = getT(lang);
 
-  const [videos, setVideos] = useState<YouTubeVideoItem[]>(
+  const [rawVideos, setRawVideos] = useState<YouTubeVideoItem[]>(
     siteConfig.marketReviews.initialVideos.slice(0, 4)
   );
   const [isSyncing, setIsSyncing] = useState(false);
+  const hiddenAtRef = useRef<number | null>(null);
+
+  const videos = useMemo(
+    () =>
+      rawVideos.slice(0, 4).map((v) => {
+        const { title, badge } = enhanceVideoTitle(v.title, lang);
+        return { ...v, title, badge };
+      }),
+    [rawVideos, lang]
+  );
 
   const fetchLatestVideos = useCallback(async () => {
     const channelId = siteConfig.socials.youtube.channelId;
     const rawRssUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`;
+    const cacheBucket = Math.floor(Date.now() / 60000);
     setIsSyncing(true);
 
     try {
-      if (!siteConfig.basePath) {
+      // Локальный API-роут используем только при dev-запуске на localhost
+      if (
+        typeof window !== "undefined" &&
+        window.location.hostname === "localhost"
+      ) {
         try {
-          const res = await fetch("/api/youtube", { cache: "no-store" });
+          const res = await fetchWithTimeout("/api/youtube", 5000);
           if (res.ok) {
             const data = await res.json();
             if (Array.isArray(data.videos) && data.videos.length > 0) {
-              setVideos(data.videos.slice(0, 4));
+              setRawVideos(data.videos.slice(0, 4));
               return;
             }
           }
         } catch {}
       }
 
-      try {
-        const xmlRes = await fetch(
-          `https://api.allorigins.win/raw?url=${encodeURIComponent(rawRssUrl)}`,
-          { cache: "no-store" }
-        );
-        if (xmlRes.ok) {
-          const xmlText = await xmlRes.text();
-          const parsed = parseYouTubeXml(xmlText, lang);
-          if (parsed.length > 0) {
-            setVideos(parsed);
-            return;
+      // 1. Основной быстрый источник: наш youtube.json с VPS (обновляется каждые 5 мин)
+      if (siteConfig.socials.youtube.feedUrl) {
+        try {
+          const feedRes = await fetchWithTimeout(
+            `${siteConfig.socials.youtube.feedUrl}?t=${cacheBucket}`,
+            5000
+          );
+          if (feedRes.ok) {
+            const data = await feedRes.json();
+            if (Array.isArray(data.videos) && data.videos.length > 0) {
+              setRawVideos(data.videos.slice(0, 4));
+              return;
+            }
           }
-        }
-      } catch {}
+        } catch {}
+      }
 
+      // 2. Резерв 1: rss2json (поддержка обычных видео и Shorts)
       try {
-        const rssRes = await fetch(
+        const rssRes = await fetchWithTimeout(
           `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rawRssUrl)}`,
-          { cache: "no-store" }
+          5000
         );
         if (rssRes.ok) {
           const data = await rssRes.json();
           if (Array.isArray(data.items) && data.items.length > 0) {
-            const mapped: YouTubeVideoItem[] = data.items.slice(0, 4).map(
-              (item: {
-                guid?: string;
-                link?: string;
-                title?: string;
-                pubDate?: string;
-              }) => {
-                const vidFromGuid = item.guid ? item.guid.split(":").pop() : "";
-                const vidFromLink = item.link ? item.link.split("v=").pop() : "";
-                const id = (vidFromGuid || vidFromLink || "8GDkHcS_3cw").trim();
-                const { title, badge } = enhanceVideoTitle(
-                  item.title || "Market Review",
-                  lang
-                );
-                return {
-                  id,
-                  title,
-                  publishedAt: item.pubDate || new Date().toISOString(),
-                  thumbnail: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
-                  url: `https://www.youtube.com/watch?v=${id}`,
-                  badge,
-                };
-              }
-            );
+            const mapped: YouTubeVideoItem[] = data.items
+              .slice(0, 4)
+              .map(
+                (item: {
+                  guid?: string;
+                  link?: string;
+                  title?: string;
+                  pubDate?: string;
+                }) => {
+                  const id = extractYouTubeId(item.guid, item.link);
+                  if (!id) return null;
+                  return {
+                    id,
+                    title: item.title || "Market Review",
+                    publishedAt: item.pubDate || new Date().toISOString(),
+                    thumbnail: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+                    url: `https://www.youtube.com/watch?v=${id}`,
+                  };
+                }
+              )
+              .filter(Boolean) as YouTubeVideoItem[];
             if (mapped.length > 0) {
-              setVideos(mapped);
+              setRawVideos(mapped);
+              return;
             }
+          }
+        }
+      } catch {}
+
+      // 3. Резерв 2: codetabs proxy на оригинальный XML RSS YouTube
+      try {
+        const xmlRes = await fetchWithTimeout(
+          `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(rawRssUrl)}`,
+          5000
+        );
+        if (xmlRes.ok) {
+          const xmlText = await xmlRes.text();
+          const parsed = parseYouTubeXml(xmlText);
+          if (parsed.length > 0) {
+            setRawVideos(parsed);
           }
         }
       } catch {}
     } finally {
       setIsSyncing(false);
     }
-  }, [lang]);
+  }, []);
 
   useEffect(() => {
     fetchLatestVideos();
     const interval = setInterval(fetchLatestVideos, 5 * 60 * 1000);
-    return () => clearInterval(interval);
+    const onOnline = () => fetchLatestVideos();
+    const onVisibility = () => {
+      if (document.hidden) {
+        hiddenAtRef.current = Date.now();
+      } else if (
+        hiddenAtRef.current !== null &&
+        Date.now() - hiddenAtRef.current >= 120_000
+      ) {
+        hiddenAtRef.current = null;
+        fetchLatestVideos();
+      }
+    };
+    window.addEventListener("online", onOnline);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      clearInterval(interval);
+      window.removeEventListener("online", onOnline);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
   }, [fetchLatestVideos]);
 
   const featuredVideo = videos[0];
